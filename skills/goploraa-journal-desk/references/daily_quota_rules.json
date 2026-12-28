@@ -293,6 +293,40 @@
           "legal_hyphenated_proper_names"
         ]
       }
+    },
+    "seo_indexing_gate_and_monitoring": {
+      "version": "3.5.0",
+      "rule": "Rule 41 SEO Indexing Gate + Journal Indexing Monitoring (1 to 10)",
+      "monitoring_owner": "seo-indexing-skill",
+      "single_source_monitoring_json": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
+      "fail_on_threshold_conflict": true,
+      "duration_days": 7,
+      "hard_fail_on_validation_freeze_breach": true,
+      "hard_fail_on_boilerplate_template_text": true,
+      "banned_boilerplate_phrases": [
+        "Use the headline as your trip brief"
+      ],
+      "hard_fail_on_noindex_in_sitemap_or_main_feed": true,
+      "hard_fail_on_non_200_internal_or_schema_url": true,
+      "validation_freeze": {
+        "ban_bulk_title_change": true,
+        "ban_bulk_rewrite": true,
+        "ban_bulk_noindex": true,
+        "ban_bulk_backfill": true,
+        "allow_small_quality_batch_with_rule41": true
+      },
+      "journal_indexing_monitoring_items": [
+        "1. Daily journal indexed count and crawled not indexed sample",
+        "2. Daily noindex exclusion count, intentional rise recorded expected",
+        "3. Daily main feed check: evergreen only, archive label correct, featured threshold respected",
+        "4. Daily sitemap check: journal URLs indexable only, noindex excluded",
+        "5. Daily Rule 39 link sample: itinerary link 200 and canonical",
+        "6. Daily OG sample: journal OG image 200, zero 500",
+        "7. Validation freeze: no bulk title, bulk rewrite, bulk noindex, bulk backfill during Search Console validation",
+        "8. Publish allowed only small quality batch with Rule 41 gate, no dash, real cost, author visible",
+        "9. Alarm: journal valid post 404 or 500, invalid journal slug 200, OG 500, noindex post in sitemap or main feed",
+        "10. Day 7 journal review: baseline versus current, publish list, noindex list, next batch decision"
+      ]
     }
   }
 }

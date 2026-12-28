@@ -328,6 +328,21 @@ def load_shared_ux_thresholds() -> tuple[dict, list[str]]:
                     conflicts.append(
                         f"[Rule 41/Threshold Conflict] '{label}' disagrees: ux-ui-skill={ux_val} vs journal={j_val}. Sync both to single source of truth."
                     )
+
+            # Cross-skill conflict check against seo-indexing-skill (Monitoring Owner)
+            seo_json_path = skills_root / "seo-indexing-skill" / "references" / "audit_rules_and_thresholds.json"
+            if seo_json_path.exists():
+                seo_data = json.loads(seo_json_path.read_text(encoding="utf-8"))
+                j_seo = hg.get("seo_indexing_gate_and_monitoring", {})
+                seo_mon = seo_data.get("monitoring_91_to_100", {})
+                if j_seo.get("monitoring_owner") != seo_mon.get("owner"):
+                    conflicts.append(
+                        f"[Rule 41/SEO Monitoring Conflict] monitoring_owner disagrees: journal={j_seo.get('monitoring_owner')} vs seo={seo_mon.get('owner')}"
+                    )
+                if j_seo.get("duration_days") != seo_mon.get("duration_days"):
+                    conflicts.append(
+                        f"[Rule 41/SEO Monitoring Conflict] monitoring duration_days disagrees: journal={j_seo.get('duration_days')} vs seo={seo_mon.get('duration_days')}"
+                    )
         except Exception as exc:
             conflicts.append(f"[Rule 41/Shared Thresholds] Failed to parse {journal_json_path}: {exc}")
 
@@ -763,6 +778,12 @@ def validate_file(filepath: str, valid_slugs, journal_paths: set[str], strict_ex
     review_after_val = get_fm_scalar(fm, "reviewAfter")
     noindex_val = get_fm_scalar(fm, "noindex").lower() == "true"
     sensitive_val = get_fm_scalar(fm, "sensitiveTopic").lower() == "true"
+
+    # Rule 41 / SEO Indexing Thin-Post Gate: indexable posts must never contain boilerplate placeholder text
+    if not noindex_val and "use the headline as your trip brief" in raw.lower():
+        errors.append(
+            "[Rule 41/SEO Thin Post] Indexable post contains boilerplate placeholder ('Use the headline as your trip brief'). Rewrite with verified facts + real costs or set noindex: true."
+        )
     ymyl_cat = (get_fm_scalar(fm, "ymylCategory") or "none").lower()
     ymyl_disc = get_fm_scalar(fm, "ymylDisclaimer")
     claim_deadline = get_fm_scalar(fm, "claimDeadline")

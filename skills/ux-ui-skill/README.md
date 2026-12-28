@@ -1,13 +1,15 @@
-# UX/UI Engineering Skill (`ux-ui-skill` — 114 Official Features)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.3.0, 115 Official Features)
 
-A complete, opinionated, **114-rule** UX/UI design engineering, media optimization, Google
-Discover + Journal UI integration, and Product Decision Override skill for Antigravity. Lives
-alongside `goploraa-journal-desk` in `Goplora/.agents/skills/` and is auto-discovered across the
-workspace via `F:\BestPlaces\.agents\skills.json`.
+A complete, opinionated, **115-rule** UX/UI design engineering, media optimization, Google
+Discover + Journal UI integration, SEO indexing status safety, and Product Decision Override skill
+for Antigravity. Lives alongside `goploraa-journal-desk` and `seo-indexing-skill` in
+`Goplora/.agents/skills/` and is auto-discovered across the workspace via
+`F:\BestPlaces\.agents\skills.json`.
 
-Both skills form a **closed bidirectional loop**:
-- `ux-ui-skill` (Features 99–114) enforces Google Discover eligibility, Hero Match Gate, Rule 39 itinerary boxes, Author E-E-A-T, intentional hidden scrollbars with affordance, light-default optional dark mode, same-PR layout-mirroring skeletons, and the **Absolute Zero Dash Rule (#114)** — it will **BLOCK** any design, copy, or restyle that violates them.
-- `goploraa-journal-desk` (Rule 41) loads `ux-ui-skill`'s single-source `audit_rules_and_thresholds.json` — it will **FAIL** publish on any UX, media, card, contrast, tap-target, or mobile-table violation, or on any threshold conflict.
+All three skills form a **closed loop**:
+- `ux-ui-skill` (`v1.3.0`, Features 99–115) enforces Google Discover eligibility, Hero Match Gate, Rule 39 itinerary boxes, Author E-E-A-T, intentional hidden scrollbars with affordance (#111), light-default optional dark mode (#112), same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), the **Absolute Zero Dash Rule (#114)**, and **UX Indexing Monitoring (#115)** — it will **BLOCK** any design, copy, skeleton, or restyle that violates them.
+- `goploraa-journal-desk` (`v3.5.0`, Rule 41 + Journal Indexing Monitoring 1–10) loads `ux-ui-skill` and `seo-indexing-skill` single-source JSON configs — it will **FAIL** publish on any UX, media, dash, thin-post, or monitoring-freeze conflict.
+- `seo-indexing-skill` (`v1.0.0`, 100 Features, Monitoring Owner 91–100) owns canonical truth, strict HTTP 404/200/503 status, backend retries, sitemap/OG survival, deploy smoke checks, and 7-day Search Console monitoring.
 
 ## Product Decision Overrides (Goploraa Defaults)
 
@@ -19,7 +21,7 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
 - **Neumorphic `.neo-card` locked:** Intentional brand style; only flag if contrast, focus ring, or CLS fails.
 - **Absolute Zero Dash Rule (#114):** Zero em dashes (`—`), zero en dashes (`–`), and zero hyphens (`-`) anywhere in visible copy (UI, titles, cards, tables, alt text, and article body prose including compound words). Hard FAIL; functional exceptions only.
 
-## Feature Map (1–114)
+## Feature Map (1–115)
 
 1. **Modes & Platform Ergonomics (#1–#5):** Auto-Detect Mode, Mobile App Mode, Web App / Dashboard Mode, Responsive Web Mode (Goploraa default, mobile `390x844` first then desktop `1440x900`), Landing Page Mode.
 2. **Design Tokens, Color, Optional Dark Mode, Gradients & Contrast (#6–#34):** Semantic Color Roles (with Goploraa Brand Token Lock), 8px Spacing Scale, Inside vs Between Proximity, Padding Follows Type, 8px Grid Overlay, 1.25 Modular Type Scale, 1.5x Heading Hierarchy, Dynamic Line Height, 2 Font Weights, 16px Body Floor, Tabular Numbers, Concentric Radius, Dual Tinted Shadows, Elevation Scale, Real Dark Mode Spec (when toggled), 60/30/10 Color Split, 4% Tinted Grays, Blur Test, OKLCH Gradients, Middle Stop, Dark Gradient Grain, Close-Lightness Text Gradients, WCAG 4.5:1 / 3:1 Contrast Audit, Robin Williams Difference Audit, Borderless Space Discipline, 6–8% Hairlines, Inset Row Dividers, Horizontal-Only Tables, Borders Reserved for State & Inputs.
@@ -29,11 +31,12 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
 6. **Audit Output & 9 Commands (#97–#98):** Standardized `PASS / FIX / BLOCK` report (`BLOCK -> FIX -> POLISH`, Current vs Required, Exact Fix, Before/After Code Diff, Tokens to Add) + `/ux-audit`, `/ux-audit mobile|web|responsive|landing`, `/ux-restyle`, `/ux-input`, `/ux-table`, `/ux-billing`, `/ux-empty`, `/ux-media`, `/ux-media convert`.
 7. **Discover + Journal Integration (#99–#110):**
    - **#99 Discover Eligibility Audit** · **#100 Hero Match Gate** · **#101 Journal Card Audit** · **#102 Journal Feed Curation Audit** · **#103 Answer-First Title Audit** · **#104 Itinerary Inclusion Audit (Rule 39)** · **#105 Author E-E-A-T UI Audit** · **#106 Discover Performance Audit** · **#107 Volume & Freshness Audit** · **#108 Journal Publish UX Gate (Rule 41 Reverse)** · **#109 Shared Thresholds — One Truth** · **#110 Cross-Skill Router**.
-8. **Product UX Governance, Auto-Sync Skeletons & Clean Copy (#111–#114):**
+8. **Product UX Governance, Auto-Sync Skeletons, Clean Copy & UX Indexing Monitoring (#111–#115):**
    - **#111 Invisible Scrollbar — Intentional:** Hidden scrollbar is PASS when wheel/touch/drag/keyboard scrolling works and horizontal rails expose fade/peek/dots scroll affordance; FAIL only if scroll is trapped or a horizontal rail gives zero visual hint. Never recommend restoring visible desktop scrollbars.
    - **#112 Dark Mode Optional, Light Default Always:** Light Mode always default regardless of OS `prefers-color-scheme`; Dark Mode only when toggled by user or explicitly instructed (no dark mode = PASS); full warm-charcoal `#11100F` / `#1C1917` spec if toggle is added later.
-   - **#113 Skeleton Must Mirror Current Card & Layout (Same-PR Rule):** Every card, page, or table layout change MUST update its matching skeleton in the same PR/commit (Journal card `800x450` `aspect-video`, Featured card, Destination card, Itinerary card, Article Verdict + Rule 39 Itinerary Box, `/trip-cost-index` split mobile `<700px` card vs desktop table skeleton), zero CLS, L->R shimmer, `prefers-reduced-motion`, `aria-hidden` + `aria-busy`, timeout-to-retry fallback.
+   - **#113 Skeleton Must Mirror Current Card & Layout & Never Mask HTTP Status (Same-PR Rule):** Every card, page, or table layout change MUST update its matching skeleton in the same PR/commit with zero CLS, `aria-hidden` + `aria-busy`, `prefers-reduced-motion`, and timeout-to-retry fallback — **AND skeletons must never mask HTTP 404 or 503** (root `app/loading.tsx` and dynamic `[slug]` loading files banned; safe index skeletons isolated in `(index)` route groups).
    - **#114 Absolute Zero Dash Rule (Hard FAIL):** Zero em dashes (`—`), zero en dashes (`–`), and zero hyphens (`-`) in ANY visible UX/UI or article copy (hero, nav, buttons, cards, titles, `seoTitle`, `discoverTitle`, `og:title`, excerpts, verdicts, headings, body prose, compound words, tables, Rule 39 box, labels, errors, empty states, footer, alt text). Replace with colon, comma, period, `to` for ranges, and plain-word rewrites. Exceptions strictly functional (URLs/slugs, code/CSS/filenames/JSON keys, emails/IDs, negative numbers, legal proper names, echoed user search text).
+   - **#115 UX Indexing Monitoring (1 to 10 — Cross-Link `seo-indexing-skill` Features 91–100 Owner):** Daily valid 200 + canonical sample, daily invalid strict 404 sample, safe-route skeleton zero-CLS check, loading changes treated as indexing risk changes, root/dynamic loading ban monitored, error state vs missing page separation check, card link 200 canonical check, UI contrast/tap/capitalize/accent checks during validation, same-day UX alarms, and Day 7 UX review.
 
 ## Directory Layout
 
@@ -43,4 +46,4 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
 - `references/layouts_tables_and_patterns.md` — Responsive grids, tables/density, containers, SaaS/fintech/AI/collab patterns, archetypes, i18n/RTL.
 - `references/media_images_and_video.md` — Complete image & video optimization, Hero Match Gate, conversion CLI commands, and media audit checklist.
 - `references/discover_and_journal_ui.md` — Complete specification for Features 99–110 (Google Discover, Journal cards/feed, Rule 39 itineraries, E-E-A-T, cross-skill router).
-- `references/audit_rules_and_thresholds.json` — Single-source machine-readable thresholds (`v1.3.0`, 114 features), Goploraa tokens, Product Decision Overrides, Absolute Zero Dash rules, media budgets, and Discover caps.
+- `references/audit_rules_and_thresholds.json` — Single-source machine-readable thresholds (`v1.3.0`, 115 features), Goploraa tokens, Product Decision Overrides, Absolute Zero Dash rules, UX Indexing Monitoring (#115), media budgets, and Discover caps.

@@ -4,9 +4,10 @@ description: >-
   End-to-end 41-rule multilingual editorial research, 20-post/day 4-cluster cadence across 152
   Tier 1/2/3 countries, 17 live Tier-1 language packs with regional hreflang and RTL number
   isolation, Hook+Curiosity+Payoff & Answer-First Discover copywriting, Sensitive/YMYL/Accessibility
-  gates, freshness expiry, Rule 39 itinerary inclusion, Rule 41 UX/Media Gate backed by ux-ui-skill
-  single-source thresholds, engagement/AI-citation learning loop, and unified pre-publish validation
-  + IndexNow sibling distribution for The Goploraa Journal.
+  gates, freshness expiry, Rule 39 itinerary inclusion, Rule 41 UX/Media & Indexing Gate backed by
+  ux-ui-skill and seo-indexing-skill single-source thresholds, Journal Indexing Monitoring (1 to 10)
+  with validation freeze enforcement, engagement/AI-citation learning loop, and unified pre-publish
+  validation + IndexNow sibling distribution for The Goploraa Journal (v3.5.0).
 ---
 
 # Goploraa Journal Desk (25-Rule Newsroom System)
@@ -235,6 +236,27 @@ Every briefing, card, hero image, internal link cluster, and daily drop MUST pas
      - Rewrite every compound and range in plain words (`well known`, `follow up`, `check in`, `power bank`, `60 second verdict`, `midrange`, `3 day`, `real cost per day`, `$80 to $110`, `Day 1 to Day 3`, colon/comma/period for pauses).
      - Ignore ONLY strictly functional exceptions: URLs/slugs, code blocks/inline code/CSS/filenames/JSON keys, emails/technical IDs, negative numbers, legal hyphenated proper names, and markdown link/image targets.
      - `validate_journal_post.py` **HARD FAILS** publish on any visible `—`, `–`, or `-` and reports the exact line number and rewrite suggestion.
+  7. **SEO Indexing Protection Gate (Cross-Linked to `../seo-indexing-skill/SKILL.md` v1.0.0 — HARD FAIL):**
+     - **Thin Post Rule:** Any trend spin off with boilerplate template text (`Use the headline as your trip brief`) and no unique verified answer MUST receive `noindex: true` before publish OR be rewritten with verified facts and real costs. Never publish 28 near duplicate posts hoping Google picks one.
+     - **Canonical & Locale Rule:** Each locale post canonical points strictly to itself (`/[lang]/journal/[slug]`), hreflang sets must be reciprocal, and missing locale versions must never canonicalize to the English homepage or English post unless explicitly documented.
+     - **Noindex Hygiene Rule:** Any `noindex: true` post is excluded from `sitemap.xml`, `/sitemap`, the main `/journal` feed, related reading cards, and internal promotion (Archive toggle may show it only with a clear Archive label).
+     - **OG & Title Rule:** Journal OG routes must pass symbol sanitization (`≈`, `₪`, `₩`, `₹`, `฿`, `₫`) and fallback tests (zero HTTP `500`); `title`, `seoTitle`, `discoverTitle`, and `excerpt` pass the no dash rule, length rule, and live API cost truth rule.
+     - **Internal Link Rule:** Journal posts link ONLY to indexable HTTP `200` canonical itinerary and destination URLs. Never link a `noindex` post as related reading and never link an invalid slug.
+     - **Schema Truth Rule:** Article schema `author` URL (`/authors/david-h`), `reviewedBy` URL (`/authors/elena-r`), Rule 39 itinerary `about`/`mentions` URLs, `image` URL, and any Dataset `license` URL must all resolve HTTP `200` and match the visible page.
+     - **Publish Batch Rule:** Any bulk title change, bulk `noindex` change, or bulk rewrite requires a batch plan and Search Console baseline. Zero mass churn on zero impression pages in one blast.
+
+### Journal Indexing Monitoring (v3.5.0 — Cross-Link `seo-indexing-skill` Features 91 to 100 Owner)
+Single monitoring owner: **`../seo-indexing-skill/references/audit_rules_and_thresholds.json`** (zero conflicting thresholds; Rule 41 **HARD FAILS** on any validation freeze breach):
+1. **Daily journal indexed count and crawled not indexed sample:** Track Search Console journal indexed and crawled not indexed counts daily during the 7 day window.
+2. **Daily noindex exclusion count:** Record rising `noindex` exclusions from intentional storm/boilerplate posts as expected, never an alarm.
+3. **Daily main feed check:** Confirm `/journal` and `/<lang>/journal` main feeds render evergreen indexable posts only, Archive toggle labels are clear, and featured score `>= 85` + balance caps (`30%` head to head, `20%` sport) hold.
+4. **Daily sitemap check:** Confirm `sitemap.xml` and `/sitemap` include indexable journal URLs only and exclude all `noindex` / ephemeral posts.
+5. **Daily Rule 39 link sample:** Verify sampled journal Rule 39 itinerary links resolve HTTP `200` and self canonical.
+6. **Daily OG sample:** Verify English and localized journal OG images return HTTP `200` valid image with zero HTTP `500`.
+7. **Validation freeze (HARD FAIL on breach):** During active Search Console validation, **NO bulk title change, NO bulk rewrite, NO bulk `noindex`, and NO bulk backfill**.
+8. **Small quality batch exception:** New publishing during validation is restricted to small high-quality batches passing the full Rule 41 gate (no dash, real live API cost, visible author, Rule 39 box, verified facts).
+9. **Journal alarms (same-day action):** Any valid journal post returning `404` or `500`, any invalid journal slug returning `200` (soft 404), any journal OG returning `500`, or any `noindex` post appearing in `sitemap.xml` or the main feed.
+10. **Day 7 journal review:** Compare baseline vs. Day 7 journal counts, list any small batches published or `noindex` adjustments approved, and decide the next controlled batch (use `Research/daily_monitoring_template.md`).
 
 ## Stage-by-Stage Procedure
 

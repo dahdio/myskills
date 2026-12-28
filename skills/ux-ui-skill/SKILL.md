@@ -2,29 +2,32 @@
 name: ux-ui-skill
 description: >-
   Comprehensive UX/UI engineering, design-system, interaction, responsive architecture, media
-  optimization, Google Discover + Journal UI integration, and Product Decision Override skill
-  (114 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or Landing Page
-  modes; audits and fixes visual hierarchy, Goploraa & semantic tokens, 8px spacing, 1.25 type
-  scale, concentric radii, dual tinted shadows, optional toggle-only dark mode (light default
-  always), invisible scrollbar with scroll affordance checks, same-PR layout-mirroring skeletons,
-  absolute zero dash rule in all visible copy (Feature 114), OKLCH gradients, WCAG contrast,
-  borderless discipline, inputs/buttons/OTP/sliders/dropdowns/toggles/tabs/context menus, tables &
-  density, modals/sheets/drawers, optimistic UI, motion timings, billing/quota/permissions,
-  i18n/RTL, typography/icons, WebP/AVIF/WebM/MP4 media pipelines with exact cwebp/ffmpeg commands,
-  and Features 99-114 Discover eligibility, Hero Match Gate, Journal cards, Rule 39 itinerary
-  boxes, Author E-E-A-T, and cross-skill single-source thresholds with goploraa-journal-desk. Use
-  when designing, building, auditing, restyling, or reviewing any UI screen, component, form,
-  table, dashboard, landing page, journal/itinerary page, or media asset.
+  optimization, Google Discover + Journal UI integration, SEO indexing status safety, and Product
+  Decision Override skill (v1.3.0, 115 enforced rules). Auto-detects Mobile App, Web App/Dashboard,
+  Responsive Web, or Landing Page modes; audits and fixes visual hierarchy, Goploraa & semantic
+  tokens, 8px spacing, 1.25 type scale, concentric radii, dual tinted shadows, optional toggle-only
+  dark mode (light default always), invisible scrollbar with scroll affordance checks (#111),
+  same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), absolute zero dash
+  rule in all visible copy (#114), UX Indexing Monitoring 1 to 10 cross-linked to
+  seo-indexing-skill (#115), OKLCH gradients, WCAG contrast, borderless discipline,
+  inputs/buttons/OTP/sliders/dropdowns/toggles/tabs/context menus, tables & density,
+  modals/sheets/drawers, optimistic UI, motion timings, billing/quota/permissions, i18n/RTL,
+  typography/icons, WebP/AVIF/WebM/MP4 media pipelines with exact cwebp/ffmpeg commands, and
+  Features 99-115 Discover eligibility, Hero Match Gate, Journal cards, Rule 39 itinerary boxes,
+  Author E-E-A-T, error state separation, card link status truth, and cross-skill single-source
+  thresholds with goploraa-journal-desk and seo-indexing-skill. Use when designing, building,
+  auditing, restyling, or reviewing any UI screen, component, form, table, dashboard, landing page,
+  journal/itinerary page, loading skeleton, error state, or media asset.
 ---
 
-# UX/UI Engineering Skill (`ux-ui-skill` — 114 Rules)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.3.0, 115 Rules)
 
 Turns any screen, component, design system, journal/itinerary experience, or media pipeline into
-production-grade, anti-AI-slop product craft. Enforces **114 concrete UX/UI engineering rules**
+production-grade, anti-AI-slop product craft. Enforces **115 concrete UX/UI engineering rules**
 across **4 auto-detected platform modes**, **9 focused command workflows**, **bidirectional
-Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton & copy governance
-(Features 111–114)**, **Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit
-contract.
+Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton status safety,
+copy governance & UX Indexing Monitoring (Features 111–115)**, **Product Decision Overrides**, and
+a strict **BLOCK / FIX / POLISH** audit contract.
 
 ## 1. Auto-Detect Mode (Always Run First)
 
@@ -49,19 +52,33 @@ affordance, WCAG contrast, keyboard focus ring, or CLS actually fails):
 3. **Goploraa Brand Tokens Locked:** Always evaluate against Goploraa's live palette (`--bg-limestone: #F4EFEA`, `--surface-cream: #FAF7F4`, `--accent-terracotta: #C2410C`, `--accent-pine: #14532D`, `--text-charcoal: #1C1917`, `--text-umber: #57534E`) and loaded fonts (`Inter`, `Plus Jakarta Sans`, `Playfair Display`) in `audit_rules_and_thresholds.json#goploraa_brand_tokens`. Never invent a generic zinc/Geist palette.
 4. **Lucide Icons Locked:** Keep **Lucide** as Goploraa's single icon library for now — enforce type-locked sizing (`16 / 20 / 24px`) and text-inherited coloring, and **do NOT** flag Lucide as a fail or require switching to Phosphor.
 5. **Neumorphic `.neo-card` Surface Locked:** Tactile warm-sandstone `.neo-card` styling is Goploraa's current brand look — **never** flag it as `BLOCK` or `FIX` (at most optional `POLISH` if requested), **unless** contrast (`< 4.5:1` text / `< 3:1` input border), focus ring visibility, or CLS fails.
-6. **Same-PR Skeleton Mirroring (#113):** Every card, table, or page-layout change MUST update its corresponding loading skeleton in the **same PR / same commit** so skeleton geometry matches live layout 1:1 with zero CLS.
+6. **Same-PR Skeleton Mirroring & Status Safety (#113 + SEO Features 12–17):** Every card, table, or page-layout change MUST update its corresponding loading skeleton in the **same PR / same commit** so skeleton geometry matches live layout 1:1 with zero CLS — **AND skeletons must NEVER mask HTTP 404 or 503 status** (root `app/loading.tsx` and dynamic `[slug]` loading files that flush HTTP 200 before `notFound()` are **BLOCK**; isolate non-404 index skeletons inside `(index)` route groups).
 7. **Absolute Zero Dash Rule in All Visible Copy (#114 — HARD BLOCK):** ZERO em dashes (`—`), ZERO en dashes (`–`), and ZERO hyphens (`-`) anywhere in visible copy — including hero, nav, buttons, cards, titles, `seoTitle`, `discoverTitle`, `og:title`, excerpts, verdicts, headings, body articles, compound words, tables, Rule 39 box, labels, errors, empty states, footer, and alt text. No warning tier — **HARD FAIL / BLOCK**. Use colon (`Cost per day: $92`), comma, period, the word `to` for ranges (`$80 to $110`, `Day 1 to Day 3`, `3 to 5 days`), and plain-word rewrites (`well known`, `follow up`, `check in`, `power bank`, `60 second verdict`, `real cost per day`). Functional exceptions ONLY: URLs/slugs, code/CSS/filenames/JSON keys, emails/technical IDs, negative numbers, legal proper names, and exact echoed user search text.
+8. **Error State Truth & Card Link Status (#113/#115 Cross-Link):** Temporary failure page (`error.tsx`) MUST show a retry action and clear temporary message; missing page (`not-found.tsx`) MUST show strict HTTP 404, `noindex`, and useful next links — never mix both states. Every card's title, excerpt, image, and link target MUST match its destination page canonical and return HTTP 200 (broken card link = **BLOCK**).
 
-## 3. Cross-Skill Router (Feature #110 — Mandatory)
+## 3. Cross-Skill Router (Feature #110 — Mandatory Three-Skill Loop)
 
-`ux-ui-skill` and `goploraa-journal-desk` operate as a **closed, bidirectional loop** backed by
-one single source of truth ([audit_rules_and_thresholds.json](./references/audit_rules_and_thresholds.json)):
+`ux-ui-skill`, `goploraa-journal-desk`, and `seo-indexing-skill` operate as a **closed three-skill
+loop** backed by single-source JSON configs ([audit_rules_and_thresholds.json](./references/audit_rules_and_thresholds.json)
+for UX/Media and `../seo-indexing-skill/references/audit_rules_and_thresholds.json` as **7-Day
+Monitoring Owner**):
 
 1. **Auditing `/`, `/journal`, `/<lang>/journal`, `/itinerary`, `/authors`, or homepage journal feed:**
-   - **MUST load** [discover_and_journal_ui.md](./references/discover_and_journal_ui.md) **AND** reference `goploraa-journal-desk/SKILL.md` **Rules 35–41**.
-   - **BLOCK** if ANY Discover eligibility rule fails (`max-image-preview:large`, `1280x720` JPG `og:image`, Hero Match Gate, `discoverTitle || seoTitle` card title, `verdictBullets[0]` card excerpt, Rule 39 itinerary box, visible `/authors/david-h` & `/authors/elena-r` bylines, `<= 20/day` cap), **even if visual design passes**.
-2. **Reverse Gate (Feature #108 — Journal Rule 41):**
-   - `goploraa-journal-desk` (`validate_journal_post.py`) reads shared thresholds directly from `ux-ui-skill/references/audit_rules_and_thresholds.json` and FAILS publish on any UX/Media BLOCK or threshold conflict.
+   - **MUST load** [discover_and_journal_ui.md](./references/discover_and_journal_ui.md) **AND** reference `goploraa-journal-desk/SKILL.md` **Rules 35–41** **AND** `seo-indexing-skill/SKILL.md` **Features 1–100**.
+   - **BLOCK** if ANY Discover eligibility rule, strict HTTP 404/status rule, or card link canonical rule fails — **even if visual design passes**.
+2. **Reverse Gate (Feature #108 — Journal Rule 41 & SEO Indexing Cross-Link):**
+   - `goploraa-journal-desk` (`validate_journal_post.py`) and `seo-indexing-skill` (`validate_seo_indexing.py`) read shared thresholds directly and FAIL on any UX/Media/Status BLOCK or threshold conflict.
+3. **Feature #115 — UX Indexing Monitoring (1 to 10, Cross-Link `seo-indexing-skill` Features 91–100 Owner):**
+   1. Daily valid page sample returns HTTP `200` with correct self canonical.
+   2. Daily invalid slug sample returns strict HTTP `404` (tested with Googlebot and normal browser UA where possible).
+   3. Daily skeleton check on safe index/leaf routes confirms zero CLS and valid `aria-busy` / `aria-hidden`.
+   4. Any `loading.tsx` or skeleton change is treated as an **indexing risk change** requiring an approval table and strict-404 proof before deploy.
+   5. Root `app/loading.tsx` ban and dynamic `[slug]` loading-mask ban continuously monitored.
+   6. Error state truth check: temporary failure retry page (`error.tsx`) stays strictly separate from missing page (`not-found.tsx`).
+   7. Card link status sample: journal card, destination card, and itinerary card targets all resolve HTTP `200` canonical.
+   8. Contrast (`4.5:1` / `3:1`), tap target (`48px` mobile / `44px` web), zero global `capitalize`, and terracotta accent budget (`<= 3`) verified after any UI deploy during validation.
+   9. **UX Indexing Alarms (same-day action):** skeleton masks HTTP `404`, card link broken, valid page renders error state, or invalid page renders HTTP `200` success state.
+   10. **Day 7 UX review:** list any UI changes made, attach status proof and CLS proof, and decide next UX phase (e.g., Phase 1A/1B) in `Research/daily_monitoring_template.md`.
 
 ## 4. Command Workflows (9 Focused Entry Points)
 
@@ -79,7 +96,7 @@ Activate the matching workflow scope when the user invokes a command or requests
 | `/ux-media` | Full image & video audit (WebP/AVIF/JPG/PNG/SVG/no-GIF, WebM/MP4/AV1, dimensions, KB caps, `srcset`, CLS, alt, **Hero Match Gate <=2 reuses, mandatory `1280x720` JPG OG + WebP on-page hero**, posters, autoplay, captions). **BLOCK** on Discover media failure. | [media_images_and_video.md](./references/media_images_and_video.md) + [discover_and_journal_ui.md](./references/discover_and_journal_ui.md) |
 | `/ux-media convert` | Outputs **exact, runnable `cwebp` and `ffmpeg` commands** for every image and video asset (JPG/PNG->WebP, AVIF hero, WebP->OG JPG, MP4->WebM, H.264 compress). | [media_images_and_video.md](./references/media_images_and_video.md) |
 
-## 5. Core Non-Negotiable Laws (Features 1–114 Quick Gate)
+## 5. Core Non-Negotiable Laws (Features 1–115 Quick Gate)
 
 Load the deep reference files whenever auditing or implementing that domain. Never violate these
 universal guardrails:

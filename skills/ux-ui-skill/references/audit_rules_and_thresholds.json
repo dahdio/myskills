@@ -1,10 +1,11 @@
 {
   "skill": "ux-ui-skill",
   "version": "1.3.0",
-  "total_features": 114,
+  "total_features": 115,
   "single_source_of_truth_for": [
     "ux-ui-skill",
-    "goploraa-journal-desk"
+    "goploraa-journal-desk",
+    "seo-indexing-skill"
   ],
   "product_decision_overrides": {
     "scrollbar_hidden_allowed": true,
@@ -34,6 +35,11 @@
     "skeleton_require_aria_hidden": true,
     "skeleton_require_aria_busy": true,
     "skeleton_respect_reduced_motion": true,
+    "skeleton_never_masks_http_status": true,
+    "root_loading_tsx_banned": true,
+    "dynamic_slug_loading_tsx_banned": true,
+    "error_state_separation_required": true,
+    "broken_card_link_block": true,
     "icon_set_locked": "lucide",
     "icon_sizes_locked_px": [16, 20, 24],
     "brand_surface_style_locked": "neo-soft-card",
@@ -242,7 +248,7 @@
     }
   },
   "discover_and_journal": {
-    "rules_covered": "UX Features 99-114 <-> Journal Rules 35-41",
+    "rules_covered": "UX Features 99-115 <-> Journal Rules 35-41 <-> SEO Features 1-100",
     "required_robots": ["max-image-preview:large", "max-snippet:-1"],
     "hero_width_px": 1280,
     "hero_height_px": 720,
@@ -295,6 +301,32 @@
     "/ux-media",
     "/ux-media convert"
   ],
+  "ux_indexing_monitoring_feature_115": {
+    "feature": 115,
+    "name": "UX Indexing Monitoring",
+    "monitoring_owner": "seo-indexing-skill",
+    "single_source_monitoring_json": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
+    "duration_days": 7,
+    "loading_change_is_indexing_risk": true,
+    "hard_fail_flags": {
+      "skeleton_masks_404_or_503": true,
+      "broken_card_link": true,
+      "valid_page_renders_error_state": true,
+      "invalid_page_renders_200_success": true
+    },
+    "items": [
+      "1. Daily valid page sample 200 with correct canonical",
+      "2. Daily invalid slug sample strict 404, Googlebot and normal agent where possible",
+      "3. Daily skeleton check on safe index routes, CLS zero, aria busy correct",
+      "4. Loading change treated as indexing risk change, approval table required",
+      "5. Root loading ban monitored, dynamic loading masking banned",
+      "6. Error state truth check: temporary failure retry page separate from missing page",
+      "7. Card link status sample: journal card, destination card, itinerary card target 200 canonical",
+      "8. Contrast, tap target, capitalize, accent checks after any UI deploy during validation",
+      "9. Alarm: skeleton masks 404, card link broken, valid page error state, invalid page success state",
+      "10. Day 7 UX review: UI changes list, status proof, CLS proof, next Phase decision"
+    ]
+  },
   "audit_scores": ["PASS", "FIX", "BLOCK"],
   "priority_order": ["BLOCK", "FIX", "POLISH"]
 }
