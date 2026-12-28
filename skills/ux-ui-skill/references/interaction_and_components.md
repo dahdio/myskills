@@ -227,3 +227,49 @@ Pick surface by **severity**, never habit:
   - Scroll is locked or trapped (`overflow: hidden` blocking content).
   - A horizontal rail or wide container hides its scrollbar with **zero visual hint** that more items exist off-screen.
 - **Table Exception:** `/trip-cost-index` (`1050px` wide table scrolling horizontally on mobile) remains a **BLOCK** — not because the scrollbar is hidden, but because data tables under `700px` must restructure into stacked cards (and a hidden scrollbar compounds the discoverability bug).
+
+---
+
+## 9. Absolute Zero Dash Rule in All Visible Copy (#114 — HARD BLOCK)
+
+**ZERO em dashes (`—`), ZERO en dashes (`–`), and ZERO hyphens (`-`) anywhere in visible copy.**
+No warning tier — every violation is a **HARD FAIL / BLOCK** across both `ux-ui-skill` audits
+and `goploraa-journal-desk` Rule 41 publish validation.
+
+### Full Scope
+Applies to ALL user-visible strings:
+- Hero headlines & subcopy, navigation links, buttons, chips/pills, badges, tooltips, labels
+- Card titles & excerpts, page `<title>`, `og:title`, `seoTitle`, `discoverTitle`, H1–H4 headings
+- 60 second verdict box, `verdictSummary`, `verdictBullets`, Rule 39 Itinerary Box, FAQ Q&A
+- Article body prose **including compound words**
+- Data tables (headers, cells, empty cells — use `"None"` or `"N/A"`, never `—`)
+- Form errors, empty states, notifications/toasts, footer links & copyright copy, and image `alt` text
+
+### Required Natural Replacements (Rewrite Cleanly — Never Break Grammar)
+1. **Colon (`:`)** for label + value (`Cost per day: $92`)
+2. **Comma (`,`)** for a natural pause inside a sentence
+3. **Period (`.`)** to split into two crisp short sentences
+4. **Word `to`** for ranges (`$80 to $110`, `Day 1 to Day 3`, `3 to 5 days`, `May to September`)
+5. **Word `and`** (or `/` with spaces only where clean) for pairings (`David H. and Elena R.`)
+6. **Plain-word compound rewrites:**
+   - `well-known` -> `well known`
+   - `follow-up` -> `follow up`
+   - `check-in` -> `check in`
+   - `power-bank` -> `power bank`
+   - `60-second verdict` -> `60 second verdict`
+   - `mid-range` -> `midrange`
+   - `3-day` / `5-day` -> `3 day` / `5 day`
+   - `real-cost` -> `real cost per day`
+
+### Strictly Functional Exceptions ONLY (Do Not Break Code or Real Data)
+1. **URLs and slugs:** `/itinerary/bolivia-3-days`, `https://images.goploraa.com/...`
+2. **Code, CSS classes, file names, JSON keys, data attributes:** `min-h-12`, `data-no-capitalize`, `hero_image_url`
+3. **Email addresses and technical IDs:** `hello@goploraa.com`, `G-Y7R821XE30`
+4. **Negative numbers and math minus:** `-5°C`, `-$12`
+5. **Legal hyphenated proper names:** `Timor-Leste`, `Guinea-Bissau`, `Baden-Baden`, `Saint-Tropez`, `Aix-en-Provence`, `Shah-i-Zinda`, `Gur-e-Amir`, `Lyabi-Hauz`, `Al-Ahli`, `Al-Nassr`, `Rolls-Royce`
+6. **Exact user-typed search query echoed back verbatim**
+
+### Audit & Bulk-Rewrite Discipline
+- Every violation reports exact **file**, **line**, **current copy**, and a **grammatically natural rewrite suggestion**.
+- Skeleton placeholders carry no copy, so they never trigger #114, but final hydrated card/page copy MUST pass.
+- For legacy corpora (e.g., 190+ existing articles), **audit counts first**, fix UI templates, titles, and cards first, then rewrite historical articles in controlled batches of ~12 with real editorial review (never blind regex search-and-replace).

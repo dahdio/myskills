@@ -230,6 +230,11 @@ Every briefing, card, hero image, internal link cluster, and daily drop MUST pas
      - No `4000px` hero uploads, no PNG photos, no sound autoplay, max 1 autoplaying video per screen.
   5. **Accessibility Gate:**
      - Place-specific alt text, clean heading hierarchy (`1` H1, zero skipped levels), labels under icons, action-specific button labels, disabled buttons explain why, blur-then-live form error validation.
+  6. **Absolute Zero Dash Copy Gate (UX Feature #114 — HARD FAIL, No Warning Level):**
+     - **ZERO em dashes (`—`), ZERO en dashes (`–`), and ZERO hyphens (`-`) anywhere in visible copy:** `title`, `seoTitle`, `discoverTitle`, `og:title`, `subtitle`, `excerpt`, `heroAlt`, `verdictSummary`, `verdictBullets`, FAQ Q&A, headings, body prose (including compound words), tables, Rule 39 itinerary box, and card copy.
+     - Rewrite every compound and range in plain words (`well known`, `follow up`, `check in`, `power bank`, `60 second verdict`, `midrange`, `3 day`, `real cost per day`, `$80 to $110`, `Day 1 to Day 3`, colon/comma/period for pauses).
+     - Ignore ONLY strictly functional exceptions: URLs/slugs, code blocks/inline code/CSS/filenames/JSON keys, emails/technical IDs, negative numbers, legal hyphenated proper names, and markdown link/image targets.
+     - `validate_journal_post.py` **HARD FAILS** publish on any visible `—`, `–`, or `-` and reports the exact line number and rewrite suggestion.
 
 ## Stage-by-Stage Procedure
 

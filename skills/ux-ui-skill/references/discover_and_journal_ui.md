@@ -40,8 +40,8 @@ A visually polished page that fails Discover technical eligibility is a **BLOCK*
 
 ## Feature #101 — Journal Card Audit
 
-- **Card Title:** MUST render `discoverTitle || seoTitle` — never duplicate a long verbose H1.
-- **Card Excerpt:** MUST render **`verdictBullets[0]`** — 1 concise answer-first verdict bullet, never a long paragraph summary or repeated title.
+- **Card Title:** MUST render `discoverTitle || seoTitle` — never duplicate a long verbose H1. Must pass **Feature #114 (Absolute Zero Dash Rule)** — zero `—`, `–`, or `-` in card titles or excerpts.
+- **Card Excerpt:** MUST render **`verdictBullets[0]`** — 1 concise answer-first verdict bullet, never a long paragraph summary or repeated title. Must pass **Feature #114** (zero dashes/hyphens).
 - **Card Media:** `800x450` WebP `< 80 KB`, `aspect-ratio: 16 / 9`, explicit `width`/`height`, place-specific `alt >= 15` chars, zero CLS.
 - **Ergonomics & Spacing:**
   - **Mobile (`390px`):** Tap target `>= 48px`, card title `20px`, body/excerpt `16px`, card padding `16px`, title-to-excerpt gap `8px`.
@@ -64,7 +64,7 @@ A visually polished page that fails Discover technical eligibility is a **BLOCK*
 
 ## Feature #103 — Answer-First Title Audit (BLOCK on Clickbait)
 
-- `seoTitle` / `discoverTitle` target length **`<= 55–60` visual SERP width**, containing a verified number, concrete rule, or clear outcome.
+- `seoTitle` / `discoverTitle` target length **`<= 55–60` visual SERP width**, containing a verified number, concrete rule, or clear outcome, and **ZERO em dashes, en dashes, or hyphens (Feature #114 HARD BLOCK)** — use colon, comma, `to` for ranges, and plain words (`Thailand 3 Day Itinerary: $138 Per Day`, not `3-Day`).
 - **Banned Mystery / Clickbait Patterns:** `Trap?`, `Falle?`, `함정?`, `罠？`, `陷阱？`, `Shocking`, `Secret`, `You Won't Believe`, `Must See` (unless directly proven in paragraph 1 with primary data).
 - **Date Rule for Warnings:** `Scam Trap` or `Deadline` titles are valid ONLY when the exact date appears in the excerpt AND first 100 words.
 - **First 100 Words Contract:** Verdict box sits at the top and answers the title's promise immediately — zero intro fluff. UX audit MUST FAIL clickbait headlines even if a CTR scorer favors them.
@@ -75,7 +75,7 @@ A visually polished page that fails Discover technical eligibility is a **BLOCK*
 
 Itineraries rank on Page 1; every journal article UI must funnel authority cleanly into them:
 - **Visible Itinerary Data Box:** Every journal article renders a **Verified 3-Day & 5-Day Itineraries** card/data box showing live API cost/day, 3-day & 5-day totals, Day 1–3 route, best month, and 1 trap to avoid. On mobile (`390px`), this box must be accessible/scannable early — never buried unseen at the very bottom.
-- **Link Minimums & Anchors:** `>= 2` itinerary links (`-3-days` + `-5-days` for primary place) and `>= 5` total internal links. Anchor text MUST include `Place + Days + Cost/Day` (e.g., `Thailand 3-Day Itinerary, $138/Day`). Generic anchors (`3-day plan`, `read more`, `click here`) = **BLOCK**.
+- **Link Minimums & Anchors:** `>= 2` itinerary links (`-3-days` + `-5-days` URL slugs) and `>= 5` total internal links. Visible anchor text MUST include `Place + Days + Cost/Day` and pass **Feature #114** (zero dashes in visible copy, e.g., `Thailand 3 Day Itinerary, $138 per day` linking to `/itinerary/thailand-3-days`). Generic anchors (`3 day plan`, `read more`, `click here`) = **BLOCK**.
 - **Single-Truth Cost Match:** Daily cost displayed in journal UI MUST match the linked `/itinerary/[slug]` live API figure 1:1.
 - **Mobile Tables in Verdict / Itinerary Boxes:** Must restructure into stacked cards below **`640px`** — zero horizontal table scroll on phone.
 - **Itinerary Page UI (`/itinerary/[slug]`):** Quick Answer Strip within first 100 words, `TouristTrip` + `ItemList` + `FAQ` JSON-LD, and a **reciprocal journal briefings block** linking back to matching evergreen articles.

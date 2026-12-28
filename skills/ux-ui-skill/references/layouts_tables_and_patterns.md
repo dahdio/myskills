@@ -26,7 +26,7 @@ I18N/RTL.
 - **Alignment & Typography:** Text left-aligned; numbers **right-aligned** with `font-variant-numeric: tabular-nums` so every decimal/digit column aligns like a receipt.
 - **Row Separation:** Subtle horizontal hairlines (`6–8%` opacity) + row hover highlight; drop vertical column borders. Use zebra striping **only** on very wide tables.
 - **Pinning:** Pin the **first (identity) column** on horizontal scroll and pin the **header** on vertical scroll so row/column context never vanishes.
-- **Empty Cells:** Display an em-dash/dash `—` (never blank, never fake `0`).
+- **Empty Cells:** Display plain text `"N/A"` or `"None"` (never blank, never fake `0`, and never an em dash `—` per Feature #114 Absolute Zero Dash Rule).
 - **Truncation:** Truncate long text with ellipsis + hover tooltip; **NEVER truncate numbers**.
 - **Row Actions:** Reveal on row hover/focus on desktop; single **kebab menu** on touch. Never render 50 pencil icons across 50 rows.
 - **Sorting:** Show sort direction arrow **only** on the active sorted column.

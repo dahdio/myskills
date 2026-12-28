@@ -320,6 +320,8 @@ def load_shared_ux_thresholds() -> tuple[dict, list[str]]:
                 ("body_text_min_ratio", ux_data.get("accessibility_and_contrast", {}).get("body_text_min_ratio"), j_r41.get("enforce_layout_and_a11y_gate", {}).get("body_contrast_min")),
                 ("mobile_tap_target_min_px", ux_data.get("modes", {}).get("mobile_app", {}).get("tap_target_min_px"), j_r41.get("enforce_layout_and_a11y_gate", {}).get("mobile_tap_target_min_px")),
                 ("desktop_tap_target_min_px", ux_data.get("modes", {}).get("web_app", {}).get("tap_target_min_px"), j_r41.get("enforce_layout_and_a11y_gate", {}).get("desktop_tap_target_min_px")),
+                ("no_dash_visible_copy", ux_data.get("product_decision_overrides", {}).get("no_dash_visible_copy"), j_r41.get("enforce_no_dash_gate", {}).get("mode")),
+                ("no_dash_hard_fail", ux_data.get("product_decision_overrides", {}).get("no_dash_hard_fail"), j_r41.get("enforce_no_dash_gate", {}).get("hard_fail")),
             ]
             for label, ux_val, j_val in pairs:
                 if j_val is not None and ux_val != j_val:
@@ -333,6 +335,162 @@ def load_shared_ux_thresholds() -> tuple[dict, list[str]]:
 
 
 UX_THRESHOLDS, UX_THRESHOLD_CONFLICTS = load_shared_ux_thresholds()
+
+LEGAL_HYPHEN_PROPER_NAMES = (
+    "Timor-Leste",
+    "Guinea-Bissau",
+    "Baden-Baden",
+    "Saint-Tropez",
+    "Saint-Malo",
+    "Aix-en-Provence",
+    "Chamonix-Mont-Blanc",
+    "Port-au-Prince",
+    "Stratford-upon-Avon",
+    "Sainte-Chapelle",
+    "Saint-Germain",
+    "Mont-Saint-Michel",
+    "Ile-de-France",
+    "Île-de-France",
+    "Côte-d'Azur",
+    "Shah-i-Zinda",
+    "Gur-e-Amir",
+    "Lyabi-Hauz",
+    "Bibi-Khanym",
+    "Corong-Corong",
+    "Al-Ahli",
+    "Al-Nassr",
+    "Al-Ula",
+    "Rolls-Royce",
+    "Mercedes-Benz",
+    "Coca-Cola",
+    "Port-of-Spain",
+    "Clermont-Ferrand",
+    "Val-d'Isère",
+    "Garmisch-Partenkirchen",
+)
+
+VISIBLE_FM_SCALAR_KEYS = {
+    "title",
+    "seotitle",
+    "discovertitle",
+    "subtitle",
+    "excerpt",
+    "heroalt",
+    "verdictsummary",
+    "alertbanner",
+    "ymyldisclaimer",
+    "authorrole",
+}
+VISIBLE_FM_BLOCK_KEYS = {"verdictbullets", "faq", "corrections"}
+PLAIN_COMPOUND_REWRITES = (
+    (r"\bmid-range\b", "midrange"),
+    (r"\bwell-known\b", "well known"),
+    (r"\bfollow-up\b", "follow up"),
+    (r"\bcheck-in\b", "check in"),
+    (r"\bpower-bank\b", "power bank"),
+    (r"\b60-second\b", "60 second"),
+    (r"\breal-cost\b", "real cost"),
+    (r"\b(\d+)-day\b", r"\1 day"),
+    (r"\b(\d+)-days\b", r"\1 days"),
+    (r"\b(\d+)-hour\b", r"\1 hour"),
+    (r"\b(\d+)-minute\b", r"\1 minute"),
+)
+
+
+def _strip_functional_dashes(text: str) -> str:
+    """Remove functional syntax where dashes are legally required (URLs, code, targets, emails, negatives, proper names)."""
+    cleaned = re.sub(r"`[^`]*`", " ", text)
+    cleaned = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = re.sub(r"https?://\S+", " ", cleaned)
+    cleaned = re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", " ", cleaned)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    for proper in LEGAL_HYPHEN_PROPER_NAMES:
+        cleaned = re.sub(re.escape(proper), " ", cleaned, flags=re.I)
+    # Negative numbers / minus math (e.g. -5°C, -$12, -3%)
+    cleaned = re.sub(r"(?<![A-Za-z0-9])-(?=[$€£¥₩₪]?\d)", " ", cleaned)
+    return cleaned
+
+
+def suggest_no_dash_rewrite(visible_text: str) -> str:
+    """Produce a plain-word rewrite suggestion for a visible string containing em/en dash or hyphen."""
+    s = visible_text.strip()
+    for pat, repl in PLAIN_COMPOUND_REWRITES:
+        s = re.sub(pat, repl, s, flags=re.I)
+    # Numeric/currency/day ranges: $80-$110, 3-5, Day 1-3
+    s = re.sub(r"([$€£¥₩₪]?\d[\d,.]*)\s*[–—-]\s*([$€£¥₩₪]?\d[\d,.]*)", r"\1 to \2", s)
+    s = re.sub(r"\s+[—–-]\s+", ", ", s)
+    s = s.replace("—", ", ").replace("–", " to ")
+    # Remaining word-word hyphens -> space
+    s = re.sub(r"(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])", " ", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s
+
+
+def scan_rule41_visible_dashes(fm_lines: list[str], body: str, body_start_line: int) -> list[tuple[int, str, str, str]]:
+    """
+    Rule 41 / UX Feature #114 (Absolute Zero Dash Rule):
+    Scan visible frontmatter fields + body prose/headings/tables for em dash, en dash, or hyphen.
+    Returns list of (line_no, field_or_section, bad_chars, rewrite_suggestion).
+    """
+    hits: list[tuple[int, str, str, str]] = []
+
+    # 1. Scan visible frontmatter lines (line_no = 1-based file line; fm starts at line 2)
+    current_block = ""
+    for idx, raw_line in enumerate(fm_lines):
+        line_no = idx + 2
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        top_m = re.match(r"^([A-Za-z0-9_]+):\s*(.*)$", raw_line)
+        if top_m and not raw_line.startswith(" "):
+            key = top_m.group(1).lower()
+            val = top_m.group(2).strip().strip('"').strip("'")
+            current_block = key if key in VISIBLE_FM_BLOCK_KEYS else ""
+            if key in VISIBLE_FM_SCALAR_KEYS and val:
+                cleaned = _strip_functional_dashes(val)
+                found = sorted(set(ch for ch in ("—", "–", "-") if ch in cleaned))
+                if found:
+                    hits.append((line_no, f"frontmatter:{top_m.group(1)}", "".join(found), suggest_no_dash_rewrite(val)))
+            continue
+        if current_block:
+            # Strip YAML list bullet "- " and optional q:/a:/question:/answer: prefix
+            val = re.sub(r"^\s*-\s+", "", raw_line)
+            val = re.sub(r"^\s*(?:q|a|question|answer):\s*", "", val, flags=re.I).strip().strip('"').strip("'")
+            if val:
+                cleaned = _strip_functional_dashes(val)
+                found = sorted(set(ch for ch in ("—", "–", "-") if ch in cleaned))
+                if found:
+                    hits.append((line_no, f"frontmatter:{current_block}", "".join(found), suggest_no_dash_rewrite(val)))
+
+    # 2. Scan visible article body lines (skip code fences, hr, table separator rows, ::destination embeds)
+    in_code_fence = False
+    for offset, raw_line in enumerate(body.split("\n")):
+        line_no = body_start_line + offset
+        stripped = raw_line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_code_fence = not in_code_fence
+            continue
+        if in_code_fence or not stripped:
+            continue
+        if re.match(r"^::destinations?\[[^\]]+\]$", stripped):
+            continue
+        if re.match(r"^[-*_]{3,}$", stripped):
+            continue
+        # Skip markdown table alignment divider row like | --- | ---: |
+        if stripped.startswith("|") and re.match(r"^\|[\s:| -]+\|$", stripped) and "-" in stripped and not re.search(r"[A-Za-z0-9]", stripped):
+            continue
+
+        # Strip markdown list bullet marker ("- item") or blockquote prefix ("> - item")
+        visible_line = re.sub(r"^(\s*(?:>\s*)?)-\s+", r"\1", raw_line)
+        section = "heading" if re.match(r"^#{1,6}\s+", stripped) else ("table" if stripped.startswith("|") else "body")
+        cleaned = _strip_functional_dashes(visible_line)
+        found = sorted(set(ch for ch in ("—", "–", "-") if ch in cleaned))
+        if found:
+            snippet = visible_line.strip()[:120]
+            hits.append((line_no, section, "".join(found), suggest_no_dash_rewrite(snippet)))
+
+    return hits
 
 STATIC_ROUTES = {
     "/",
@@ -421,7 +579,7 @@ def is_valid_internal_link(href: str, valid_slugs, journal_paths: set[str]) -> b
     return False
 
 
-def validate_file(filepath: str, valid_slugs, journal_paths: set[str], strict_expiry: bool = False):
+def validate_file(filepath: str, valid_slugs, journal_paths: set[str], strict_expiry: bool = False, strict_no_dash: bool = False):
     if not os.path.isfile(filepath):
         print(f"FAIL: File not found: {filepath}")
         return 1, None
@@ -756,6 +914,16 @@ def validate_file(filepath: str, valid_slugs, journal_paths: set[str], strict_ex
             if "autoplay" not in vlow and "<track" not in vlow:
                 errors.append("[Rule 41/UX Video Gate] Speech/demo <video> must include <track kind=\"captions\"> (.vtt/.srt).")
 
+    # Rule 41 / UX Feature #114: Absolute Zero Dash Rule (HARD FAIL, no warning level)
+    no_dash_mode = UX_THRESHOLDS.get("product_decision_overrides", {}).get("no_dash_visible_copy", "absolute")
+    if no_dash_mode == "absolute" and ((is_discover_v32 and not noindex_val) or strict_no_dash):
+        dash_hits = scan_rule41_visible_dashes(fm.split("\n"), body, body_start_line)
+        for d_line, d_sec, d_chars, d_rewrite in dash_hits:
+            errors.append(
+                f"[Rule 41/UX #114 No Dash] Line {d_line} ({d_sec}) contains banned visible dash '{d_chars}'. "
+                f"Rewrite suggestion: {d_rewrite}"
+            )
+
     # Heading order check in body (no H1 in body, no skipped levels H2 -> H4)
     prev_level = 1
     for offset, line in enumerate(body.split("\n")):
@@ -1047,8 +1215,9 @@ def validate_cross_file_hreflang(metas: list[dict]) -> int:
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     strict_expiry = "--strict-expiry" in sys.argv[1:]
+    strict_no_dash = "--strict-no-dash" in sys.argv[1:]
     if not args:
-        print("Usage: python validate_journal_post.py [--strict-expiry] <path-or-glob-to-md-file> [...]")
+        print("Usage: python validate_journal_post.py [--strict-expiry] [--strict-no-dash] <path-or-glob-to-md-file> [...]")
         sys.exit(1)
 
     expanded = []
@@ -1075,7 +1244,7 @@ def main():
 
     metas = []
     for path in expanded:
-        code, meta = validate_file(path, valid_slugs, journal_paths, strict_expiry=strict_expiry)
+        code, meta = validate_file(path, valid_slugs, journal_paths, strict_expiry=strict_expiry, strict_no_dash=strict_no_dash)
         if code != 0:
             exit_code = 1
         if meta:

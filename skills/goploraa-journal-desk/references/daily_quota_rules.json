@@ -261,6 +261,37 @@
         "mobile_table_stack_max_px": 640,
         "mobile_lcp_max_sec": 2.5,
         "cls_max": 0.0
+      },
+      "enforce_no_dash_gate": {
+        "feature": "UX Feature #114: Absolute Zero Dash Rule in All Visible Copy",
+        "mode": "absolute",
+        "hard_fail": true,
+        "banned_visible_dashes": ["—", "–", "-"],
+        "scan_targets": [
+          "title",
+          "seoTitle",
+          "discoverTitle",
+          "og_title",
+          "subtitle",
+          "excerpt",
+          "heroAlt",
+          "verdictSummary",
+          "verdictBullets",
+          "faq",
+          "headings",
+          "body_prose",
+          "compound_words",
+          "tables",
+          "card_copy"
+        ],
+        "ignore_functional_exceptions": [
+          "urls_and_slugs",
+          "code_blocks_and_inline_code",
+          "markdown_link_and_image_targets",
+          "emails_and_technical_ids",
+          "negative_numbers",
+          "legal_hyphenated_proper_names"
+        ]
       }
     }
   }

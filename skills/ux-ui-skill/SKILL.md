@@ -3,27 +3,27 @@ name: ux-ui-skill
 description: >-
   Comprehensive UX/UI engineering, design-system, interaction, responsive architecture, media
   optimization, Google Discover + Journal UI integration, and Product Decision Override skill
-  (113 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or Landing Page
+  (114 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or Landing Page
   modes; audits and fixes visual hierarchy, Goploraa & semantic tokens, 8px spacing, 1.25 type
   scale, concentric radii, dual tinted shadows, optional toggle-only dark mode (light default
   always), invisible scrollbar with scroll affordance checks, same-PR layout-mirroring skeletons,
-  OKLCH gradients, WCAG contrast, borderless discipline, inputs/buttons/OTP/sliders/dropdowns/
-  toggles/tabs/context menus, tables & density, modals/sheets/drawers, optimistic UI, motion
-  timings, billing/quota/permissions, i18n/RTL, typography/icons, WebP/AVIF/WebM/MP4 media
-  pipelines with exact cwebp/ffmpeg commands, and Features 99-113 Discover eligibility, Hero Match
-  Gate, Journal cards, Rule 39 itinerary boxes, Author E-E-A-T, and cross-skill single-source
-  thresholds with goploraa-journal-desk. Use when designing, building, auditing, restyling, or
-  reviewing any UI screen, component, form, table, dashboard, landing page, journal/itinerary page,
-  or media asset.
+  absolute zero dash rule in all visible copy (Feature 114), OKLCH gradients, WCAG contrast,
+  borderless discipline, inputs/buttons/OTP/sliders/dropdowns/toggles/tabs/context menus, tables &
+  density, modals/sheets/drawers, optimistic UI, motion timings, billing/quota/permissions,
+  i18n/RTL, typography/icons, WebP/AVIF/WebM/MP4 media pipelines with exact cwebp/ffmpeg commands,
+  and Features 99-114 Discover eligibility, Hero Match Gate, Journal cards, Rule 39 itinerary
+  boxes, Author E-E-A-T, and cross-skill single-source thresholds with goploraa-journal-desk. Use
+  when designing, building, auditing, restyling, or reviewing any UI screen, component, form,
+  table, dashboard, landing page, journal/itinerary page, or media asset.
 ---
 
-# UX/UI Engineering Skill (`ux-ui-skill` — 113 Rules)
+# UX/UI Engineering Skill (`ux-ui-skill` — 114 Rules)
 
 Turns any screen, component, design system, journal/itinerary experience, or media pipeline into
-production-grade, anti-AI-slop product craft. Enforces **113 concrete UX/UI engineering rules**
+production-grade, anti-AI-slop product craft. Enforces **114 concrete UX/UI engineering rules**
 across **4 auto-detected platform modes**, **9 focused command workflows**, **bidirectional
-Discover + Journal integration (Features 99–110)**, **intentional UX & skeleton governance
-(Features 111–113)**, **Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit
+Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton & copy governance
+(Features 111–114)**, **Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit
 contract.
 
 ## 1. Auto-Detect Mode (Always Run First)
@@ -50,6 +50,7 @@ affordance, WCAG contrast, keyboard focus ring, or CLS actually fails):
 4. **Lucide Icons Locked:** Keep **Lucide** as Goploraa's single icon library for now — enforce type-locked sizing (`16 / 20 / 24px`) and text-inherited coloring, and **do NOT** flag Lucide as a fail or require switching to Phosphor.
 5. **Neumorphic `.neo-card` Surface Locked:** Tactile warm-sandstone `.neo-card` styling is Goploraa's current brand look — **never** flag it as `BLOCK` or `FIX` (at most optional `POLISH` if requested), **unless** contrast (`< 4.5:1` text / `< 3:1` input border), focus ring visibility, or CLS fails.
 6. **Same-PR Skeleton Mirroring (#113):** Every card, table, or page-layout change MUST update its corresponding loading skeleton in the **same PR / same commit** so skeleton geometry matches live layout 1:1 with zero CLS.
+7. **Absolute Zero Dash Rule in All Visible Copy (#114 — HARD BLOCK):** ZERO em dashes (`—`), ZERO en dashes (`–`), and ZERO hyphens (`-`) anywhere in visible copy — including hero, nav, buttons, cards, titles, `seoTitle`, `discoverTitle`, `og:title`, excerpts, verdicts, headings, body articles, compound words, tables, Rule 39 box, labels, errors, empty states, footer, and alt text. No warning tier — **HARD FAIL / BLOCK**. Use colon (`Cost per day: $92`), comma, period, the word `to` for ranges (`$80 to $110`, `Day 1 to Day 3`, `3 to 5 days`), and plain-word rewrites (`well known`, `follow up`, `check in`, `power bank`, `60 second verdict`, `real cost per day`). Functional exceptions ONLY: URLs/slugs, code/CSS/filenames/JSON keys, emails/technical IDs, negative numbers, legal proper names, and exact echoed user search text.
 
 ## 3. Cross-Skill Router (Feature #110 — Mandatory)
 
@@ -78,7 +79,7 @@ Activate the matching workflow scope when the user invokes a command or requests
 | `/ux-media` | Full image & video audit (WebP/AVIF/JPG/PNG/SVG/no-GIF, WebM/MP4/AV1, dimensions, KB caps, `srcset`, CLS, alt, **Hero Match Gate <=2 reuses, mandatory `1280x720` JPG OG + WebP on-page hero**, posters, autoplay, captions). **BLOCK** on Discover media failure. | [media_images_and_video.md](./references/media_images_and_video.md) + [discover_and_journal_ui.md](./references/discover_and_journal_ui.md) |
 | `/ux-media convert` | Outputs **exact, runnable `cwebp` and `ffmpeg` commands** for every image and video asset (JPG/PNG->WebP, AVIF hero, WebP->OG JPG, MP4->WebM, H.264 compress). | [media_images_and_video.md](./references/media_images_and_video.md) |
 
-## 5. Core Non-Negotiable Laws (Features 1–113 Quick Gate)
+## 5. Core Non-Negotiable Laws (Features 1–114 Quick Gate)
 
 Load the deep reference files whenever auditing or implementing that domain. Never violate these
 universal guardrails:
@@ -91,6 +92,7 @@ universal guardrails:
 6. **Product Identity (#59–#60, #65–#73):** Product-matched loaded fonts (with `tabular-nums`) and one icon library (Lucide locked for Goploraa, sizes `16/20/24px`). Kill gradient-blob floating login cards, vanity dashboard charts, and 50-pencil action columns.
 7. **I18N / RTL & Media Integrity (#72, #74–#96):** Budget `+30%` text expansion (`min-width` + padding), locale `Intl` formatting, selective RTL icon mirroring. WebP default images, JPG-only `1280x720` OG images, zero GIFs, zero PNG photos, WebM + MP4 video pair with WebP poster and SRT/VTT captions, strict Hero Match Gate (`<= 2` reuses, place-accurate).
 8. **Discover + Journal Integration (#99–#110):** On `/journal`, `/itinerary`, and homepage feeds, enforce `max-image-preview:large`, `1280x720` WebP hero + JPG OG, answer-first `discoverTitle || seoTitle` cards (`<= 60` width) + `verdictBullets[0]` excerpt, evergreen-only main feed + archive toggle, featured `>= 85`, pillar caps `30% / 20%`, Rule 39 itinerary data box + `>= 2` itinerary / `>= 5` internal links + 1:1 live cost match, visible `/authors/david-h` & `/authors/elena-r` E-E-A-T bylines, mobile `LCP < 2.5s` / zero CLS, `<= 20/day` hard cap, no fake freshness, and single-source threshold sync with `goploraa-journal-desk` Rule 41.
+9. **Absolute Zero Dash Copy Gate (#114 — HARD BLOCK):** Zero em dashes (`—`), zero en dashes (`–`), and zero hyphens (`-`) in ANY visible copy across UI, titles, cards, tables, alt text, and article body prose (including compound words). Always rewrite naturally in plain words (`to` for ranges, colon/comma/period for pauses); preserve only strictly functional exceptions (URLs/slugs, code/CSS/filenames/JSON keys, emails/IDs, negative numbers, legal proper names, user-typed echo).
 
 ## 6. Reference Manuals (Progressive Disclosure)
 
@@ -98,7 +100,7 @@ Read ONLY the manual(s) required for the active command or user task:
 
 - **Visual Craft, Tokens, Goploraa Palette, Optional Dark Mode (#112), Typography, Icons & Contrast (#6–#34, #59–#60, #70–#71, #112):**
   [design_tokens_and_visual_craft.md](./references/design_tokens_and_visual_craft.md)
-- **Interactive Controls, Forms, Motion, Invisible Scrollbars (#111), Mirroring Skeletons (#113), Notifications, Undo & Gestures (#35–#54, #61–#64, #111, #113):**
+- **Interactive Controls, Forms, Motion, Invisible Scrollbars (#111), Mirroring Skeletons (#113), Absolute Zero Dash Copy (#114), Notifications, Undo & Gestures (#35–#54, #61–#64, #111, #113, #114):**
   [interaction_and_components.md](./references/interaction_and_components.md)
 - **Responsive Grids, Tables, Containers, Billing/Quota/Share, AI/Kanban/Multiplayer, Archetypes & I18N (#1–#5, #55–#58, #65–#69, #72–#73):**
   [layouts_tables_and_patterns.md](./references/layouts_tables_and_patterns.md)
@@ -124,7 +126,7 @@ Every audit or review response MUST follow this exact structure — never emit v
 - **Overall Score:** PASS | FIX | BLOCK
 
 ### 1. Priority Queue
-1. **BLOCK** — Ship-stoppers (Discover eligibility failures, Hero Match/OG JPG fails, hidden E-E-A-T bylines, missing/buried Rule 39 itinerary box, contrast fails, broken mobile inputs/zoom, `outline: none`, mobile wide tables `<700px`, trapped scroll / zero-hint horizontal rails, stale skeletons causing CLS > 0, security/permissions leaks, broken iOS video, destructive UX traps).
+1. **BLOCK** — Ship-stoppers (Discover eligibility failures, Hero Match/OG JPG fails, hidden E-E-A-T bylines, missing/buried Rule 39 itinerary box, **any em dash `—`, en dash `–`, or hyphen `-` in visible copy (#114)**, contrast fails, broken mobile inputs/zoom, `outline: none`, mobile wide tables `<700px`, trapped scroll / zero-hint horizontal rails, stale skeletons causing CLS > 0, security/permissions leaks, broken iOS video, destructive UX traps).
 2. **FIX** — Structural & usability defects (off-scale spacing/type, missing blur validation, wrong notification surface, missing loading width lock, missing `@media (hover: hover)` guards, unpersisted filter URL state).
 3. **POLISH** — Craft & micro-UX upgrades (concentric radii, micro-motion timings, View Transitions, tabular numerals, scroll edge fades).
 
