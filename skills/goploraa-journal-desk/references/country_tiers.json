@@ -1,0 +1,122 @@
+{
+  "priority_rule": "Prioritize all 29 Tier 1 countries (grouped into 16 primary language packs plus zh for HK/SG) and 51 Tier 2 markets first for high CPM/RPM and Journey by Mediavine eligibility, plus 72 Tier 3 markets (80%+ coverage) for volume, origin corridors, and emerging trends. Always scan Trends by language market as well as by country (check each English geo US/GB/AU/NZ separately; scan DE/AT/CH together; FR/BE/LU/CH together).",
+  "stop_rule_minutes": 20,
+  "minimum_sample_rule": {
+    "min_sessions": 300,
+    "min_ai_citations": 30,
+    "policy": "Do not change headline strategy from a post with fewer than 300 sessions or fewer than 30 AI citations."
+  },
+  "localization_file": "references/localization.json",
+  "waves": {
+    "wave_1_launch_now": {
+      "description": "7 core language packs covering 18 Tier 1 countries with highest immediate ROI",
+      "packs": [
+        { "lang": "en", "path": "/journal", "countries": ["US", "CA", "AU", "NZ", "GB", "IE", "SG", "HK"] },
+        { "lang": "es", "path": "/es/journal", "countries": ["ES"] },
+        { "lang": "de", "path": "/de/journal", "countries": ["DE", "AT", "CH"] },
+        { "lang": "fr", "path": "/fr/journal", "countries": ["FR", "BE", "LU"] },
+        { "lang": "it", "path": "/it/journal", "countries": ["IT"] },
+        { "lang": "pt", "path": "/pt/journal", "countries": ["PT"] },
+        { "lang": "nl", "path": "/nl/journal", "countries": ["NL"] }
+      ]
+    },
+    "wave_2_high_income_en_fallback": {
+      "description": "High-income APAC & Middle East markets (publish English first, localized second for Gulf/Israel)",
+      "packs": [
+        { "lang": "ja", "path": "/ja/journal", "countries": ["JP"] },
+        { "lang": "ko", "path": "/ko/journal", "countries": ["KR"] },
+        { "lang": "zh", "path": "/zh/journal", "countries": ["HK", "SG"], "note": "Use Traditional zh-Hant-HK for Hong Kong and Simplified zh-Hans-SG for Singapore" },
+        { "lang": "ar", "path": "/ar/journal", "dir": "rtl", "countries": ["QA", "SA", "AE"] },
+        { "lang": "he", "path": "/he/journal", "dir": "rtl", "countries": ["IL"] }
+      ]
+    },
+    "wave_3_nordics_and_iceland": {
+      "description": "High-English Nordic markets (publish en-GB first; add native version within 48h for local breakouts)",
+      "packs": [
+        { "lang": "da", "path": "/da/journal", "countries": ["DK"] },
+        { "lang": "fi", "path": "/fi/journal", "countries": ["FI"] },
+        { "lang": "no", "hreflang": "nb-NO", "path": "/no/journal", "countries": ["NO"] },
+        { "lang": "sv", "path": "/sv/journal", "countries": ["SE"] },
+        { "lang": "is", "path": "/is/journal", "countries": ["IS"] }
+      ]
+    }
+  },
+  "language_market_clusters": {
+    "english_split": {
+      "rule": "Check US, GB, AU, NZ, CA, IE, SG, HK separately because an English trend in US does not automatically trend in GB, AU, or NZ.",
+      "geos": ["US", "GB", "AU", "NZ", "CA", "IE", "SG", "HK"]
+    },
+    "dach_german": {
+      "rule": "A German trend in DE usually matters across AT, CH (de-CH), and LU (de-LU). Use EUR for DE/AT/LU and CHF for CH.",
+      "geos": ["DE", "AT", "CH", "LU"]
+    },
+    "francophone": {
+      "rule": "A French trend in FR often crosses into BE (fr-BE), LU (fr-LU), CH (fr-CH), and CA (fr-CA).",
+      "geos": ["FR", "BE", "LU", "CH", "CA"]
+    },
+    "dutch_benelux": {
+      "rule": "Check NL and BE (nl-BE) together.",
+      "geos": ["NL", "BE"]
+    },
+    "italian_swiss": {
+      "rule": "Check IT and CH (it-CH) together.",
+      "geos": ["IT", "CH"]
+    },
+    "hispanic": {
+      "rule": "ES is primary Tier 1 Spanish market; monitor US Hispanic and Tier 2 MX/AR/CL/CO separately for regional breakouts.",
+      "geos": ["ES", "MX", "AR", "CL", "CO"]
+    },
+    "lusophone": {
+      "rule": "PT is Tier 1 EUR; BR is Tier 2 BRL with separate seasonal timing and departure hubs.",
+      "geos": ["PT", "BR"]
+    },
+    "gulf_arabic": {
+      "rule": "AE, SA, and QA share high-spend outbound holiday windows (Eid, winter sun, Europe summer); publish EN first, AR RTL second.",
+      "geos": ["AE", "SA", "QA"]
+    }
+  },
+  "tier_1_locales_live": [
+    { "code": "en", "name": "English", "path": "/journal", "dir": "ltr", "currency": "USD", "wave": 1, "hreflang": ["en", "en-US", "en-CA", "en-AU", "en-NZ", "en-GB", "en-IE", "en-SG", "en-HK"], "countries": ["US", "CA", "AU", "NZ", "GB", "IE", "SG", "HK"] },
+    { "code": "es", "name": "Español", "path": "/es/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["es", "es-ES"], "countries": ["ES"] },
+    { "code": "de", "name": "Deutsch", "path": "/de/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["de", "de-DE", "de-AT", "de-CH", "de-LU"], "countries": ["DE", "AT", "CH", "LU"] },
+    { "code": "fr", "name": "Français", "path": "/fr/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["fr", "fr-FR", "fr-BE", "fr-LU", "fr-CH", "fr-CA"], "countries": ["FR", "BE", "LU", "CH", "CA"] },
+    { "code": "it", "name": "Italiano", "path": "/it/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["it", "it-IT", "it-CH"], "countries": ["IT", "CH"] },
+    { "code": "pt", "name": "Português", "path": "/pt/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["pt", "pt-PT"], "countries": ["PT"] },
+    { "code": "nl", "name": "Nederlands", "path": "/nl/journal", "dir": "ltr", "currency": "EUR", "wave": 1, "hreflang": ["nl", "nl-NL", "nl-BE"], "countries": ["NL", "BE"] },
+    { "code": "ja", "name": "日本語", "path": "/ja/journal", "dir": "ltr", "currency": "JPY", "wave": 2, "hreflang": ["ja", "ja-JP"], "countries": ["JP"] },
+    { "code": "ko", "name": "한국어", "path": "/ko/journal", "dir": "ltr", "currency": "KRW", "wave": 2, "hreflang": ["ko", "ko-KR"], "countries": ["KR"] },
+    { "code": "zh", "name": "繁體中文", "path": "/zh/journal", "dir": "ltr", "currency": "HKD", "wave": 2, "hreflang": ["zh-Hant-HK", "zh-Hans-SG"], "countries": ["HK", "SG"] },
+    { "code": "ar", "name": "العربية", "path": "/ar/journal", "dir": "rtl", "currency": "AED", "wave": 2, "hreflang": ["ar", "ar-QA", "ar-SA", "ar-AE"], "countries": ["QA", "SA", "AE"] },
+    { "code": "he", "name": "עברית", "path": "/he/journal", "dir": "rtl", "currency": "ILS", "wave": 2, "hreflang": ["he", "he-IL"], "countries": ["IL"] },
+    { "code": "da", "name": "Dansk", "path": "/da/journal", "dir": "ltr", "currency": "DKK", "wave": 3, "hreflang": ["da", "da-DK"], "countries": ["DK"] },
+    { "code": "fi", "name": "Suomi", "path": "/fi/journal", "dir": "ltr", "currency": "EUR", "wave": 3, "hreflang": ["fi", "fi-FI"], "countries": ["FI"] },
+    { "code": "no", "name": "Norsk", "path": "/no/journal", "dir": "ltr", "currency": "NOK", "wave": 3, "hreflang": ["nb", "nb-NO"], "countries": ["NO"] },
+    { "code": "sv", "name": "Svenska", "path": "/sv/journal", "dir": "ltr", "currency": "SEK", "wave": 3, "hreflang": ["sv", "sv-SE"], "countries": ["SE"] },
+    { "code": "is", "name": "Íslenska", "path": "/is/journal", "dir": "ltr", "currency": "ISK", "wave": 3, "hreflang": ["is", "is-IS"], "countries": ["IS"] }
+  ],
+  "tier_1_core": [
+    "US", "CA", "AU", "NZ", "GB", "IE", "DE", "FR", "NL", "BE",
+    "LU", "CH", "AT", "DK", "FI", "NO", "SE", "IT", "ES", "JP"
+  ],
+  "tier_1_high_income_additions": [
+    "SG", "KR", "HK", "IS", "PT", "IL", "QA", "SA", "AE"
+  ],
+  "tier_2": [
+    "PL", "CZ", "HU", "RO", "BG", "HR", "SI", "SK", "EE", "LV",
+    "LT", "RS", "BA", "ME", "UA", "BY", "GR", "CY", "MT", "AD",
+    "MY", "ID", "TH", "PH", "BN", "CN", "KZ", "MO", "NP", "FJ",
+    "BR", "MX", "AR", "CL", "CO", "PE", "EC", "UY", "PY", "BO",
+    "GY", "CR", "PA", "DO", "PR", "BS", "OM", "TR", "EG", "MA",
+    "ZA"
+  ],
+  "tier_3_priority_80_pct": [
+    "TZ", "KE", "UG", "RW", "ET", "MU", "SC", "MG", "MZ", "MW",
+    "ZM", "ZW", "BI", "DJ", "NG", "GH", "SN", "CI", "CM", "BJ",
+    "BF", "CV", "GM", "GN", "ML", "NE", "TG", "AO", "BW", "NA",
+    "GA", "LS", "SZ", "IN", "VN", "LK", "MV", "BD", "PK", "BT",
+    "KH", "LA", "AM", "AZ", "GE", "KG", "MN", "UZ", "DZ", "TN",
+    "BH", "JO", "KW", "LB", "BZ", "SV", "GT", "HN", "NI", "SR",
+    "BB", "DM", "GD", "JM", "LC", "TT", "AL", "MD", "MK", "WS",
+    "TO", "PG"
+  ]
+}

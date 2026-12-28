@@ -1,0 +1,267 @@
+{
+  "rule": "Rule 25 + Rule 8: Trend-First Selection & Twice-Daily Full Drop Cadence (8:00 AM 20 Posts + 8:00 PM Relevance Audit & Fresh 20 Posts)",
+  "timezone": "Africa/Dar_es_Salaam",
+  "selection_method": {
+    "name": "Trend-First Selection",
+    "scan_order": [
+      "Tier 1: ALL 29 countries first (Core 20 + High-Income Additions 9)",
+      "Tier 2: ALL 51 countries second",
+      "Tier 3: 80%+ coverage (72 priority countries) third"
+    ],
+    "timeframes_per_geo": ["4h", "24h", "48h", "7d"],
+    "required_fields_per_trend": [
+      "exact_trend_phrase",
+      "search_volume",
+      "growth_pct",
+      "status_active_or_lasted",
+      "news_source",
+      "high_interest_region"
+    ],
+    "per_country_ranking": "Sort by relevance -> volume -> recency (4h Active at 20K+ beats 7d at 20K+; 7d mega-trends >= 500K+ stay top). Keep Top 20 travelable trends per country; explicitly kill non-travel noise with reason.",
+    "one_trend_one_post": "Each published post MUST map to one exact searched trend phrase, include that exact phrase in the title with Hook + Curiosity Gap + Payoff + travel angle, and print full Trend Proof in the Approval Summary.",
+    "no_policy_filler_override": "No agent-invented policy cluster may ever replace a higher-ranked Active live Google Trends breakout.",
+    "rollover_pool": "Unselected Active high-ranked trends in the Tier 1/2/3 candidate pool roll forward to the next run if still Active."
+  },
+  "global_trend_expansion": {
+    "rule": "Rule 9: Global Trend Expansion (replaces old max-2 cap)",
+    "detection_triggers_any_of": [
+      "Same normalized entity/phrase is Active in 3 or more Tier 1 countries",
+      "Combined search volume across geos exceeds 500,000 (500K+)",
+      "Ranked #1 in any Tier 1 country at >= 100,000 (100K+)"
+    ],
+    "cross_window_and_geo_merge": "Merge all windows (4h, 24h, 48h, 7d) and geos into ONE global trend and ONE combined Trend Proof block.",
+    "max_localized_posts_per_drop": 5,
+    "max_localized_posts_per_day": 10,
+    "distinct_angle_requirement": "Each localized post must have a different origin, language, currency, departure airports, live destination cards, and travel angle (zero duplicates).",
+    "quota_counting": "Counts as 1 trend for ranking; each localized post counts toward the 20-post drop quota and Tier quota (e.g., Ranks #1-5 = Cluster A). Remaining languages/geos roll forward to the next run if still Active.",
+    "sensitive_death_disaster_gate": {
+      "primary_sources_only": ["family spokesperson", "BBC", "Reuters", "AP", "official statement"],
+      "ban_sources": ["TikTok", "unverified social rumors"],
+      "no_hype_hook": true,
+      "no_affiliate_above_verdict": true,
+      "exclude_private_non_travel": ["private home", "ranch", "funeral", "family details"],
+      "public_places_only": ["filming locations", "hometown public places", "museum", "theatre", "stadium", "birthplace public memorial"],
+      "review_after_max_hours": 72
+    },
+    "reference_test_case": "Clint Eastwood -> 1 Global Trend -> 5 distinct localized angles (en/US California, de/AT Hohenwerfen, es/ES Tabernas & Sad Hill, fr/FR Europe from Paris, it/IT Sergio Leone & Cinecitta) in Cluster A #1-5."
+  },
+  "allowed_pillars": [
+    "trending-now",
+    "where-and-when",
+    "real-budgets",
+    "head-to-head",
+    "visa-and-logistics",
+    "culture-film-sport"
+  ],
+  "per_drop_target": {
+    "total": 20,
+    "tier_1": { "count": 12, "share_pct": 60 },
+    "tier_2": { "count": 5, "share_pct": 25 },
+    "tier_3": { "count": 3, "share_pct": 15 }
+  },
+  "daily_target": {
+    "total": 20,
+    "discover_max_posts_per_day": 20,
+    "recommended_discover_drop": "12-15",
+    "note": "Discover Mode (Rule 38) hard-caps total daily published posts at 20/day max (12-15 recommended per drop) to prevent scaled-churn suppression in Google Discover."
+  },
+  "scheduled_drops": [
+    {
+      "id": "morning_drop",
+      "time_local": "08:00 Africa/Dar_es_Salaam",
+      "time_utc": "05:00 UTC",
+      "posts": 20,
+      "review_branch": "journal/<YYYY-MM-DD>-morning",
+      "report_file": "Research/daily_approvals/<YYYY-MM-DD>_morning.md",
+      "scope": "Run Trend-First Selection via fetch_google_trends.py --all-tiers --top-per-geo 20 (strict Tier 1 -> Tier 2 -> Tier 3 order across 4h/24h/48h/7d). Pick top 12 T1 + 5 T2 + 3 T3 Active travelable trends (1 exact trend phrase = 1 post, zero policy filler), group post-selection into Ranking Clusters A/B/C/D, validate via prepublish_gate.py, push to morning review branch, and email goplora2027@gmail.com."
+    },
+    {
+      "id": "evening_drop",
+      "time_local": "20:00 Africa/Dar_es_Salaam",
+      "time_utc": "17:00 UTC",
+      "posts": 20,
+      "review_branch": "journal/<YYYY-MM-DD>-evening",
+      "report_file": "Research/daily_approvals/<YYYY-MM-DD>_evening.md",
+      "scope": "Part A: Re-scan live Google Trends Trending Now and audit every 08:00 AM morning trend after 10-12 hours (STILL SURGING / STEADY / FADED). Part B: Pull newly emerged Active trends + still-Active rollover candidates from the Tier 1 -> Tier 2 -> Tier 3 pool (zero duplicates with morning or existing slugs), pick top 12 T1 + 5 T2 + 3 T3, validate via prepublish_gate.py, push to evening review branch, and email the Morning Relevance Audit + fresh 20-row Approval Summary to goplora2027@gmail.com."
+    }
+  ],
+  "post_selection_approval_clusters": [
+    {
+      "id": "Cluster A",
+      "ranks": "1-5",
+      "posts": 5,
+      "rule": "Top 5 highest-ranked Active trends selected for this drop (not a pre-invented theme)."
+    },
+    {
+      "id": "Cluster B",
+      "ranks": "6-10",
+      "posts": 5,
+      "rule": "Ranks #6 to #10 Active trends selected for this drop."
+    },
+    {
+      "id": "Cluster C",
+      "ranks": "11-15",
+      "posts": 5,
+      "rule": "Ranks #11 to #15 Active trends selected for this drop."
+    },
+    {
+      "id": "Cluster D",
+      "ranks": "16-20",
+      "posts": 5,
+      "rule": "Ranks #16 to #20 Active trends selected for this drop."
+    }
+  ],
+  "tier_1_locale_rotation_12_slots": {
+    "day_1_europe_core": ["en", "es", "de", "fr", "it", "pt", "nl", "sv", "da", "en-GB", "en-US", "ar"],
+    "day_2_apac_gulf_nordics": ["en", "ja", "ko", "zh", "ar", "he", "fi", "no", "is", "en-SG", "en-AU", "de"],
+    "day_3_mixed_winners": ["en", "es", "fr", "de", "it", "ja", "ar", "pt", "nl", "ko", "en-CA", "en-NZ"]
+  },
+  "hard_guardrails": {
+    "max_posts_per_locale_per_drop": 3,
+    "max_posts_per_translation_group_per_drop": 5,
+    "min_born_native_posts_per_drop": 7,
+    "min_posts_with_live_local_currency_card_per_drop": 14,
+    "min_distinct_origin_languages_per_drop": 4,
+    "human_approval_gate": "Push ONLY to dated GitHub review branches (journal/<date>-morning or journal/<date>-evening). Never merge to main or ping IndexNow until approved.",
+    "indexing_kill_switch": {
+      "drop_to_15_per_drop_if_below_pct": 70,
+      "drop_to_10_per_drop_if_below_pct": 50,
+      "window_hours": 72,
+      "consecutive_days": 3
+    },
+    "freshness_cap_max_expired_posts": 30,
+    "expiry_debt_72h_gate": {
+      "lookahead_hours": 72,
+      "max_expiring_posts_cap": 30,
+      "action_if_over_cap": "Run resolve_expiry_debt.py --apply first (refresh evergreen +90d, mark ephemeral noindex: true) OR cap drop to max 9 evergreen posts."
+    },
+    "editorial_scoring_rubric_v3": {
+      "total_points": 100,
+      "publish_threshold": 65,
+      "weights": {
+        "trend_volume": 20,
+        "travel_intent": { "max": 30, "min_required_or_kill": 15 },
+        "serp_winnability": 20,
+        "lifespan_and_expiry_class": { "max": 20, "ephemeral_max_share_pct": 20 },
+        "destination_fit_and_monetization": 10,
+        "ymyl_risk_penalty": -10
+      },
+      "flexible_quota": {
+        "mode": "ceiling_not_forced_target",
+        "standard_drop_ceiling": 20,
+        "low_quality_minimum": 8,
+        "never_pad_below_threshold": true
+      }
+    },
+    "ctr_title_engine_v3_1": {
+      "formula": "Explicit Keyword | Clear Benefit + Curiosity Loop",
+      "split_seo_title_vs_h1": "Use frontloaded <=55-60 char seoTitle for <title>/OG tag; keep descriptive title as on-page H1.",
+      "ideation_candidates_per_post": 10,
+      "publish_threshold": 75,
+      "weights": {
+        "explicit_keyword_frontloaded": 25,
+        "curiosity_loop": 25,
+        "clear_benefit": 20,
+        "niche_power_word": 15,
+        "frontloaded_concise_length": 15
+      },
+      "boring_word_max_batch_share_pct": 20,
+      "gsc_ctr_monitor_rule": {
+        "check_window_days": "7-14",
+        "min_impressions": 20,
+        "max_ctr_pct": 1.0,
+        "priority_positions": "4.0-8.5",
+        "rewrite_bottom_share_pct": 20,
+        "keep_slug_unchanged": true,
+        "recheck_after_days": 7
+      }
+    },
+    "anti_filler_rule": "Quota is a ceiling, never a forced target. Every post must score >= 65/100 with Travel Intent >= 15/30 and SERP winnability verified; kill generic weather, supermarket hours, live scores, and forced YMYL angles.",
+    "discover_mode_v3_2": {
+      "rules": "Rules 35-38: Google Discover Eligibility, Image Match & Reuse Cap, Internal Link Clusters, Anti-Churn Daily Cap",
+      "max_posts_per_day_total": 20,
+      "max_hero_reuse_per_drop": 2,
+      "min_hero_dimensions": "1280x720",
+      "max_hero_kb": 200,
+      "require_max_image_preview_large": true,
+      "og_image_equals_hero": true,
+      "card_title_source": "discoverTitle || seoTitle",
+      "card_excerpt_source": "verdictBullets[0]",
+      "ban_mystery_trap_titles": true,
+      "main_feed_min_review_after_days": 7,
+      "archive_classes": ["ephemeral", "noindex", "expired", "storm", "match-score", "celebrity", "lottery-results"],
+      "featured_min_editorial_score": 85,
+      "featured_require_evergreen": true,
+      "max_head_to_head_share_pct": 30,
+      "max_sport_share_pct": 20,
+      "min_internal_links": 3,
+      "min_hub_links": 1,
+      "no_fake_date_refresh": true,
+      "core_cluster_locales_priority": ["en", "es", "de", "fr", "it"]
+    },
+    "itinerary_inclusion_rule_39": {
+      "rule": "Rule 39: Mandatory Itinerary Inclusion (effective >= 2026-12-28)",
+      "min_itinerary_links_per_post": 2,
+      "require_3_day_and_5_day": true,
+      "must_match_primary_destination": true,
+      "require_live_api_itinerary_data_box": true,
+      "require_cost_match_with_itinerary_api": true,
+      "min_total_internal_links": 5,
+      "require_reciprocal_itinerary_to_journal_links": true,
+      "require_tourist_trip_schema_mentions": true,
+      "ban_generic_itinerary_anchors": true,
+      "approval_table_columns_added": ["Itinerary Links", "Cost Match"],
+      "top10_priority_itineraries": [
+        "bolivia-3-days",
+        "thailand-3-days",
+        "melbourne-5-days",
+        "belize-3-days",
+        "ecuador-3-days",
+        "philippines-3-days",
+        "scotland-5-days",
+        "uzbekistan-3-days",
+        "jamaica-3-days",
+        "banff-3-days"
+      ]
+    },
+    "itinerary_ctr_loop_rule_40": {
+      "rule": "Rule 40: Weekly Itinerary CTR Learning Loop",
+      "cadence": "weekly",
+      "min_impressions": 20,
+      "position_min": 4.0,
+      "position_max": 10.0,
+      "max_ctr_pct": 2.0,
+      "keep_slug_and_canonical_unchanged": true,
+      "use_live_api_costs_only": true,
+      "log_file": "Research/ctr_rewrite_log.jsonl"
+    },
+    "ux_media_gate_rule_41": {
+      "rule": "Rule 41: UX / Media Gate (Reverse Integration with ux-ui-skill)",
+      "single_source_of_truth_json": "../ux-ui-skill/references/audit_rules_and_thresholds.json",
+      "fail_on_threshold_conflict": true,
+      "require_ux_skill_loaded_before_publish": true,
+      "enforce_media_gate": {
+        "hero_format": "webp",
+        "hero_dimensions": "1280x720",
+        "hero_max_kb": 200,
+        "og_format": "jpg",
+        "og_dimensions": "1280x720",
+        "card_format": "webp",
+        "card_dimensions": "800x450",
+        "card_max_kb": 80,
+        "ban_gif": true,
+        "ban_png_photo": true,
+        "video_require_webm_and_mp4_poster_captions": true
+      },
+      "enforce_layout_and_a11y_gate": {
+        "body_contrast_min": 4.5,
+        "border_contrast_min": 3.0,
+        "mobile_tap_target_min_px": 48,
+        "desktop_tap_target_min_px": 44,
+        "mobile_table_stack_max_px": 640,
+        "mobile_lcp_max_sec": 2.5,
+        "cls_max": 0.0
+      }
+    }
+  }
+}
