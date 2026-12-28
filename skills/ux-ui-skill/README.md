@@ -1,8 +1,9 @@
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.3.0, 115 Official Features)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.4.0, 118 Official Features)
 
-A complete, opinionated, **115-rule** UX/UI design engineering, media optimization, Google
-Discover + Journal UI integration, SEO indexing status safety, and Product Decision Override skill
-for Antigravity. Lives alongside `goploraa-journal-desk` and `seo-indexing-skill` in
+A complete, opinionated, **118-rule** UX/UI design engineering, media optimization, Google
+Discover + Journal UI integration, SEO indexing status safety, localized RTL/Banner UI, and
+Product Decision Override skill for Antigravity. Lives alongside `localization-skill`,
+`goploraa-growth-strategy-skill`, `seo-indexing-skill`, and `goploraa-journal-desk` in
 `Goplora/.agents/skills/` and is auto-discovered across the workspace via
 `F:\BestPlaces\.agents\skills.json`.
 
@@ -37,6 +38,10 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
    - **#113 Skeleton Must Mirror Current Card & Layout & Never Mask HTTP Status (Same-PR Rule):** Every card, page, or table layout change MUST update its matching skeleton in the same PR/commit with zero CLS, `aria-hidden` + `aria-busy`, `prefers-reduced-motion`, and timeout-to-retry fallback — **AND skeletons must never mask HTTP 404 or 503** (root `app/loading.tsx` and dynamic `[slug]` loading files banned; safe index skeletons isolated in `(index)` route groups).
    - **#114 Absolute Zero Dash Rule (Hard FAIL):** Zero em dashes (`—`), zero en dashes (`–`), and zero hyphens (`-`) in ANY visible UX/UI or article copy (hero, nav, buttons, cards, titles, `seoTitle`, `discoverTitle`, `og:title`, excerpts, verdicts, headings, body prose, compound words, tables, Rule 39 box, labels, errors, empty states, footer, alt text). Replace with colon, comma, period, `to` for ranges, and plain-word rewrites. Exceptions strictly functional (URLs/slugs, code/CSS/filenames/JSON keys, emails/IDs, negative numbers, legal proper names, echoed user search text).
    - **#115 UX Indexing Monitoring (1 to 10 — Cross-Link `seo-indexing-skill` Features 91–100 Owner):** Daily valid 200 + canonical sample, daily invalid strict 404 sample, safe-route skeleton zero-CLS check, loading changes treated as indexing risk changes, root/dynamic loading ban monitored, error state vs missing page separation check, card link 200 canonical check, UI contrast/tap/capitalize/accent checks during validation, same-day UX alarms, and Day 7 UX review.
+9. **Localized Detection UI, 4-Axis Selector & RTL Engineering (#116–#118 — Cross-Link `localization-skill`):**
+   - **#116 Zero-CLS Floating Locale Banner & Undo Bar** (`position: fixed`, `>= 48px` tap targets, `0.00` CLS, Dismiss = `sessionStorage` only, Undo = permanent `en`, `400ms`/interaction abort guard).
+   - **#117 4-Axis Manual Selector & Currency-Only Choice UI** (independent `Language`, `Country`, `Currency`, `Passport` controls + 1-click `[Keep English · Show Local Currency]` banner choice).
+   - **#118 Full RTL & Text-Expansion/CJK Layout Gate** (logical Tailwind spacing, directional icon mirroring, `<bdi dir="ltr">` bidi isolation, RTL leading-edge scroll fade, German/Finnish compound breaks, CJK line-height).
 
 ## Directory Layout
 
@@ -46,4 +51,4 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
 - `references/layouts_tables_and_patterns.md` — Responsive grids, tables/density, containers, SaaS/fintech/AI/collab patterns, archetypes, i18n/RTL.
 - `references/media_images_and_video.md` — Complete image & video optimization, Hero Match Gate, conversion CLI commands, and media audit checklist.
 - `references/discover_and_journal_ui.md` — Complete specification for Features 99–110 (Google Discover, Journal cards/feed, Rule 39 itineraries, E-E-A-T, cross-skill router).
-- `references/audit_rules_and_thresholds.json` — Single-source machine-readable thresholds (`v1.3.0`, 115 features), Goploraa tokens, Product Decision Overrides, Absolute Zero Dash rules, UX Indexing Monitoring (#115), media budgets, and Discover caps.
+- `references/audit_rules_and_thresholds.json` — Single-source machine-readable thresholds (`v1.4.0`, 118 features), Goploraa tokens, Product Decision Overrides, Absolute Zero Dash rules, UX Indexing Monitoring (#115), Localized Banner/RTL Interface (#116–#118), media budgets, and Discover caps.

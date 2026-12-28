@@ -46,23 +46,23 @@ def main() -> int:
     journal = load_json(JOURNAL_JSON, "journal_quota_json", errors)
 
     if growth:
-        if growth.get("version") != "1.0.0":
-            errors.append(f"Expected growth strategy version 1.0.0, got {growth.get('version')}")
-        if growth.get("total_features") != 60:
-            errors.append(f"Expected total_features 60, got {growth.get('total_features')}")
+        if growth.get("version") != "1.1.0":
+            errors.append(f"Expected growth strategy version 1.1.0, got {growth.get('version')}")
+        if growth.get("total_features") != 62:
+            errors.append(f"Expected total_features 62, got {growth.get('total_features')}")
         if growth.get("brain_artifacts_are_record") is not False:
             errors.append("brain_artifacts_are_record must be false (Research/ is authoritative record)")
 
-        # Check 1..60 exact coverage mapping
-        mapping = growth.get("validator_mapping_1_to_60", {})
+        # Check 1..62 exact coverage mapping
+        mapping = growth.get("validator_mapping_1_to_62", {})
         auto = set(mapping.get("automated_check", []))
         manual = set(mapping.get("manual_process_check", []))
         missing = set(mapping.get("missing_check", []))
         overlap = (auto & manual) | (auto & missing) | (manual & missing)
         if overlap:
-            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_60: {sorted(overlap)}")
+            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_62: {sorted(overlap)}")
         covered = auto | manual | missing
-        expected = set(range(1, 61))
+        expected = set(range(1, 63))
         if covered != expected:
             errors.append(
                 f"Feature mapping mismatch: missing={sorted(expected - covered)}, extra={sorted(covered - expected)}"
@@ -79,23 +79,23 @@ def main() -> int:
         if dup_ux:
             errors.append(f"CONFLICT: duplicated UX threshold keys in growth strategy: {sorted(dup_ux)}")
 
-        # Cross-link version & owner integrity
+        # Cross-link version & owner integrity (5-skill architecture)
         if seo.get("monitoring_91_to_100", {}).get("owner") != "seo-indexing-skill":
             errors.append("CONFLICT: seo-indexing-skill must remain owner of Features 91 to 100")
-        if ux.get("version") != "1.3.0" or ux.get("total_features") != 115:
-            errors.append(f"CONFLICT: expected ux-ui-skill v1.3.0 (115 features), got {ux.get('version')}/{ux.get('total_features')}")
-        if seo.get("version") != "1.0.0" or seo.get("total_features") != 100:
-            errors.append(f"CONFLICT: expected seo-indexing-skill v1.0.0 (100 features), got {seo.get('version')}/{seo.get('total_features')}")
+        if ux.get("version") != "1.4.0" or ux.get("total_features") != 118:
+            errors.append(f"CONFLICT: expected ux-ui-skill v1.4.0 (118 features), got {ux.get('version')}/{ux.get('total_features')}")
+        if seo.get("version") != "1.1.0" or seo.get("total_features") != 103:
+            errors.append(f"CONFLICT: expected seo-indexing-skill v1.1.0 (103 features), got {seo.get('version')}/{seo.get('total_features')}")
         if not journal:
             errors.append("CONFLICT: journal daily_quota_rules.json missing or unreadable")
 
-    # Verify SKILL.md contains exact numbered features 1..60
+    # Verify SKILL.md contains exact numbered features 1..62
     if not SKILL_MD.exists():
         errors.append(f"MISSING SKILL.md: {SKILL_MD}")
     else:
         md_text = SKILL_MD.read_text(encoding="utf-8")
         found_nums = {int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\.\s+\*\*", md_text)}
-        missing_md = sorted(set(range(1, 61)) - found_nums)
+        missing_md = sorted(set(range(1, 63)) - found_nums)
         if missing_md:
             errors.append(f"SKILL.md missing numbered features: {missing_md}")
 
@@ -136,7 +136,7 @@ def main() -> int:
     else:
         warnings.append(f"WO1 ticket not found yet at {wo1_doc}")
 
-    mapping = growth.get("validator_mapping_1_to_60", {}) if growth else {}
+    mapping = growth.get("validator_mapping_1_to_62", {}) if growth else {}
     print(
         f"GROWTH_STRATEGY v{growth.get('version')} features={growth.get('total_features')} "
         f"auto={len(mapping.get('automated_check', []))} "

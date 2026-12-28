@@ -1,15 +1,19 @@
 {
   "skill": "seo-indexing-skill",
-  "version": "1.0.0",
-  "total_features": 100,
+  "version": "1.1.0",
+  "total_features": 103,
   "monitoring_owner_for": [
     "seo-indexing-skill",
     "goploraa-journal-desk",
-    "ux-ui-skill"
+    "ux-ui-skill",
+    "goploraa-growth-strategy-skill",
+    "localization-skill"
   ],
   "cross_links": {
     "ux_ui_skill_thresholds": "../ux-ui-skill/references/audit_rules_and_thresholds.json",
-    "journal_skill_rules": "../goploraa-journal-desk/references/daily_quota_rules.json"
+    "journal_skill_rules": "../goploraa-journal-desk/references/daily_quota_rules.json",
+    "growth_strategy_rules": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json",
+    "localization_rules": "../localization-skill/references/audit_rules_and_thresholds.json"
   },
   "baseline_2026_12_28": {
     "baseline_commit": "83e5545",
@@ -39,7 +43,10 @@
     "journal_internal_link_non_200": true,
     "schema_url_non_200": true,
     "deploy_closed_without_day7_review_plan": true,
-    "validation_freeze_breach": true
+    "validation_freeze_breach": true,
+    "root_returns_redirect_for_bot_or_accept_language": true,
+    "indexable_query_param_locale_state_detected": true,
+    "localized_page_leaks_english_body_text": true
   },
   "thresholds": {
     "retry_max_attempts": 3,
@@ -196,6 +203,9 @@
     "97": { "title": "Normal movement rule (indexed/crawled-not-indexed not alarm)", "status": "manual_check", "check": "Daily monitoring rubric in deploy_smoke_and_monitoring.md" },
     "98": { "title": "Intentional noindex rise recorded as expected", "status": "manual_check", "check": "Daily monitoring rubric" },
     "99": { "title": "Freeze rule during validation (no bulk churn)", "status": "missing_check", "check": "Add git diff pre-push hook / validator flag for active validation freeze" },
-    "100": { "title": "Day 7 review report required to close deploy", "status": "manual_check", "check": "Research/daily_monitoring_template.md Day 7 closeout block" }
+    "100": { "title": "Day 7 review report required to close deploy", "status": "manual_check", "check": "Research/daily_monitoring_template.md Day 7 closeout block" },
+    "101": { "title": "Root / bot and Accept-Language no-redirect smoke gate", "status": "automated_test", "check": "scripts/live_smoke_check.py (Googlebot + Accept-Language: it|he -> strict HTTP 200)" },
+    "102": { "title": "Query-parameter locale state ban (?currency, ?passport, ?auto)", "status": "automated_test", "check": "validate_seo_indexing.py + live_smoke_check.py sitemap/canonical audit" },
+    "103": { "title": "Localized sitemap index, RTL/hreflang, and English-leak smoke gate", "status": "missing_check", "check": "Activate in live_smoke_check.py when Wave 1 (it/he) localhost pilot launches" }
   }
 }

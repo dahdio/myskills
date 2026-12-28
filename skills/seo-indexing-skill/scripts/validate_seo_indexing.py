@@ -56,24 +56,24 @@ def audit_skills(repo_root: Path) -> tuple[list[str], dict]:
     ux_cfg = load_json(ux_json_path)
     journal_cfg = load_json(journal_json_path)
 
-    # 1. Exact 100 features check
-    if seo_cfg.get("version") != "1.0.0":
-        errors.append(f"seo-indexing-skill version expected 1.0.0, got {seo_cfg.get('version')}")
-    if seo_cfg.get("total_features") != 100:
-        errors.append(f"seo-indexing-skill total_features expected 100, got {seo_cfg.get('total_features')}")
+    # 1. Exact 103 features check (v1.1.0)
+    if seo_cfg.get("version") != "1.1.0":
+        errors.append(f"seo-indexing-skill version expected 1.1.0, got {seo_cfg.get('version')}")
+    if seo_cfg.get("total_features") != 103:
+        errors.append(f"seo-indexing-skill total_features expected 103, got {seo_cfg.get('total_features')}")
 
     mapping = seo_cfg.get("feature_validator_mapping", {})
-    expected_keys = {str(i) for i in range(1, 101)}
+    expected_keys = {str(i) for i in range(1, 104)}
     actual_keys = set(mapping.keys())
     if expected_keys != actual_keys:
         missing = sorted(expected_keys - actual_keys, key=int)
         extra = sorted(actual_keys - expected_keys)
         errors.append(f"feature_validator_mapping key mismatch: missing={missing}, extra={extra}")
 
-    # 2. Cross-skill version & monitoring ownership check (0 conflicts)
-    if ux_cfg.get("version") != "1.3.0" or ux_cfg.get("total_features") != 115:
+    # 2. Cross-skill version & monitoring ownership check (0 conflicts across 5 skills)
+    if ux_cfg.get("version") != "1.4.0" or ux_cfg.get("total_features") != 118:
         errors.append(
-            f"ux-ui-skill expected v1.3.0 / 115 features, got v{ux_cfg.get('version')} / {ux_cfg.get('total_features')}"
+            f"ux-ui-skill expected v1.4.0 / 118 features, got v{ux_cfg.get('version')} / {ux_cfg.get('total_features')}"
         )
 
     ux_mon = ux_cfg.get("ux_indexing_monitoring_feature_115", {})

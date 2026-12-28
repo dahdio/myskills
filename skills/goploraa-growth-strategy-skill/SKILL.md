@@ -1,32 +1,34 @@
 ---
 name: goploraa-growth-strategy-skill
 description: >-
-  60-feature growth strategy, evidence discipline, SWOT/TOWS governance, entity mismatch CTR audit,
-  release separation, market allocation, stop rules, Trip Cost Index link asset, revenue path
-  tracking, and KPI realism skill for Goploraa (v1.0.0). Owns Goploraa growth strategy truth and
-  cross-links seo-indexing-skill (Features 91 to 100), goploraa-journal-desk (Rules 39 and 41), and
-  ux-ui-skill (Features 114 and 115) with zero duplicate thresholds. Use for any SWOT, TOWS, CTR
-  sprint ticket, Search Console performance analysis, KPI review, market allocation, or Day 7 / Day 8
-  / Day 30 strategic review.
+  62-feature growth strategy, evidence discipline, SWOT/TOWS governance, entity mismatch CTR audit,
+  release separation, market wave rollout order, new language demand proof, stop rules, Trip Cost
+  Index link asset, revenue path tracking, and KPI realism skill for Goploraa (v1.1.0). Owns
+  Goploraa growth strategy truth and market rollout order while delegating language platform
+  engineering to localization-skill (v1.0.0), indexing monitoring to seo-indexing-skill (v1.1.0),
+  editorial quality to goploraa-journal-desk (v3.5.0), and interface truth to ux-ui-skill (v1.4.0)
+  with zero duplicate thresholds.
 ---
 
-# Goploraa Growth Strategy Skill (`goploraa-growth-strategy-skill` — v1.0.0, 60 Features)
+# Goploraa Growth Strategy Skill (`goploraa-growth-strategy-skill` — v1.1.0, 62 Features)
 
 ## Skill Identity & Ownership Boundary
 
-1. **Name:** `goploraa-growth-strategy-skill` (`v1.0.0`)
-2. **Total Features:** **60** (exact numbered specification 1 to 60 across 6 groups)
-3. **Purpose:** Enforce evidence-backed growth strategy, SWOT/TOWS governance, entity-mismatch-first CTR execution, strict release separation, realistic KPIs, explicit stop/cut lists, market allocation discipline, revenue path tracking, and Day 7 / Day 8 / Day 30 review gates.
-4. **Non-Overlapping Ownership Boundary:**
-   - `seo-indexing-skill` (`v1.0.0`, 100 features) owns **technical indexing truth, status codes, canonicals, sitemap/OG/schema truth, and 7-day Validation Freeze & Monitoring (Features 91 to 100)**.
+1. **Name:** `goploraa-growth-strategy-skill` (`v1.1.0`)
+2. **Total Features:** **62** (exact numbered specification 1 to 62 across 6 groups + Localization Market Order cross-link)
+3. **Purpose:** Enforce evidence-backed growth strategy, SWOT/TOWS governance, entity-mismatch-first CTR execution, strict release separation, realistic KPIs, explicit stop/cut lists, market wave rollout order, demand proof gates, revenue path tracking, and Day 7 / Day 8 / Day 30 review gates.
+4. **Non-Overlapping 5-Skill Ownership Boundary:**
+   - `localization-skill` (`v1.0.0`, 80 features) owns **language platform engineering, 17-to-200 language registry & Tier A/B/C/D readiness, Hybrid Detection, translation pipeline, variant locks, script caps, DB/API contracts, and per-language checklists**.
+   - `seo-indexing-skill` (`v1.1.0`, 103 features) owns **technical indexing truth, status codes, canonicals, 7-day Validation Freeze & Monitoring (91–100), and localized smoke gates (101–103)**.
    - `goploraa-journal-desk` (`v3.5.0`, 41 rules) owns **editorial quality truth, 17 language packs, Rule 39 itinerary boxes, and Rule 41 UX/Media & Indexing Gate**.
-   - `ux-ui-skill` (`v1.3.0`, 115 features) owns **interface truth, design tokens, media pipelines, Feature #114 Absolute Zero Dash Rule, and Feature #115 UX Indexing Monitoring**.
-   - `goploraa-growth-strategy-skill` (`v1.0.0`, 60 features) owns **growth strategy truth: SWOT, TOWS, entity mismatch diagnosis, CTR sprint sequencing, market allocation, stop rules, authority/revenue path, and KPI realism**.
+   - `ux-ui-skill` (`v1.4.0`, 118 features) owns **interface truth, design tokens, media pipelines, Feature #114 Absolute Zero Dash, Feature #115 UX Monitoring, and Locale Banner/Undo/4-Axis/RTL UI (116–118)**.
+   - `goploraa-growth-strategy-skill` (`v1.1.0`, 62 features) owns **growth strategy truth: SWOT, TOWS, entity mismatch diagnosis, CTR sprint sequencing, market wave rollout order, demand proof, stop rules, authority/revenue path, and KPI realism**.
 5. **Authoritative Record Rule:** Strategy documents (SWOT, TOWS, CTR sprint tickets, Day 7 / Day 8 / Day 30 reviews) MUST live inside the repository `Research/` folder and skill `references/`. Ephemeral brain/chat artifacts are **NOT** the authoritative record.
 6. **Cross Links (Zero Duplicate Thresholds):**
-   - `../seo-indexing-skill/references/audit_rules_and_thresholds.json` (Validation Freeze & Monitoring Features 91 to 100)
+   - `../localization-skill/references/audit_rules_and_thresholds.json` & `languages_registry.json` (Language Platform, Tiers A/B/C/D & Hybrid Detection)
+   - `../seo-indexing-skill/references/audit_rules_and_thresholds.json` (Validation Freeze & Monitoring Features 91 to 100 + Localized Smoke 101 to 103)
    - `../goploraa-journal-desk/references/daily_quota_rules.json` (Rules 39 and 41 Editorial & Funnel Gate)
-   - `../ux-ui-skill/references/audit_rules_and_thresholds.json` (Feature #114 Zero Dash & Feature #115 UX Monitoring)
+   - `../ux-ui-skill/references/audit_rules_and_thresholds.json` (Feature #114 Zero Dash, #115 UX Monitoring, #116–#118 Locale/RTL UI)
 
 ---
 
@@ -119,7 +121,9 @@ Any single violation below is a **HARD FAIL / BLOCK** on any growth plan, SWOT/T
 57. **Day 7 review after every growth sprint:** Run a mandatory Day 7 evaluation after each CTR, UX, or editorial sprint before unlocking the next overlapping change.
 58. **Day 30 review for market allocation change:** Re-weight language and corridor budgets only on a structured Day 30 review using 28-day Search Console + revenue-path data.
 59. **Kill rule when sprint shows no CTR or position lift:** Define an explicit kill/pivot condition for every sprint (e.g., if a CTR batch shows zero lift after 14–21 days post-recrawl, stop scaling that pattern and re-diagnose intent/entity).
-60. **Skill conflict check across SEO, journal, UX, growth strategy:** Run `scripts/validate_growth_strategy.py` to confirm `0` JSON, ownership, or threshold conflicts across all four Goploraa skills.
+60. **Skill conflict check across SEO, journal, UX, localization, growth strategy:** Run `scripts/validate_growth_strategy.py` to confirm `0` JSON, ownership, or threshold conflicts across all five Goploraa skills.
+61. **Market wave rollout order ownership (separate from Readiness Tier):** Own the locked market rollout sequence (**Wave 1 Pilot:** `it`, `he` · **Wave 2:** `es`, `ja`, `de`, `fr` · **Wave 3:** `sv` [signal watch], `nl`, `ko`, `zh` · **Wave 4:** `pt`, `ar` [variant proof required] · **Wave 5:** `da`, `fi`, `no`, `is` [Journal only until demand proof]), while delegating language engineering, registry tiers (A/B/C/D), and readiness gates to `localization-skill`. Never reorder waves without 28-day Search Console demand proof.
+62. **New language demand proof gate:** Require verified 4-signal demand proof (GSC country demand, browser-language analytics, affiliate market coverage, and native reviewer capacity) before authorizing `localization-skill` to promote any Tier D future language beyond the initial 17.
 
 ---
 

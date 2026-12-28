@@ -3,13 +3,15 @@ name: ux-ui-skill
 description: >-
   Comprehensive UX/UI engineering, design-system, interaction, responsive architecture, media
   optimization, Google Discover + Journal UI integration, SEO indexing status safety, and Product
-  Decision Override skill (v1.3.0, 115 enforced rules). Auto-detects Mobile App, Web App/Dashboard,
+  Decision Override skill (v1.4.0, 118 enforced rules). Auto-detects Mobile App, Web App/Dashboard,
   Responsive Web, or Landing Page modes; audits and fixes visual hierarchy, Goploraa & semantic
   tokens, 8px spacing, 1.25 type scale, concentric radii, dual tinted shadows, optional toggle-only
   dark mode (light default always), invisible scrollbar with scroll affordance checks (#111),
   same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), absolute zero dash
   rule in all visible copy (#114), UX Indexing Monitoring 1 to 10 cross-linked to
-  seo-indexing-skill (#115), OKLCH gradients, WCAG contrast, borderless discipline,
+  seo-indexing-skill (#115), Zero-CLS floating Locale Banner & Undo Bar (#116), 4-axis manual
+  language/currency/origin/passport switcher UI (#117), full RTL & long-word/CJK layout engineering
+  cross-linked to localization-skill (#118), OKLCH gradients, WCAG contrast, borderless discipline,
   inputs/buttons/OTP/sliders/dropdowns/toggles/tabs/context menus, tables & density,
   modals/sheets/drawers, optimistic UI, motion timings, billing/quota/permissions, i18n/RTL,
   typography/icons, WebP/AVIF/WebM/MP4 media pipelines with exact cwebp/ffmpeg commands, and
@@ -20,14 +22,14 @@ description: >-
   journal/itinerary page, loading skeleton, error state, or media asset.
 ---
 
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.3.0, 115 Rules)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.4.0, 118 Rules)
 
-Turns any screen, component, design system, journal/itinerary experience, or media pipeline into
-production-grade, anti-AI-slop product craft. Enforces **115 concrete UX/UI engineering rules**
-across **4 auto-detected platform modes**, **9 focused command workflows**, **bidirectional
-Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton status safety,
-copy governance & UX Indexing Monitoring (Features 111–115)**, **Product Decision Overrides**, and
-a strict **BLOCK / FIX / POLISH** audit contract.
+Turns any screen, component, design system, journal/itinerary experience, localized RTL/CJK layout,
+or media pipeline into production-grade, anti-AI-slop product craft. Enforces **118 concrete UX/UI
+engineering rules** across **4 auto-detected platform modes**, **9 focused command workflows**,
+**bidirectional Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton
+status safety, copy governance, UX Indexing Monitoring & Locale/RTL Interface (Features 111–118)**,
+**Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit contract.
 
 ## 1. Auto-Detect Mode (Always Run First)
 
@@ -79,6 +81,10 @@ Monitoring Owner**):
    8. Contrast (`4.5:1` / `3:1`), tap target (`48px` mobile / `44px` web), zero global `capitalize`, and terracotta accent budget (`<= 3`) verified after any UI deploy during validation.
    9. **UX Indexing Alarms (same-day action):** skeleton masks HTTP `404`, card link broken, valid page renders error state, or invalid page renders HTTP `200` success state.
    10. **Day 7 UX review:** list any UI changes made, attach status proof and CLS proof, and decide next UX phase (e.g., Phase 1A/1B) in `Research/daily_monitoring_template.md`.
+4. **Locale Detection & RTL Interface Rules (#116–#118 — Cross-Link `localization-skill` Features 11–20 & 61–70):**
+   - **#116 Zero-CLS Floating Locale Banner & Undo Bar:** Render both the Hybrid Detection Undo Bar (after dual-signal auto-open) and the Single-Signal Banner Offer as `position: fixed` floating bars (`0.00` CLS, `>= 48px` mobile tap targets, zero dashes #114, `role="region"` + `aria-live="polite"`). Dismiss (`✕`) writes `sessionStorage` only (never a permanent cookie); Undo writes permanent `goploraa_locale=en`. Abort auto-switch if `/api/geo > 400ms` or user already scrolled/clicked.
+   - **#117 4-Axis Manual Selector & Currency-Only Choice UI:** Provide accessible manual override controls separating `Language`, `Country`, `Currency`, and `Passport Origin`—including a 1-click `[Keep English · Show EUR]` (or local currency) action directly on the Banner Offer without forcing a language switch or query-parameter URL.
+   - **#118 Full RTL & Text-Expansion/CJK Layout Gate:** Enforce CSS logical properties (`ps-`, `pe-`, `ms-`, `me-`, `border-s-4`, `text-start`), `rtl:rotate-180` directional icon mirroring, `<bdi dir="ltr">` bidi isolation on prices/numbers/dates, RTL table scroll fade on the leading left edge, `+35%` text-expansion resilience, German/Finnish compound word breaks, and CJK compact line-height (`>= 1.65`).
 
 ## 4. Command Workflows (9 Focused Entry Points)
 
@@ -96,7 +102,7 @@ Activate the matching workflow scope when the user invokes a command or requests
 | `/ux-media` | Full image & video audit (WebP/AVIF/JPG/PNG/SVG/no-GIF, WebM/MP4/AV1, dimensions, KB caps, `srcset`, CLS, alt, **Hero Match Gate <=2 reuses, mandatory `1280x720` JPG OG + WebP on-page hero**, posters, autoplay, captions). **BLOCK** on Discover media failure. | [media_images_and_video.md](./references/media_images_and_video.md) + [discover_and_journal_ui.md](./references/discover_and_journal_ui.md) |
 | `/ux-media convert` | Outputs **exact, runnable `cwebp` and `ffmpeg` commands** for every image and video asset (JPG/PNG->WebP, AVIF hero, WebP->OG JPG, MP4->WebM, H.264 compress). | [media_images_and_video.md](./references/media_images_and_video.md) |
 
-## 5. Core Non-Negotiable Laws (Features 1–115 Quick Gate)
+## 5. Core Non-Negotiable Laws (Features 1–118 Quick Gate)
 
 Load the deep reference files whenever auditing or implementing that domain. Never violate these
 universal guardrails:

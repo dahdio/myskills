@@ -1,20 +1,19 @@
 ---
 name: seo-indexing-skill
 description: >-
-  Comprehensive 100-feature SEO indexing, canonical ownership, strict HTTP status code truth,
+  Comprehensive 103-feature SEO indexing, canonical ownership, strict HTTP status code truth,
   backend failure classification, sitemap & robots protection, Open Graph survival, cost callback
-  safety, schema truth, itinerary uniqueness, deployment smoke verification, and 7-day Search
-  Console monitoring skill (v1.0.0). Owner of Goploraa's 7-day indexing monitoring system
-  (Features 91 to 100), cross-linked with goploraa-journal-desk Rule 41 and ux-ui-skill Features
-  111 to 115. Use before any publish, route/loading/metadata change, database migration, deploy, or
-  Search Console validation action.
+  safety, schema truth, itinerary uniqueness, deployment smoke verification, 7-day Search Console
+  monitoring (Features 91 to 100), and localized bot/query/sitemap smoke gates (Features 101 to
+  103) skill (v1.1.0). Cross-linked with localization-skill (v1.0.0), goploraa-growth-strategy-skill
+  (v1.1.0), goploraa-journal-desk (v3.5.0), and ux-ui-skill (v1.4.0).
 ---
 
-# SEO Indexing Skill (`seo-indexing-skill` — v1.0.0, 100 Features)
+# SEO Indexing Skill (`seo-indexing-skill` — v1.1.0, 103 Features)
 
 ## Skill Identity
 
-1. **Name:** `seo-indexing-skill` (v1.0.0)
+1. **Name:** `seo-indexing-skill` (v1.1.0)
 2. **Purpose:** Prevent indexing, canonical, HTTP status, streaming soft 404, false 404, sitemap, schema, Open Graph, cost formatting, duplicate itinerary, and backend failure defects before publish and before deploy.
 3. **Applies to:** Homepage (`/`), `/destinations`, `/destinations/[slug]`, `/itinerary`, `/itinerary/[slug]`, `/cost`, `/cost/[slug]`, `/attractions/[slug]`, `/things-to-do`, `/things-to-do/[dest]`, `/things-to-do/[dest]/[slug]`, `/journal`, `/journal/[slug]`, `/[country]/journal`, `/[country]/journal/[slug]`, `/from`, `/from/[origin]`, `/from/[origin]/[slug]`, `/near`, `/near/me`, `/near/[city]`, `/explore`, `/best-places`, `/best-places/[slug]`, `/compare`, `/compare/[slug]`, `/trip-cost-index`, `/authors/[slug]`, `/terms`, `/methodology`, `/about`, `/contact`, `/disclosure`, `/privacy`, `/sitemap`, `/sitemap.xml`, `/robots.txt`.
 4. **Hard Rule:** **Local build pass is NOT live proof.** Live production status proof is mandatory after every deploy before clicking Search Console **Validate Fix**.
@@ -169,6 +168,11 @@ Any single failure below is an immediate **HARD FAIL / BLOCK** on publish or mer
 98. **Intentional noindex rise recorded as expected, not failure:** Rising `Excluded by 'noindex' tag` counts from intentionally excluded expired storm / 28 boilerplate posts are expected and healthy.
 99. **Freeze rule during validation:** During active Search Console validation, enforce strict freeze: **NO bulk title change, NO bulk URL change, NO bulk canonical change, NO bulk noindex change, NO bulk rewrite.** Critical bug fix allowed with live smoke table; small high-quality journal batches allowed only with full Rule 41 gate.
 100. **Day 7 review report (HARD GATE):** Deploy cannot close without a Day 7 review plan and Day 7 report comparing baseline vs. current counts, Search Console validation statuses, next action, and permanent prevention rule added.
+
+### Group 11. Localized Indexing Smoke Gates — Cross-Link `localization-skill` (Features 101 to 103)
+101. **Root `/` bot and `Accept-Language` no-redirect smoke gate:** Verify `https://goploraa.com/` returns strict HTTP `200` (zero `301`/`302`) under `Googlebot/2.1`, normal browser UA, and `Accept-Language: it` / `he` headers; root canonical stays pure English.
+102. **Query-parameter locale state ban:** Hard BLOCK any indexable internal link, canonical, or sitemap entry containing `?currency=`, `?passport=`, `?origin=`, or `?auto=1` query parameters (4-axis preferences stay in functional cookies/sessionStorage only; cross-linked to `localization-skill` #19 & #57).
+103. **Localized sitemap index, RTL/hreflang, and English-leak smoke gate:** Once any non-English Tier A pilot launches, verify XML Sitemap Index (`sitemap-<lang>.xml`), reciprocal `hreflang` ONLY across published `200` locales, `/he` server-rendered `dir="rtl"` + `lang="he"`, and zero untranslated English body text leaks (cross-linked to `localization-skill` #33, #51–#60).
 
 ---
 
