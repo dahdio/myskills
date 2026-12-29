@@ -2,34 +2,42 @@
 name: ux-ui-skill
 description: >-
   Comprehensive UX/UI engineering, design-system, interaction, responsive architecture, media
-  optimization, Google Discover + Journal UI integration, SEO indexing status safety, and Product
-  Decision Override skill (v1.4.0, 118 enforced rules). Auto-detects Mobile App, Web App/Dashboard,
-  Responsive Web, or Landing Page modes; audits and fixes visual hierarchy, Goploraa & semantic
-  tokens, 8px spacing, 1.25 type scale, concentric radii, dual tinted shadows, optional toggle-only
-  dark mode (light default always), invisible scrollbar with scroll affordance checks (#111),
-  same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), absolute zero dash
-  rule in all visible copy (#114), UX Indexing Monitoring 1 to 10 cross-linked to
-  seo-indexing-skill (#115), Zero-CLS floating Locale Banner & Undo Bar (#116), 4-axis manual
-  language/currency/origin/passport switcher UI (#117), full RTL & long-word/CJK layout engineering
-  cross-linked to localization-skill (#118), OKLCH gradients, WCAG contrast, borderless discipline,
-  inputs/buttons/OTP/sliders/dropdowns/toggles/tabs/context menus, tables & density,
-  modals/sheets/drawers, optimistic UI, motion timings, billing/quota/permissions, i18n/RTL,
-  typography/icons, WebP/AVIF/WebM/MP4 media pipelines with exact cwebp/ffmpeg commands, and
-  Features 99-115 Discover eligibility, Hero Match Gate, Journal cards, Rule 39 itinerary boxes,
-  Author E-E-A-T, error state separation, card link status truth, and cross-skill single-source
-  thresholds with goploraa-journal-desk and seo-indexing-skill. Use when designing, building,
-  auditing, restyling, or reviewing any UI screen, component, form, table, dashboard, landing page,
-  journal/itinerary page, loading skeleton, error state, or media asset.
+  optimization, Google Discover + Journal UI integration, SEO indexing status safety, analytics
+  event placement & country-aware consent-safe tracking, and Product Decision Override skill
+  (v1.6.0, 124 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or
+  Landing Page modes; audits and fixes visual hierarchy, Goploraa & semantic tokens, 8px spacing,
+  1.25 type scale, concentric radii, dual tinted shadows, optional toggle-only dark mode (light
+  default always), invisible scrollbar with scroll affordance checks (#111), same-PR
+  layout-mirroring skeletons that never mask HTTP 404/503 status (#113), absolute zero dash rule
+  in all visible copy (#114), UX Indexing Monitoring 1 to 10 cross-linked to seo-indexing-skill
+  (#115), Zero-CLS floating Locale Banner & Undo Bar (#116), 4-axis manual
+  language/currency/origin/passport switcher UI (#117), full RTL & long-word/CJK layout
+  engineering cross-linked to localization-skill (#118), non-blocking CORS-safe analytics event
+  placement hooks (#119), country-aware consent-safe tracking without session recording (#120),
+  secondary browser rendering gate (#121), local-language equal-reject consent banner gate (#122),
+  affiliate trust & no-fake-payment-badge disclosure gate (#123), and messaging OG share preview
+  gate (#124), OKLCH gradients, WCAG contrast, borderless discipline, inputs/buttons/OTP/sliders/
+  dropdowns/toggles/tabs/context menus, tables & density, modals/sheets/drawers, optimistic UI,
+  motion timings, billing/quota/permissions, i18n/RTL, typography/icons, WebP/AVIF/WebM/MP4 media
+  pipelines with exact cwebp/ffmpeg commands, and Features 99-115 Discover eligibility, Hero Match
+  Gate, Journal cards, Rule 39 itinerary boxes, Author E-E-A-T, error state separation, card link
+  status truth, and cross-skill single-source thresholds with goploraa-journal-desk,
+  seo-indexing-skill, and goploraa-growth-strategy-skill. Use when designing, building, auditing,
+  restyling, or reviewing any UI screen, component, form, table, dashboard, landing page,
+  journal/itinerary page, loading skeleton, error state, analytics hook, consent banner, or media
+  asset.
 ---
 
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.4.0, 118 Rules)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.6.0, 124 Rules)
 
 Turns any screen, component, design system, journal/itinerary experience, localized RTL/CJK layout,
-or media pipeline into production-grade, anti-AI-slop product craft. Enforces **118 concrete UX/UI
-engineering rules** across **4 auto-detected platform modes**, **9 focused command workflows**,
-**bidirectional Discover + Journal integration (Features 99–110)**, **intentional UX, skeleton
-status safety, copy governance, UX Indexing Monitoring & Locale/RTL Interface (Features 111–118)**,
-**Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit contract.
+analytics/consent surface, affiliate trust strip, or media pipeline into production-grade,
+anti-AI-slop product craft. Enforces **124 concrete UX/UI engineering rules** across **4
+auto-detected platform modes**, **9 focused command workflows**, **bidirectional Discover + Journal
+integration (Features 99–110)**, **intentional UX, skeleton status safety, copy governance, UX
+Indexing Monitoring, Locale/RTL Interface, Analytics/Consent Tracking, and Secondary Browser /
+Equal-Reject Consent / Affiliate Trust / Messaging OG Share Gates (Features 111–124)**, **Product
+Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit contract.
 
 ## 1. Auto-Detect Mode (Always Run First)
 
@@ -85,6 +93,18 @@ Monitoring Owner**):
    - **#116 Zero-CLS Floating Locale Banner & Undo Bar:** Render both the Hybrid Detection Undo Bar (after dual-signal auto-open) and the Single-Signal Banner Offer as `position: fixed` floating bars (`0.00` CLS, `>= 48px` mobile tap targets, zero dashes #114, `role="region"` + `aria-live="polite"`). Dismiss (`✕`) writes `sessionStorage` only (never a permanent cookie); Undo writes permanent `goploraa_locale=en`. Abort auto-switch if `/api/geo > 400ms` or user already scrolled/clicked.
    - **#117 4-Axis Manual Selector & Currency-Only Choice UI:** Provide accessible manual override controls separating `Language`, `Country`, `Currency`, and `Passport Origin`—including a 1-click `[Keep English · Show EUR]` (or local currency) action directly on the Banner Offer without forcing a language switch or query-parameter URL.
    - **#118 Full RTL & Text-Expansion/CJK Layout Gate:** Enforce CSS logical properties (`ps-`, `pe-`, `ms-`, `me-`, `border-s-4`, `text-start`), `rtl:rotate-180` directional icon mirroring, `<bdi dir="ltr">` bidi isolation on prices/numbers/dates, RTL table scroll fade on the leading left edge, `+35%` text-expansion resilience, German/Finnish compound word breaks, and CJK compact line-height (`>= 1.65`).
+5. **Analytics Event Placement & Country-Aware Consent-Safe Tracking (#119–#120 — Cross-Link `goploraa-growth-strategy-skill` #63–#64 Owner):**
+   - **#119 Event Placement & CORS-Safe Non-Blocking Transport:** Wire zero-CLS, passive tracking hooks across all core surfaces (`rule39_view` via `IntersectionObserver` >= 50% visible >= 1s, `rule39_click`, `internal_click` tagged `destination | cost | itinerary`, `affiliate_click` tagged `partner` + `placement`, `lang_switch`, `scroll_depth` at `25/50/75/90%`, `engaged_heartbeat` every `15s` while `document.visibilityState === "visible"`, and `page_exit`). Transport MUST use same-origin proxy (`/api/analytics/track`) or `fetch(..., { keepalive: true })` / `text/plain` `sendBeacon` — **HARD BLOCK** cross-origin `application/json` `sendBeacon` (dropped by browser CORS preflight). **No Microsoft Clarity** or third-party session-recording scripts.
+   - **#120 Country-Aware Consent-Safe Tracking Contract:** Enforce strict regional privacy boundaries without degrading LCP/CLS:
+     1. **EU / EEA / UK / Switzerland / Brazil (Strict Opt-In):** Default GA4 `analytics_storage: 'denied'`; zero GA4 analytics cookies and zero `localStorage` 7-day return flags (`is_return_7d = NULL`) until explicit **Allow All** or **Analytics = ON**.
+     2. **Neon Cookieless Aggregate Before Consent:** First-party Neon funnel events before consent MUST remain strictly cookieless and non-identifying (no IP stored, no User-Agent stored, no cross-site ID; ephemeral in-memory / per-tab session token only).
+     3. **Global Privacy Control (GPC):** Honor `navigator.globalPrivacyControl === true` everywhere (`analytics: false`, `marketing: false`).
+     4. **7-Day Return Flag (`return_visit_7d`):** Persist and read ONLY when user consent storage (`consent.analytics === true`) is granted.
+6. **Market Browser, Equal-Reject Consent, Affiliate Trust & Messaging OG Share Gates (#121–#124 — Cross-Link `localization-skill` #82–#89 Registry Owner):**
+   - **#121 Secondary Browser Rendering Gate:** No wave launch without passing the secondary & desktop-risk browsers locked in `localization-skill/references/languages_registry.json#browser_profile` — Safari iOS (sticky header/bottom bar overlap, `100dvh` vs `100vh` scroll jump, date inputs, cookie consent, `sendBeacon`/keepalive delivery, RTL Hebrew/Arabic, font rendering), Samsung Internet (Android perf, dark mode override, ad blocker), Edge desktop (tracking prevention), Firefox desktop (Germany/France/Finland/Netherlands CSS grid & privacy blocking), and Opera / Opera Mini (data compression image/JS degradation).
+   - **#122 Consent Banner Local Language & Equal Reject Ease Gate:** Cookie consent banners MUST render in the active page language (zero English leak on `/it/`, `/he/`, `/de/`, `/fr/`, etc.), give **Reject / Allow Needed Only** equal visual/tap prominence to **Allow All** (CNIL / Garante / TDDDG compliance), comply with Zero Dash (#114), and **NEVER pre-tick** optional `functional`, `analytics`, or `marketing` checkboxes inside the preferences modal.
+   - **#123 Affiliate Trust & Disclosure Placement Gate (Zero Fake Payment Badges):** Display the partner name visibly before click (no surprise redirect), render local-language affiliate disclosure BEFORE the first affiliate link (including mandatory Japan `[PR]` / `広告` stealth-marketing label on `ja`), place ZERO affiliate strips above the answer/verdict block, and **HARD BLOCK** fake local payment badges (Pix, iDEAL, Klarna, KakaoPay, Apple Pay, mada logos are allowed ONLY when verified partner checkout support exists in `languages_registry.json`).
+   - **#124 OG Share Preview Gate (WhatsApp, LINE, KakaoTalk, Telegram, iMessage):** Verify localized `og:title`, `og:description`, and `1280x720` JPEG OG cards render cleanly across the market's primary `messaging_share` apps with script-safe static fonts, sanitized currency symbols, and zero dashes (#114).
 
 ## 4. Command Workflows (9 Focused Entry Points)
 

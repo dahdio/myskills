@@ -1,7 +1,7 @@
 {
   "skill": "ux-ui-skill",
-  "version": "1.4.0",
-  "total_features": 118,
+  "version": "1.6.0",
+  "total_features": 124,
   "single_source_of_truth_for": [
     "ux-ui-skill",
     "goploraa-journal-desk",
@@ -340,6 +340,71 @@
     "text_expansion_budget_pct": 35,
     "cjk_min_line_height": 1.65,
     "currency_only_banner_action_required": true
+  },
+  "ux_analytics_and_consent_119_to_120": {
+    "features": [119, 120],
+    "funnel_thresholds_owner": "goploraa-growth-strategy-skill",
+    "single_source_analytics_json": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json",
+    "ban_cross_origin_json_sendbeacon": true,
+    "approved_transports": ["same_origin_proxy", "fetch_keepalive", "text_plain_sendbeacon"],
+    "ban_session_recording_scripts": ["microsoft_clarity", "hotjar", "fullstory"],
+    "event_placements": [
+      "hero",
+      "verdict",
+      "body",
+      "rule39_box",
+      "mid_strip",
+      "bottom_strip",
+      "sidebar",
+      "lang_bar"
+    ],
+    "consent_rule": {
+      "strict_opt_in_regions": [
+        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+        "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL",
+        "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "BR"
+      ],
+      "ga4_default_in_opt_in_regions": "denied",
+      "neon_pre_consent_mode": "cookieless_aggregate_only",
+      "neon_ban_fields": ["ip_address", "user_agent", "cross_site_id", "raw_query_pii"],
+      "honor_gpc_everywhere": true,
+      "return_7d_flag_requires_consent_storage": true
+    }
+  },
+  "ux_market_browser_consent_affiliate_og_121_to_124": {
+    "features": [121, 122, 123, 124],
+    "profile_data_owner": "localization-skill",
+    "single_source_registry_json": "../localization-skill/references/languages_registry.json",
+    "secondary_browser_rendering_gate_121": {
+      "no_wave_launch_without_secondary_browser_pass": true,
+      "required_browser_checks": [
+        "safari_ios_sticky_bars_100dvh_consent_sendbeacon_fonts",
+        "safari_ios_rtl_hebrew_arabic_layout_and_bdi",
+        "samsung_internet_android_perf_dark_override_adblock",
+        "edge_desktop_tracking_prevention_and_bing_snippet",
+        "firefox_desktop_css_grid_consent_privacy_de_fr_fi_nl",
+        "opera_and_opera_mini_data_compression_js_and_image_degradation"
+      ]
+    },
+    "consent_banner_local_language_equal_reject_gate_122": {
+      "require_local_language_banner_zero_english_leak": true,
+      "require_equal_prominence_reject_and_accept": true,
+      "ban_preticked_optional_checkboxes_in_modal": true,
+      "applies_to_regulators": ["CNIL", "Garante", "TDDDG", "AEPD", "AP", "IMY", "PIPC", "PPA_IL", "PDPL"]
+    },
+    "affiliate_trust_disclosure_placement_gate_123": {
+      "show_partner_name_before_click": true,
+      "require_local_language_disclosure_before_first_link": true,
+      "ban_affiliate_links_above_answer_or_verdict_block": true,
+      "require_japan_pr_stealth_marketing_label_on_ja": true,
+      "ban_fake_local_payment_trust_badges": true,
+      "only_show_payment_logo_with_verified_partner_checkout_support": true
+    },
+    "og_share_preview_gate_124": {
+      "required_messaging_surfaces": ["WhatsApp", "LINE", "KakaoTalk", "Telegram", "iMessage"],
+      "require_1280x720_jpg_og_and_script_safe_fonts": true,
+      "require_zero_dash_and_localized_og_title_description": true
+    }
   },
   "audit_scores": ["PASS", "FIX", "BLOCK"],
   "priority_order": ["BLOCK", "FIX", "POLISH"]

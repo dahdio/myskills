@@ -1,13 +1,17 @@
 ---
 name: goploraa-journal-desk
 description: >-
-  End-to-end 41-rule multilingual editorial research, 20-post/day 4-cluster cadence across 152
+  End-to-end 43-rule multilingual editorial research, 20-post/day 4-cluster cadence across 152
   Tier 1/2/3 countries, 17 live Tier-1 language packs with regional hreflang and RTL number
   isolation, Hook+Curiosity+Payoff & Answer-First Discover copywriting, Sensitive/YMYL/Accessibility
   gates, freshness expiry, Rule 39 itinerary inclusion, Rule 41 UX/Media & Indexing Gate backed by
-  ux-ui-skill and seo-indexing-skill single-source thresholds, Journal Indexing Monitoring (1 to 10)
-  with validation freeze enforcement, engagement/AI-citation learning loop, and unified pre-publish
-  validation + IndexNow sibling distribution for The Goploraa Journal (v3.5.0).
+  ux-ui-skill and seo-indexing-skill single-source thresholds, Rule 42 Reading Quality Gate by
+  median engaged time and scroll depth backed by goploraa-growth-strategy-skill (GA4 + custom Neon,
+  no Clarity), Rule 43 Market Profile Briefing Check (browser, search/IndexNow, AI answer, social
+  hook, affiliate partner, payment trust, legal disclosure) backed by localization-skill registry,
+  Journal Indexing Monitoring (1 to 10) with validation freeze enforcement, engagement/AI-citation
+  learning loop, and unified pre-publish validation + IndexNow sibling distribution for The
+  Goploraa Journal (v3.7.0).
 ---
 
 # Goploraa Journal Desk (25-Rule Newsroom System)
@@ -257,6 +261,21 @@ Single monitoring owner: **`../seo-indexing-skill/references/audit_rules_and_thr
 8. **Small quality batch exception:** New publishing during validation is restricted to small high-quality batches passing the full Rule 41 gate (no dash, real live API cost, visible author, Rule 39 box, verified facts).
 9. **Journal alarms (same-day action):** Any valid journal post returning `404` or `500`, any invalid journal slug returning `200` (soft 404), any journal OG returning `500`, or any `noindex` post appearing in `sitemap.xml` or the main feed.
 10. **Day 7 journal review:** Compare baseline vs. Day 7 journal counts, list any small batches published or `noindex` adjustments approved, and decide the next controlled batch (use `Research/daily_monitoring_template.md`).
+
+### Rule 42 — Reading Quality Gate by Engaged Time & Scroll Depth (v3.6.0 — Cross-Link `goploraa-growth-strategy-skill` #63–#64 Owner)
+Single analytics threshold owner: **`../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json#analytics_engagement_funnel`** (GA4 + Custom Neon zero-cost stack, **NO Microsoft Clarity**, zero duplicated thresholds):
+1. **Sample Floor Before Editorial Verdict:** Never judge article quality from 1 click; require at least **`30` distinct sessions per `(lang, template)` group** (`it/journal`, `ja/journal`, `es/journal`, `en/journal`) before concluding reading quality (Rule 7 `>= 300` views / `>= 30` AI citations remains required before single-post headline strategy pivots).
+2. **Median Over Average:** Evaluate **median engaged time** (`PERCENTILE_CONT(0.5)` from 15s visible-tab heartbeats) rather than mean so idle background tabs never distort quality verdicts.
+3. **Good Reading Signals:** Median engaged time `> 60s`, scroll depth `> 50%`, Rule 39 itinerary box viewed (`rule39_view`), internal click to `/itinerary/*` or `/cost/*` (`internal_click`), or affiliate outbound click (`affiliate_click`).
+4. **Bad Reading Signals (Trigger Editorial Review once `n >= 30`):** Exit `< 10s`, scroll `< 25%`, and zero second page / zero Rule 39 view — audit opening hook, verdict clarity, mobile above-the-fold layout, and query-entity match before writing more posts in that cluster.
+
+### Rule 43 — Market Profile Briefing Check (v3.7.0 — Cross-Link `localization-skill` #82–#89 Registry Owner)
+Single profile data owner: **`../localization-skill/references/languages_registry.json`** (zero duplicated thresholds; gate actions delegated to `ux-ui-skill` #121–#124, `seo-indexing-skill` #104–#107, and `goploraa-growth-strategy-skill` #65–#68):
+1. **Browser & AI Answer Readiness:** Lead with a direct 40 to 60 word answer within the language's script cap, a dated local-currency cost table with methodology, exact entity names, official advisory source, and the Rule 39 decision layer (never a single-fact zero-click snippet).
+2. **Social & Messaging Share Hook:** Craft a mobile-Safari-safe 2-second hook and verify OG share card readiness (`1280x720` JPG, localized title/description, zero dashes) for the market's primary `messaging_share` surface (`WhatsApp`, `LINE`, `KakaoTalk`, `Telegram`, `iMessage`) with clean UTM canonical discipline.
+3. **Affiliate & Payment Reality:** Match the briefing's booking angle and cost currency strictly to the language's `affiliate_profile` and `payment_trust_profile` — non-advertorial tone, zero affiliate links above the answer/verdict block, and zero unverified local payment claims.
+4. **Legal Disclosure Gate:** Require local-language affiliate disclosure before the first affiliate link plus market-specific regulator rules (mandatory Japan `[PR]` / `広告` stealth-marketing label on `ja`, German *Werbung* notice on `de`, Korean KFTC disclosure on `ko`).
+5. **IndexNow Freshness Trigger:** Trigger `ping_indexnow.py --with-siblings` on every approved publish or update so Bing, Edge, DuckDuckGo, Ecosia, Qwant, and Yandex receive immediate freshness signals.
 
 ## Stage-by-Stage Procedure
 

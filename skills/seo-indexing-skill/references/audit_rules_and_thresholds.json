@@ -1,7 +1,7 @@
 {
   "skill": "seo-indexing-skill",
-  "version": "1.1.0",
-  "total_features": 103,
+  "version": "1.2.0",
+  "total_features": 107,
   "monitoring_owner_for": [
     "seo-indexing-skill",
     "goploraa-journal-desk",
@@ -46,7 +46,11 @@
     "validation_freeze_breach": true,
     "root_returns_redirect_for_bot_or_accept_language": true,
     "indexable_query_param_locale_state_detected": true,
-    "localized_page_leaks_english_body_text": true
+    "localized_page_leaks_english_body_text": true,
+    "wave2_scale_without_bing_webmaster_sitemap_and_indexnow_proof": true,
+    "korean_wave_without_naver_gate": true,
+    "baidu_investment_without_simplified_cn_strategy": true,
+    "utm_or_affiliate_query_param_indexed_or_in_sitemap": true
   },
   "thresholds": {
     "retry_max_attempts": 3,
@@ -206,6 +210,46 @@
     "100": { "title": "Day 7 review report required to close deploy", "status": "manual_check", "check": "Research/daily_monitoring_template.md Day 7 closeout block" },
     "101": { "title": "Root / bot and Accept-Language no-redirect smoke gate", "status": "automated_test", "check": "scripts/live_smoke_check.py (Googlebot + Accept-Language: it|he -> strict HTTP 200)" },
     "102": { "title": "Query-parameter locale state ban (?currency, ?passport, ?auto)", "status": "automated_test", "check": "validate_seo_indexing.py + live_smoke_check.py sitemap/canonical audit" },
-    "103": { "title": "Localized sitemap index, RTL/hreflang, and English-leak smoke gate", "status": "missing_check", "check": "Activate in live_smoke_check.py when Wave 1 (it/he) localhost pilot launches" }
+    "103": { "title": "Localized sitemap index, RTL/hreflang, and English-leak smoke gate", "status": "missing_check", "check": "Activate in live_smoke_check.py when Wave 1 (it/he) localhost pilot launches" },
+    "104": { "title": "Bing Webmaster sitemap & IndexNow gate (unlocks Edge, DDG, Ecosia, Qwant, Yahoo)", "status": "automated_test", "check": "validate_seo_indexing.py checks IndexNow key file + ping_indexnow.py; Bing Webmaster verification tracked in languages_registry.json" },
+    "105": { "title": "Local search engine gate (Naver Korean hard gate, Yandex audience audit, Baidu blocked)", "status": "automated_test", "check": "validate_localization.py + validate_seo_indexing.py enforce ko Naver gate and zh-Hant Baidu block" },
+    "106": { "title": "AI crawler & citation gate (robots AI allow/block matrix, llms.txt experiment, answer-first format)", "status": "automated_test", "check": "validate_seo_indexing.py audits frontend/src/app/robots.ts AI crawler policy and live /llms.txt policy" },
+    "107": { "title": "UTM & affiliate campaign canonical protection (social & affiliate params never indexable)", "status": "automated_test", "check": "validate_seo_indexing.py verifies AFFILIATE_REL sponsored nofollow + sitemap/canonical UTM exclusion" }
+  },
+  "multi_engine_ai_utm_gates_104_to_107": {
+    "features": [104, 105, 106, 107],
+    "registry_owner": "localization-skill",
+    "single_source_registry_json": "../localization-skill/references/languages_registry.json",
+    "bing_indexnow_gate_104": {
+      "no_wave2_scale_without_bing_sitemap_and_indexnow_proof": true,
+      "indexnow_key_file_required": true,
+      "indexnow_key_filename": "goploraa2026indexnow8f4c9a1e3b7d.txt",
+      "bing_webmaster_verified_2026_12_29": false,
+      "bing_site_auth_audit_note": "https://goploraa.com/BingSiteAuth.xml returned HTTP 500 on 2026-12-29 and layout.tsx has no msvalidate.01 meta tag; verify Bing Webmaster on Day 8.",
+      "bing_downstream_engines": ["Edge", "DuckDuckGo", "Ecosia", "Qwant", "Yahoo"]
+    },
+    "local_search_engine_gate_105": {
+      "ko_naver_webmaster_and_blog_cafe_audit_required": true,
+      "yandex_english_audience_audit_markets": ["RU", "KZ", "UZ"],
+      "yandex_russian_language_wave_enabled": false,
+      "baidu_blocked": true,
+      "baidu_block_reason": "No Simplified Chinese strategy, ICP, hosting, or content proof; zh targets Traditional Chinese HK/TW only"
+    },
+    "ai_crawler_and_citation_gate_106": {
+      "allow_ai_search_crawlers": ["OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Googlebot", "Bingbot"],
+      "training_crawlers_review_separately": ["GPTBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider"],
+      "llms_txt_status": "optional_experiment_not_ranking_proof_live_http_200",
+      "citation_format_requirements": [
+        "answer_first_40_to_60_words",
+        "dated_cost_table_with_currency_and_methodology",
+        "exact_entity_and_official_source_clarity",
+        "rule39_travel_decision_layer_against_zero_click"
+      ]
+    },
+    "utm_canonical_protection_107": {
+      "banned_indexable_campaign_params": ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref", "subid"],
+      "outbound_affiliate_rel_required": "sponsored noopener noreferrer",
+      "sitemap_must_exclude_query_params": true
+    }
   }
 }

@@ -1,16 +1,16 @@
-# SEO Indexing Skill (`seo-indexing-skill` — v1.1.0, 103 Features)
+# SEO Indexing Skill (`seo-indexing-skill` — v1.2.0, 107 Features)
 
-Goploraa's permanent **103-feature** indexing protection, strict HTTP status truth, canonical ownership, backend reliability, sitemap/schema/OG survival, deployment smoke verification, **7-day Search Console monitoring (91–100)**, and **localized bot/query/sitemap smoke gates (101–103)** skill.
+Goploraa's permanent **107-feature** indexing protection, strict HTTP status truth, canonical ownership, backend reliability, sitemap/schema/OG survival, deployment smoke verification, **7-day Search Console monitoring (91–100)**, **localized bot/query/sitemap smoke gates (101–103)**, and **Bing/IndexNow, local search engine (Naver/Yandex/Baidu-blocked), AI crawler/citation, and UTM canonical protection gates (104–107)** skill.
 
 ## Ownership & Five-Skill Architecture
 
 | Skill | Version | Features / Rules | Primary Ownership |
 | :--- | :---: | :---: | :--- |
-| **`seo-indexing-skill`** | **`1.1.0`** | **103 features** (1–90 + Monitoring 91–100 + Localized Smoke 101–103) | Canonical ownership, strict HTTP 404/200/503 truth, backend retries, sitemap/robots, schema/OG survival, deploy smoke, **7-day monitoring owner**, localized no-redirect & query-param ban |
-| **`localization-skill`** | **`1.0.0`** | **80 features** | 17-to-200 language registry & Tier A/B/C/D readiness, Hybrid Detection, translation pipeline, variant locks, script caps, DB/API contracts |
-| **`goploraa-growth-strategy-skill`** | **`1.1.0`** | **62 features** | Growth strategy, SWOT/TOWS, entity CTR, KPI realism, stop rules, **market wave rollout order (#61)** & **demand proof (#62)** |
-| **`ux-ui-skill`** | **`1.4.0`** | **118 features** | Design system, responsive ergonomics, media budgets, zero-dash #114, UX monitoring #115, **locale banner/undo, 4-axis selector, RTL/CJK UI (#116–#118)** |
-| **`goploraa-journal-desk`** | **`3.5.0`** | **41 rules + Monitoring 1–10** | Multilingual editorial pipeline, Discover Mode, Rule 39 itineraries, Rule 41 UX/Media & Indexing Gate, validation freeze |
+| **`seo-indexing-skill`** | **`1.2.0`** | **107 features** (1–90 + Monitoring 91–100 + Localized Smoke 101–103 + Multi-Engine/AI/UTM 104–107) | Canonical ownership, strict HTTP 404/200/503 truth, backend retries, sitemap/robots, schema/OG survival, deploy smoke, **7-day monitoring owner**, localized smoke, Bing/IndexNow, Naver/Yandex/Baidu-blocked, AI crawler, UTM canonical protection |
+| **`localization-skill`** | **`1.2.0`** | **89 features** | 17-to-200 language registry & Tier A/B/C/D readiness, Hybrid Detection, translation pipeline, variant locks, script caps, DB/API contracts, per-language engagement (#81), **7 market ecosystem profiles & completeness gate (#82–#89)** |
+| **`goploraa-growth-strategy-skill`** | **`1.3.0`** | **68 features** | Growth strategy, SWOT/TOWS, entity CTR, KPI realism, stop rules, market wave order (#61–#62), engagement funnel (#63–#64), **browser/search weighted reach, AI/social KPIs, affiliate RPM, consent bias KPI (#65–#68)** |
+| **`ux-ui-skill`** | **`1.6.0`** | **124 features** | Design system, responsive ergonomics, media budgets, zero-dash #114, UX monitoring #115, locale/RTL UI (#116–#118), analytics/consent (#119–#120), **secondary browser rendering, local-language equal-reject consent, affiliate trust/no-fake-badge, messaging OG share gates (#121–#124)** |
+| **`goploraa-journal-desk`** | **`3.7.0`** | **43 rules + Monitoring 1–10** | Multilingual editorial pipeline, Discover Mode, Rule 39 itineraries, Rule 41 UX/Media & Indexing Gate, Rule 42 Reading Quality Gate, **Rule 43 Market Profile Briefing Check**, validation freeze |
 
 All three skills share machine-readable configs with **zero conflicting thresholds** (verified by `scripts/validate_seo_indexing.py` and `goploraa-journal-desk/scripts/validate_journal_post.py`).
 

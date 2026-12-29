@@ -1,28 +1,33 @@
 ---
 name: goploraa-growth-strategy-skill
 description: >-
-  62-feature growth strategy, evidence discipline, SWOT/TOWS governance, entity mismatch CTR audit,
-  release separation, market wave rollout order, new language demand proof, stop rules, Trip Cost
-  Index link asset, revenue path tracking, and KPI realism skill for Goploraa (v1.1.0). Owns
-  Goploraa growth strategy truth and market rollout order while delegating language platform
-  engineering to localization-skill (v1.0.0), indexing monitoring to seo-indexing-skill (v1.1.0),
-  editorial quality to goploraa-journal-desk (v3.5.0), and interface truth to ux-ui-skill (v1.4.0)
-  with zero duplicate thresholds.
+  68-feature growth strategy, evidence discipline, SWOT/TOWS governance, entity mismatch CTR audit,
+  release separation, market wave rollout order, new language demand proof, engagement funnel
+  tracking (GA4 + custom Neon, zero cost, no Clarity), 30-session sample floor & median-first
+  reading rule, browser/search weighted market opportunity (#65), AI & social referral KPIs +
+  account launch gate (#66), affiliate RPM by language & partner kill rule (#67), consent rate &
+  analytics sample bias KPI (#68), stop rules, Trip Cost Index link asset, revenue path tracking,
+  and KPI realism skill for Goploraa (v1.3.0). Owns Goploraa growth strategy truth, market rollout
+  order, and single-source analytics engagement/channel/revenue KPIs while delegating language
+  platform & 7 market ecosystem profiles to localization-skill (v1.2.0), indexing monitoring &
+  multi-engine/AI/UTM gates to seo-indexing-skill (v1.2.0), editorial quality to
+  goploraa-journal-desk (v3.7.0), and interface truth to ux-ui-skill (v1.6.0) with zero duplicate
+  thresholds.
 ---
 
-# Goploraa Growth Strategy Skill (`goploraa-growth-strategy-skill` — v1.1.0, 62 Features)
+# Goploraa Growth Strategy Skill (`goploraa-growth-strategy-skill` — v1.3.0, 68 Features)
 
 ## Skill Identity & Ownership Boundary
 
-1. **Name:** `goploraa-growth-strategy-skill` (`v1.1.0`)
-2. **Total Features:** **62** (exact numbered specification 1 to 62 across 6 groups + Localization Market Order cross-link)
-3. **Purpose:** Enforce evidence-backed growth strategy, SWOT/TOWS governance, entity-mismatch-first CTR execution, strict release separation, realistic KPIs, explicit stop/cut lists, market wave rollout order, demand proof gates, revenue path tracking, and Day 7 / Day 8 / Day 30 review gates.
+1. **Name:** `goploraa-growth-strategy-skill` (`v1.3.0`)
+2. **Total Features:** **68** (exact numbered specification 1 to 68 across 6 groups + Localization Market Order + Analytics Engagement Funnel + Multi-Channel Discovery, Affiliate RPM & Consent Bias KPIs)
+3. **Purpose:** Enforce evidence-backed growth strategy, SWOT/TOWS governance, entity-mismatch-first CTR execution, strict release separation, realistic KPIs, explicit stop/cut lists, market wave rollout order, demand proof gates, engagement funnel tracking (GA4 + custom Neon, zero cost, no Clarity), 30-session sample floor & median-first verdicts, browser/search weighted opportunity, AI/social referral & affiliate RPM economics, consent sample-bias awareness, and Day 7 / Day 8 / Day 30 review gates.
 4. **Non-Overlapping 5-Skill Ownership Boundary:**
-   - `localization-skill` (`v1.0.0`, 80 features) owns **language platform engineering, 17-to-200 language registry & Tier A/B/C/D readiness, Hybrid Detection, translation pipeline, variant locks, script caps, DB/API contracts, and per-language checklists**.
-   - `seo-indexing-skill` (`v1.1.0`, 103 features) owns **technical indexing truth, status codes, canonicals, 7-day Validation Freeze & Monitoring (91–100), and localized smoke gates (101–103)**.
-   - `goploraa-journal-desk` (`v3.5.0`, 41 rules) owns **editorial quality truth, 17 language packs, Rule 39 itinerary boxes, and Rule 41 UX/Media & Indexing Gate**.
-   - `ux-ui-skill` (`v1.4.0`, 118 features) owns **interface truth, design tokens, media pipelines, Feature #114 Absolute Zero Dash, Feature #115 UX Monitoring, and Locale Banner/Undo/4-Axis/RTL UI (116–118)**.
-   - `goploraa-growth-strategy-skill` (`v1.1.0`, 62 features) owns **growth strategy truth: SWOT, TOWS, entity mismatch diagnosis, CTR sprint sequencing, market wave rollout order, demand proof, stop rules, authority/revenue path, and KPI realism**.
+   - `localization-skill` (`v1.2.0`, 89 features) owns **language platform engineering, 17-to-200 language registry & Tier A/B/C/D readiness, Hybrid Detection, translation pipeline, variant locks, script caps, DB/API contracts, per-language engagement (#81), and 7 verified market ecosystem profiles + completeness validator (#82–#89)**.
+   - `seo-indexing-skill` (`v1.2.0`, 107 features) owns **technical indexing truth, status codes, canonicals, 7-day Validation Freeze & Monitoring (91–100), localized smoke gates (101–103), and Bing/IndexNow, local search engines, AI crawler/citation, and UTM canonical gates (104–107)**.
+   - `goploraa-journal-desk` (`v3.7.0`, 43 rules) owns **editorial quality truth, 17 language packs, Rule 39 itinerary boxes, Rule 41 UX/Media & Indexing Gate, Rule 42 Reading Quality Gate, and Rule 43 Market Profile Briefing Check**.
+   - `ux-ui-skill` (`v1.6.0`, 124 features) owns **interface truth, design tokens, media pipelines, Feature #114 Absolute Zero Dash, Feature #115 UX Monitoring, Locale Banner/Undo/4-Axis/RTL UI (116–118), Analytics/Consent Tracking (119–120), and Secondary Browser, Local-Language Equal-Reject Consent, Affiliate Trust/No-Fake-Badges & Messaging OG Share Gates (121–124)**.
+   - `goploraa-growth-strategy-skill` (`v1.3.0`, 68 features) owns **growth strategy truth: SWOT, TOWS, entity mismatch diagnosis, CTR sprint sequencing, market wave rollout order (#61–#62), single-source engagement funnel & 30-session sample floor (#63–#64), and browser/search weighted reach, AI/social referral KPIs, affiliate RPM/kill rules, and consent sample-bias KPIs (#65–#68)**.
 5. **Authoritative Record Rule:** Strategy documents (SWOT, TOWS, CTR sprint tickets, Day 7 / Day 8 / Day 30 reviews) MUST live inside the repository `Research/` folder and skill `references/`. Ephemeral brain/chat artifacts are **NOT** the authoritative record.
 6. **Cross Links (Zero Duplicate Thresholds):**
    - `../localization-skill/references/audit_rules_and_thresholds.json` & `languages_registry.json` (Language Platform, Tiers A/B/C/D & Hybrid Detection)
@@ -124,6 +129,12 @@ Any single violation below is a **HARD FAIL / BLOCK** on any growth plan, SWOT/T
 60. **Skill conflict check across SEO, journal, UX, localization, growth strategy:** Run `scripts/validate_growth_strategy.py` to confirm `0` JSON, ownership, or threshold conflicts across all five Goploraa skills.
 61. **Market wave rollout order ownership (separate from Readiness Tier):** Own the locked market rollout sequence (**Wave 1 Pilot:** `it`, `he` · **Wave 2:** `es`, `ja`, `de`, `fr` · **Wave 3:** `sv` [signal watch], `nl`, `ko`, `zh` · **Wave 4:** `pt`, `ar` [variant proof required] · **Wave 5:** `da`, `fi`, `no`, `is` [Journal only until demand proof]), while delegating language engineering, registry tiers (A/B/C/D), and readiness gates to `localization-skill`. Never reorder waves without 28-day Search Console demand proof.
 62. **New language demand proof gate:** Require verified 4-signal demand proof (GSC country demand, browser-language analytics, affiliate market coverage, and native reviewer capacity) before authorizing `localization-skill` to promote any Tier D future language beyond the initial 17.
+63. **Engagement funnel tracking (GA4 plus custom Neon, zero cost, no Clarity):** Lock Goploraa's zero-cost dual analytics stack to **GA4 + custom Neon `analytics_events`** (explicitly **NO Microsoft Clarity** early-stage due to session-recording privacy and performance overhead; Cloudflare Web Analytics remains pageview-only). Track all 10 funnel events (`page_view` with lang/country/referrer, `engaged_heartbeat` every 15s while tab visible, `scroll_depth` 25/50/75/90%, `rule39_view`, `rule39_click`, `internal_click` to destination/cost/itinerary, `affiliate_click` with partner + placement, `lang_switch`, `page_exit` with session duration, and consent-gated `return_visit_7d`) and own the single-source funnel thresholds referenced by Journal Rule 42, UX #119–#120, and Localization #81.
+64. **Small sample floor and median first engagement verdict rule:** Never judge article or template quality from single clicks (e.g., 1 click per article). Require at least **`30` distinct sessions per `(lang, template)` group** (`it/journal`, `ja/journal`, `es/journal`, `en/journal`, `*/itinerary`) before drawing any reading-time or scroll conclusion, and always evaluate **median engaged time** (`PERCENTILE_CONT(0.5)`) rather than average so idle tabs never distort verdicts. Good signals: median engaged `> 60s`, scroll `> 50%`, Rule 39 box view, internal click to itinerary/cost, affiliate click. Bad signals: exit `< 10s`, scroll `< 25%`, no second page.
+65. **Browser and search secondary weighted market opportunity:** Weight market wave ROI by real verified country browser and secondary search engine shares from `localization-skill/references/languages_registry.json` (never global averages) — accounting for Japan desktop Edge (`26.36%` -> Bing leverage), Germany desktop Firefox (`18.80%`) + Ecosia, France desktop Firefox (`12.58%`) + Qwant, UK/US/Nordics/Japan high-spend iOS Safari (`24%–33%`), and Korea Naver + Samsung Internet (`8.60%`).
+66. **AI referral and social referral KPI with account launch gate:** Track `ai_search` (`chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com`, `gemini.google.com`, `claude.ai`) and `social` referral sessions, median engaged time, save/share rate, profile-to-site CTR, 72-hour social decay, and affiliate clicks separately from Google organic; run monthly wave-language AI prompt citation checks; enforce **Social Account Launch Gate** (no dedicated per-language social account until wave demand proof passes; reuse Journal cluster assets first).
+67. **Affiliate revenue per 1000 sessions by language and partner kill rule:** Track affiliate click rate, outbound-to-booking conversion (when reported), refund/cancellation watch, partner EPC by market, and **Revenue per 1,000 sessions (`RPM`)** segmented by `(lang, template, placement, partner)`. Kill or replace underperforming partners after `>= 30` qualified clicks when EPC lags benchmark or checkout language/payment trust fails.
+68. **Consent rate and analytics sample bias KPI by market:** Measure cookie opt-in consent rate (`Allow All` / `Analytics = ON`) per country/language alongside the delta between GA4 consented sessions and Neon cookieless aggregate sessions so strict opt-in markets (`DE`, `FR`, `IT`, `NL`, `GB`, `BR`) or tracking-prevention browsers (`Edge`, `Firefox`, `Brave`, `Safari ITP`) never get misdiagnosed as zero engagement.
 
 ---
 

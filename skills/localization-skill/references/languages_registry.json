@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.0.0",
-  "audited_date": "2026-12-28",
+  "registry_version": "1.2.0",
+  "audited_date": "2026-12-29",
   "neon_audit_note": "Verified against Neon project blue-sun-47520718 on 2026-12-28: 0 translation tables exist yet (published_localized_rows = 0 across all 16 non-English languages). Existing origin_market_profiles rows for germany (140), uae (140), and saudi-arabia (140) are English-only source rows and do NOT qualify as translation_ready.",
   "tier_definitions": {
     "Base": "Global English base (unprefixed /, always live)",
@@ -33,7 +33,16 @@
       "variant_notes": "Global English base; unprefixed canonical URLs",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["US", "GB", "CA", "AU", "NZ", "IE", "IN", "SG"],
+      "countries_match": [
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "NZ",
+        "IE",
+        "IN",
+        "SG"
+      ],
       "currency": "USD",
       "number_format": "1,234.56",
       "date_format": "MMM D, YYYY",
@@ -49,7 +58,175 @@
       "advisory_source": "US State Dept / UK FCDO",
       "signal_watch": false,
       "owner": "Goploraa Core",
-      "last_promotion_date": "2026-12-20"
+      "last_promotion_date": "2026-12-20",
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (GB desktop 25.67%, AU 17.70%, US 11.51%)",
+        "browser_test_gate": "Safari iOS + Edge desktop + Bing discovery pass",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "US": {
+            "all_devices_pct": {
+              "Chrome": 55.76,
+              "Safari": 29.34,
+              "Edge": 6.2,
+              "Firefox": 2.96
+            },
+            "desktop_pct": {
+              "Chrome": 63.46,
+              "Safari": 14.02,
+              "Edge": 11.51,
+              "Firefox": 4.55
+            }
+          },
+          "GB": {
+            "all_devices_pct": {
+              "Chrome": 52.0,
+              "Safari": 28.26,
+              "Edge": 11.55,
+              "Samsung Internet": 3.38
+            },
+            "desktop_pct": {
+              "Chrome": 53.18,
+              "Edge": 25.67,
+              "Safari": 13.51,
+              "Firefox": 3.27
+            }
+          },
+          "AU": {
+            "all_devices_pct": {
+              "Chrome": 49.8,
+              "Safari": 31.57,
+              "Edge": 9.09,
+              "Samsung Internet": 3.26
+            },
+            "desktop_pct": {
+              "Chrome": 55.08,
+              "Edge": 17.7,
+              "Safari": 15.75,
+              "Firefox": 4.75
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/united-states-of-america",
+          "https://gs.statcounter.com/browser-market-share/all/united-kingdom",
+          "https://gs.statcounter.com/browser-market-share/all/australia"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing",
+          "DuckDuckGo",
+          "Brave Search",
+          "Ecosia"
+        ],
+        "search_local_engine": "None (Bing powers Edge, DuckDuckGo, Ecosia, Yahoo)",
+        "search_index_gate": "Bing Webmaster verification + sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "ChatGPT Search",
+          "Perplexity",
+          "Gemini AI Overview",
+          "Microsoft Copilot",
+          "Claude"
+        ],
+        "ai_content_format": "Direct 40 to 60 word answer, dated USD/GBP/AUD cost table, official source, entity clarity, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "YouTube",
+          "Instagram",
+          "TikTok"
+        ],
+        "social_secondary": [
+          "Pinterest",
+          "Reddit"
+        ],
+        "messaging_share": [
+          "WhatsApp",
+          "iMessage"
+        ],
+        "social_content_format": "2s cost/route/mistake short video hook, 3-day carousel with cost table, evergreen Pinterest cost infographic",
+        "social_account_status": "planning_proof_first"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner (watch)",
+          "Trip.com (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live Tier 1)",
+          "Booking.com (Tier 2 gated)",
+          "Expedia (Tier 2 gated)",
+          "Agoda (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Klook (live)",
+          "Tiqets (live)",
+          "GetYourGuide (Tier 2 gated)",
+          "Viator (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Welcome Pickups (live)",
+          "Kiwitaxi (live)",
+          "AirHelp (live)",
+          "Omio (Tier 2 gated)",
+          "SafetyWing (watch)"
+        ],
+        "affiliate_currency": [
+          "USD",
+          "GBP",
+          "AUD"
+        ],
+        "affiliate_payment_trust": "USD/GBP/AUD transparent total, free cancellation clarity, partner named before click",
+        "affiliate_disclosure_lang": "en (live)",
+        "affiliate_coverage_proof": "verified_tier1_active_25_travelpayouts_programs"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Amex"
+        ],
+        "payment_local": [
+          "ACH US (partner watch)"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "Google Pay",
+          "PayPal"
+        ],
+        "payment_bnpl": [
+          "Klarna (watch)",
+          "Affirm (watch)"
+        ],
+        "trust_support_language": "English partner support verified",
+        "trust_cancellation_note": "Show free cancellation only where partner verifies",
+        "trust_price_display": "USD/GBP/AUD total price with FX date and data updated date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "UK GDPR / US CCPA-CPRA + State Privacy / Australia Privacy Act",
+        "cookie_consent_mode": "strict_opt_in_uk_eu_opt_out_gpc_us",
+        "affiliate_disclosure_text_key": "en.affiliateDisclosure",
+        "data_transfer_risk": "medium_uk_us_patchwork",
+        "regulator": "ICO (UK) / FTC & CPPA (US) / OAIC (AU)",
+        "consent_banner_lang": "en (live, modal pre-tick fix pending post-freeze)",
+        "legal_review_status": "audited_gaps_logged",
+        "special_disclosure_rule": "FTC clear and conspicuous disclosure before first affiliate link; honor GPC everywhere"
+      }
     },
     {
       "code": "it",
@@ -64,7 +241,11 @@
       "variant_notes": "Standard Italian (Italy primary, balanced formal travel tone)",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["IT", "SM", "VA"],
+      "countries_match": [
+        "IT",
+        "SM",
+        "VA"
+      ],
       "currency": "EUR",
       "number_format": "1.234,56 €",
       "date_format": "DD/MM/YYYY",
@@ -80,7 +261,132 @@
       "advisory_source": "Farnesina (Viaggiare Sicuri)",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (9.63% desktop) + Firefox (7.51% desktop)",
+        "browser_test_gate": "Safari iOS + Edge desktop rendering pass required before Wave 1 launch",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "IT": {
+            "all_devices_pct": {
+              "Chrome": 69.15,
+              "Safari": 16.69,
+              "Edge": 4.81,
+              "Firefox": 4.0
+            },
+            "desktop_pct": {
+              "Chrome": 72.13,
+              "Edge": 9.63,
+              "Firefox": 7.51,
+              "Safari": 6.56
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/italy"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing Webmaster sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Microsoft Copilot"
+        ],
+        "ai_content_format": "Italian 40 to 60 word direct answer, EUR cost table, Farnesina Viaggiare Sicuri source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Pinterest"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "Scotland route, Cuba alternatives, Madrid/EU weekend EUR cost breakdown carousels + short hooks",
+        "social_account_status": "gated_until_wave1_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live, EN landing gap)",
+          "Skyscanner IT (watch)",
+          "eDreams (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live, EN landing gap)",
+          "Booking.com IT (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Tiqets (live)",
+          "Klook (live)",
+          "GetYourGuide IT (Tier 2 gated)",
+          "Musement (watch)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Welcome Pickups (live)",
+          "Omio (Tier 2 gated)",
+          "Trainline EU (watch)"
+        ],
+        "affiliate_currency": [
+          "EUR"
+        ],
+        "affiliate_payment_trust": "EUR total price, Italian partner landing & support required before Tier A live",
+        "affiliate_disclosure_lang": "it (live in journal-locales.ts; button copy in JournalAffiliateStrip still EN)",
+        "affiliate_coverage_proof": "partial_wave1_gap_localized_landing_and_strip_labels_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Postepay prepaid"
+        ],
+        "payment_local": [
+          "Bonifico (watch)"
+        ],
+        "payment_wallet": [
+          "PayPal",
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Klarna (watch)",
+          "Scalapay (watch)"
+        ],
+        "trust_support_language": "Italian support required on Tier 2 partner checkouts",
+        "trust_cancellation_note": "Free cancellation clarity in Italian where partner supports",
+        "trust_price_display": "EUR total price with USD ref and verified FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR + Italian Privacy Code (Garante)",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "it.affiliateDisclosure",
+        "data_transfer_risk": "high_eu_garante_enforcement",
+        "regulator": "Garante per la protezione dei dati personali",
+        "consent_banner_lang": "missing_italian_translation_english_only_gap",
+        "legal_review_status": "wave1_gap_consent_banner_it_and_no_preticks_required",
+        "special_disclosure_rule": "Italian affiliate disclosure before first link + strict Garante equal-ease cookie reject"
+      }
     },
     {
       "code": "he",
@@ -95,7 +401,9 @@
       "variant_notes": "Modern Israeli Hebrew (RTL proof, kosher notes, USD ref alongside ILS)",
       "script": "Hebrew",
       "direction": "rtl",
-      "countries_match": ["IL"],
+      "countries_match": [
+        "IL"
+      ],
       "currency": "ILS",
       "number_format": "₪1,234.56 (bdi ltr)",
       "date_format": "DD.MM.YYYY",
@@ -111,7 +419,132 @@
       "advisory_source": "Israel MFA / National Security Council",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (8.18% desktop) + Samsung Internet mobile (6.81% all)",
+        "browser_test_gate": "Safari iOS RTL Hebrew + sticky bar + ILS bdi + Samsung Internet pass required before Wave 1 launch",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "IL": {
+            "all_devices_pct": {
+              "Chrome": 71.49,
+              "Safari": 14.68,
+              "Samsung Internet": 6.81,
+              "Edge": 3.16
+            },
+            "desktop_pct": {
+              "Chrome": 78.76,
+              "Edge": 8.18,
+              "Firefox": 4.04,
+              "Safari": 3.89
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/israel"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing Webmaster sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium_high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity"
+        ],
+        "ai_content_format": "Hebrew RTL 40 to 60 word direct answer, ILS + USD cost table, Israel MFA/NSC source, kosher note, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "Facebook Groups"
+        ],
+        "social_secondary": [
+          "YouTube"
+        ],
+        "messaging_share": [
+          "WhatsApp",
+          "Telegram"
+        ],
+        "social_content_format": "Phuket/Thailand ILS budgets, kosher-friendly travel, Europe weekend cost breakdowns",
+        "social_account_status": "gated_until_wave1_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live, EN landing gap)",
+          "Skyscanner (watch)",
+          "El Al direct angle"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live, EN landing gap)",
+          "Booking.com (Tier 2 gated)",
+          "Agoda (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Klook (live)",
+          "Tiqets (live)",
+          "GetYourGuide (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Welcome Pickups (live)",
+          "Hebrew travel insurance (watch)"
+        ],
+        "affiliate_currency": [
+          "ILS",
+          "USD"
+        ],
+        "affiliate_payment_trust": "ILS display with USD reference, kosher filter clarity, partner named before click",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH_WAVE1_GAP",
+        "affiliate_coverage_proof": "gap_missing_hebrew_disclosure_and_localized_strip_labels"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Isracard"
+        ],
+        "payment_local": [
+          "Bit app (local watch)"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "Google Pay",
+          "PayPal"
+        ],
+        "payment_bnpl": [
+          "Local card installments (partner dependent)"
+        ],
+        "trust_support_language": "Hebrew or transparent English partner checkout notice",
+        "trust_cancellation_note": "Clear free cancellation and currency conversion note in Hebrew",
+        "trust_price_display": "ILS (bdi ltr) with USD ref and FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "Israel Privacy Protection Law (Amendment 13)",
+        "cookie_consent_mode": "consent_notice_hebrew_plus_gpc",
+        "affiliate_disclosure_text_key": "he.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "medium_high_amendment_13_security_duties",
+        "regulator": "Israel Privacy Protection Authority (PPA)",
+        "consent_banner_lang": "missing_hebrew_rtl_translation_english_only_gap",
+        "legal_review_status": "wave1_gap_hebrew_disclosure_and_rtl_consent_banner_required",
+        "special_disclosure_rule": "Hebrew RTL affiliate disclosure before first link + Hebrew privacy/consent notice"
+      }
     },
     {
       "code": "es",
@@ -126,7 +559,17 @@
       "variant_notes": "BLOCK until explicit primary variant (Spain es-ES vs LATAM es-419) and secondary vocabulary allowance are locked",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["ES", "MX", "AR", "CO", "CL", "PE", "UY", "CR", "EC"],
+      "countries_match": [
+        "ES",
+        "MX",
+        "AR",
+        "CO",
+        "CL",
+        "PE",
+        "UY",
+        "CR",
+        "EC"
+      ],
       "currency": "EUR (ES) / USD ref (LATAM)",
       "number_format": "1.234,56 €",
       "date_format": "DD/MM/YYYY",
@@ -142,7 +585,143 @@
       "advisory_source": "MAEC Spain / local consulates",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (ES desktop 9.76%, MX desktop 13.42%)",
+        "browser_test_gate": "Safari iOS + Edge desktop rendering pass + es-ES vs es-419 variant lock before Wave 2",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "ES": {
+            "all_devices_pct": {
+              "Chrome": 71.7,
+              "Safari": 15.04,
+              "Edge": 3.81,
+              "Samsung Internet": 2.5
+            },
+            "desktop_pct": {
+              "Chrome": 69.02,
+              "Edge": 9.76,
+              "Mozilla": 5.94,
+              "Safari": 5.69
+            }
+          },
+          "MX": {
+            "all_devices_pct": {
+              "Chrome": 76.6,
+              "Safari": 11.99,
+              "Edge": 6.34,
+              "Firefox": 2.45
+            },
+            "desktop_pct": {
+              "Chrome": 75.55,
+              "Edge": 13.42,
+              "Firefox": 4.96,
+              "Safari": 2.82
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/spain",
+          "https://gs.statcounter.com/browser-market-share/all/mexico"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing Webmaster sitemap proof + IndexNow active before Wave 2 scale",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Microsoft Copilot"
+        ],
+        "ai_content_format": "Spanish 40 to 60 word route answer, EUR (ES) or USD (LatAm) cost table by variant lock, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "TikTok",
+          "Instagram",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Pinterest"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "Film route guides, Spain/Europe budget weekend escapes, daily cost tables",
+        "social_account_status": "gated_until_wave2_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner ES/LatAm (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com ES (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Civitatis (watch - strong ES/LatAm)",
+          "Tiqets (live)",
+          "GetYourGuide ES (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Omio (Tier 2 gated)"
+        ],
+        "affiliate_currency": [
+          "EUR",
+          "USD"
+        ],
+        "affiliate_payment_trust": "Variant-locked EUR (ES) vs USD (LatAm) price clarity, Spanish checkout support",
+        "affiliate_disclosure_lang": "es (live in journal-locales.ts and JournalAffiliateStrip)",
+        "affiliate_coverage_proof": "partial_tier1_active_civitatis_and_booking_es_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "Bizum (Spain)",
+          "OXXO (Mexico watch)"
+        ],
+        "payment_wallet": [
+          "PayPal",
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Klarna ES (watch)"
+        ],
+        "trust_support_language": "Spanish partner support verified for ES/LatAm",
+        "trust_cancellation_note": "Free cancellation notice in Spanish",
+        "trust_price_display": "EUR (Spain) or USD (LatAm) by variant lock with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Spain (AEPD) + LatAm country privacy laws",
+        "cookie_consent_mode": "strict_opt_in_spain_notice_latam",
+        "affiliate_disclosure_text_key": "es.affiliateDisclosure",
+        "data_transfer_risk": "high_aepd_spain_variant_split",
+        "regulator": "AEPD (Spain) / INAI (Mexico)",
+        "consent_banner_lang": "missing_spanish_translation_english_only_gap",
+        "legal_review_status": "wave2_gap_spanish_consent_banner_and_variant_law_split",
+        "special_disclosure_rule": "Spanish affiliate disclosure before first link + AEPD equal-ease cookie reject in Spain"
+      }
     },
     {
       "code": "ja",
@@ -157,7 +736,9 @@
       "variant_notes": "Polite desu/masu tone, JPY integer format, CJK 32-char title cap",
       "script": "CJK",
       "direction": "ltr",
-      "countries_match": ["JP"],
+      "countries_match": [
+        "JP"
+      ],
       "currency": "JPY",
       "number_format": "¥12,345",
       "date_format": "YYYY年M月D日",
@@ -173,7 +754,134 @@
       "advisory_source": "Japan MOFA (Anzen)",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge HIGH (26.36% desktop, 13.15% all devices)",
+        "browser_test_gate": "Edge desktop + Bing Japan discovery + Safari iOS CJK rendering pass required before Wave 2 scale",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "JP": {
+            "all_devices_pct": {
+              "Chrome": 55.36,
+              "Safari": 23.98,
+              "Edge": 13.15,
+              "Firefox": 2.98
+            },
+            "desktop_pct": {
+              "Chrome": 55.96,
+              "Edge": 26.36,
+              "Safari": 5.58,
+              "Firefox": 5.46
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/japan"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing (high via Edge 26.36% desktop)",
+          "Yahoo Japan (search partner history)"
+        ],
+        "search_local_engine": "Medium desktop Bing + Yahoo Japan portal ecosystem",
+        "search_index_gate": "Bing Webmaster Japan query check + sitemap proof + IndexNow active before Wave 2 scale",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Microsoft Copilot (Edge)"
+        ],
+        "ai_content_format": "Japanese concise 40 to 60 char-equivalent answer, JPY integer cost table, exact dates, MOFA Anzen source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "YouTube",
+          "Instagram",
+          "X"
+        ],
+        "social_secondary": [
+          "TikTok",
+          "LINE"
+        ],
+        "messaging_share": [
+          "LINE"
+        ],
+        "social_content_format": "Kanto/regional seasonal timing, Tokyo/Yokohama/Chiba logistics, JPY total cost breakdowns",
+        "social_account_status": "gated_until_wave2_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner JP (watch)",
+          "Trip.com JP (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels JP (live)",
+          "Booking.com JP (Tier 2 gated)",
+          "Agoda JP (Tier 2 gated)",
+          "Rakuten Travel (watch)"
+        ],
+        "affiliate_tours": [
+          "Klook JP (live)",
+          "KKday (watch)",
+          "GetYourGuide JP (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "JR Pass partner (watch)"
+        ],
+        "affiliate_currency": [
+          "JPY"
+        ],
+        "affiliate_payment_trust": "JPY integer totals, exact travel dates, Japanese partner checkout",
+        "affiliate_disclosure_lang": "ja (live in journal-locales.ts, MISSING explicit [PR]/広告 stealth-marketing top label)",
+        "affiliate_coverage_proof": "partial_klook_active_jp_stealth_pr_label_and_strip_copy_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "JCB"
+        ],
+        "payment_local": [
+          "Konbini payment (watch)",
+          "Bank transfer"
+        ],
+        "payment_wallet": [
+          "PayPay",
+          "Apple Pay",
+          "Suica angle"
+        ],
+        "payment_bnpl": [
+          "Paidy (watch)"
+        ],
+        "trust_support_language": "Japanese support strongly expected for booking conversion",
+        "trust_cancellation_note": "Exact date and cancellation terms in Japanese",
+        "trust_price_display": "JPY integer total (¥12,345) with tax/FX date clarity"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "APPI (Act on the Protection of Personal Information) + Act Against Unjustifiable Premiums and Misleading Representations (2023 Stealth Marketing Rule)",
+        "cookie_consent_mode": "notice_consent_third_party_cookies",
+        "affiliate_disclosure_text_key": "ja.affiliateDisclosure",
+        "data_transfer_risk": "medium_appi_cross_border_notice",
+        "regulator": "PPC Japan / Consumer Affairs Agency (CAA)",
+        "consent_banner_lang": "missing_japanese_translation_english_only_gap",
+        "legal_review_status": "wave2_hard_gate_stealth_marketing_pr_label_required",
+        "special_disclosure_rule": "MANDATORY Japan 2023 Stealth Marketing Act explicit [PR] / 広告 label visible before affiliate links"
+      }
     },
     {
       "code": "de",
@@ -188,7 +896,12 @@
       "variant_notes": "Formal Sie tone, decimal comma, long compound word-break guard; 140 Neon Germany origin rows are English source only (0 published German translations)",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["DE", "AT", "CH", "LI"],
+      "countries_match": [
+        "DE",
+        "AT",
+        "CH",
+        "LI"
+      ],
       "currency": "EUR",
       "number_format": "1.234,56 €",
       "date_format": "DD.MM.YYYY",
@@ -204,7 +917,132 @@
       "advisory_source": "Auswärtiges Amt",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Firefox HIGH (18.80% desktop, 8.32% all) + Edge (17.93% desktop)",
+        "browser_test_gate": "Firefox desktop + Edge desktop + Safari iOS + strict cookie consent pass required before Wave 2 scale",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "DE": {
+            "all_devices_pct": {
+              "Chrome": 58.07,
+              "Safari": 16.56,
+              "Firefox": 8.32,
+              "Edge": 7.01
+            },
+            "desktop_pct": {
+              "Chrome": 42.83,
+              "Firefox": 18.8,
+              "Edge": 17.93,
+              "Safari": 9.79
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/germany"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing",
+          "Ecosia"
+        ],
+        "search_local_engine": "Ecosia privacy market (powered primarily by Bing + Google)",
+        "search_index_gate": "Bing + Ecosia visibility check + sitemap proof + IndexNow active before Wave 2 scale",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Microsoft Copilot",
+          "Ecosia AI"
+        ],
+        "ai_content_format": "German formal Sie 40 to 60 word direct answer, EUR cost table with methodology, Auswärtiges Amt source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "YouTube",
+          "Instagram"
+        ],
+        "social_secondary": [
+          "TikTok",
+          "Pinterest"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "Transparent EUR cost math, formal route planning maps, seasonal crowd avoidance",
+        "social_account_status": "gated_until_wave2_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner DE (watch)",
+          "Check24 (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com DE (Tier 2 gated)",
+          "HolidayCheck (watch)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide DE (Tier 2 gated - Berlin origin)",
+          "Tiqets (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Omio (Tier 2 gated)",
+          "Trainline (watch)"
+        ],
+        "affiliate_currency": [
+          "EUR"
+        ],
+        "affiliate_payment_trust": "EUR invoice clarity, German support, transparent cancellation & data privacy",
+        "affiliate_disclosure_lang": "de (verify Werbung/Anzeige label in journal-locales.ts; strip labels still EN)",
+        "affiliate_coverage_proof": "partial_tier1_active_booking_de_gyg_de_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Girocard debit"
+        ],
+        "payment_local": [
+          "SEPA",
+          "Klarna invoice (Rechnung)"
+        ],
+        "payment_wallet": [
+          "PayPal (very strong)",
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Klarna"
+        ],
+        "trust_support_language": "German support and Impressum/privacy trust essential",
+        "trust_cancellation_note": "Clear German cancellation and tax-included total notice",
+        "trust_price_display": "EUR decimal comma (1.234,56 €) with methodology & FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR + TDDDG (formerly TTDSG) Germany + Impressumspflicht",
+        "cookie_consent_mode": "strict_opt_in_zero_preticks",
+        "affiliate_disclosure_text_key": "de.affiliateDisclosure",
+        "data_transfer_risk": "highest_eu_cookie_and_consent_enforcement",
+        "regulator": "BfDI + State DPAs (Germany)",
+        "consent_banner_lang": "missing_german_translation_english_only_gap",
+        "legal_review_status": "wave2_hard_gate_firefox_and_tdddg_strict_consent_required",
+        "special_disclosure_rule": "German Werbung/Affiliate-Hinweis before first link + zero pre-ticked checkboxes + Impressum parity"
+      }
     },
     {
       "code": "fr",
@@ -219,7 +1057,13 @@
       "variant_notes": "Formal vous tone, French punctuation spacing rules, EUR primary",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["FR", "BE", "CH", "LU", "MC"],
+      "countries_match": [
+        "FR",
+        "BE",
+        "CH",
+        "LU",
+        "MC"
+      ],
       "currency": "EUR",
       "number_format": "1 234,56 €",
       "date_format": "DD/MM/YYYY",
@@ -235,7 +1079,133 @@
       "advisory_source": "France Diplomatie (Conseils aux Voyageurs)",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (13.84% desktop) + Firefox (12.58% desktop, 6.51% all)",
+        "browser_test_gate": "Firefox desktop + Safari iOS + CNIL equal-ease cookie consent pass required before Wave 2 scale",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "FR": {
+            "all_devices_pct": {
+              "Chrome": 60.39,
+              "Safari": 19.09,
+              "Firefox": 6.51,
+              "Edge": 6.32
+            },
+            "desktop_pct": {
+              "Chrome": 57.84,
+              "Edge": 13.84,
+              "Firefox": 12.58,
+              "Safari": 8.14
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/france"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing",
+          "Qwant"
+        ],
+        "search_local_engine": "Qwant privacy market (France)",
+        "search_index_gate": "Bing + Qwant check + sitemap proof + IndexNow active before Wave 2 scale",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Mistral Le Chat"
+        ],
+        "ai_content_format": "French 40 to 60 word direct answer, EUR cost table, France Diplomatie source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Pinterest",
+          "Snapchat"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "Paris/Europe filming routes, budget weekends in EUR, seasonal skip lists",
+        "social_account_status": "gated_until_wave2_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner FR (watch)",
+          "Liligo (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com FR (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Tiqets (live)",
+          "GetYourGuide FR (Tier 2 gated)",
+          "Civitatis FR (watch)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Omio (Tier 2 gated)",
+          "SNCF Connect angle"
+        ],
+        "affiliate_currency": [
+          "EUR"
+        ],
+        "affiliate_payment_trust": "EUR total price, French support, clear cancellation terms",
+        "affiliate_disclosure_lang": "fr (verify in journal-locales.ts; strip labels still EN)",
+        "affiliate_coverage_proof": "partial_tier1_active_booking_fr_gyg_fr_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Carte Bancaire (CB)",
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "SEPA",
+          "Lydia (watch)"
+        ],
+        "payment_wallet": [
+          "PayPal",
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Alma (watch)",
+          "Klarna (watch)"
+        ],
+        "trust_support_language": "French partner support expected",
+        "trust_cancellation_note": "Free cancellation clarity in French",
+        "trust_price_display": "EUR space thousands (1 234,56 €) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR + Loi Informatique et Libertés (CNIL France)",
+        "cookie_consent_mode": "strict_opt_in_cnil_equal_reject",
+        "affiliate_disclosure_text_key": "fr.affiliateDisclosure",
+        "data_transfer_risk": "highest_cnil_cookie_fine_enforcement",
+        "regulator": "CNIL (Commission Nationale de l'Informatique et des Libertés)",
+        "consent_banner_lang": "missing_french_translation_english_only_gap",
+        "legal_review_status": "wave2_hard_gate_firefox_and_cnil_equal_reject_required",
+        "special_disclosure_rule": "French affiliate disclosure before first link + CNIL identical-ease Refuse/Accept buttons"
+      }
     },
     {
       "code": "sv",
@@ -250,7 +1220,9 @@
       "variant_notes": "SIGNAL WATCH: 51 impr in 24h from single aremorden post across 2 total posts; confirm 28-day non-single-post demand before Tier A promotion",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["SE"],
+      "countries_match": [
+        "SE"
+      ],
       "currency": "SEK",
       "number_format": "1 234 kr",
       "date_format": "YYYY-MM-DD",
@@ -266,7 +1238,128 @@
       "advisory_source": "Sweden UD Resklar",
       "signal_watch": true,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (18.94% desktop) + Firefox (8.15% desktop); Safari 31.74% all devices",
+        "browser_test_gate": "Safari iOS + Edge desktop pass required before Wave 3 promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "SE": {
+            "all_devices_pct": {
+              "Chrome": 48.59,
+              "Safari": 31.74,
+              "Edge": 8.05,
+              "Samsung Internet": 4.55
+            },
+            "desktop_pct": {
+              "Chrome": 56.45,
+              "Edge": 18.94,
+              "Safari": 10.71,
+              "Firefox": 8.15
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/sweden"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity"
+        ],
+        "ai_content_format": "Swedish 40 to 60 word direct answer, SEK cost table, UD Resklar source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "quarterly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Facebook"
+        ],
+        "messaging_share": [
+          "WhatsApp",
+          "Messenger"
+        ],
+        "social_content_format": "Åre ski budgets, Netflix location travel, winter sun SEK cost math",
+        "social_account_status": "blocked_signal_watch_pending_28d_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner SE (watch)",
+          "Momondo (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com SE (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide (Tier 2 gated)",
+          "Viator (Tier 2 gated)",
+          "Tiqets (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Omio (Tier 2 gated)"
+        ],
+        "affiliate_currency": [
+          "SEK"
+        ],
+        "affiliate_payment_trust": "SEK price clarity, transparent Swedish/Nordic partner checkout",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "pending_wave3_signal_watch"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "Swish (strong)",
+          "Klarna (origin Sweden)"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "Klarna"
+        ],
+        "payment_bnpl": [
+          "Klarna"
+        ],
+        "trust_support_language": "Swedish or clear English checkout notice",
+        "trust_cancellation_note": "Free cancellation clarity in Swedish",
+        "trust_price_display": "SEK (1 234 kr) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Sweden (IMY) + Swedish Marketing Act",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "sv.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_eu_gdpr",
+        "regulator": "IMY (Integritetsskyddsmyndigheten)",
+        "consent_banner_lang": "missing_swedish_translation",
+        "legal_review_status": "pending_wave3",
+        "special_disclosure_rule": "Swedish annonslänk/affiliate disclosure before first link"
+      }
     },
     {
       "code": "nl",
@@ -281,7 +1374,10 @@
       "variant_notes": "Direct tone, EUR, high English overlap balanced by local trust gain",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["NL", "BE"],
+      "countries_match": [
+        "NL",
+        "BE"
+      ],
       "currency": "EUR",
       "number_format": "€ 1.234,56",
       "date_format": "DD-MM-YYYY",
@@ -297,7 +1393,126 @@
       "advisory_source": "Nederland Wereldwijd (Reisadvies)",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (18.36% desktop) + Firefox (9.78% desktop)",
+        "browser_test_gate": "Safari iOS + Edge desktop + Firefox desktop pass required before Wave 3 promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "NL": {
+            "all_devices_pct": {
+              "Chrome": 66.01,
+              "Safari": 15.19,
+              "Edge": 6.53,
+              "Samsung Internet": 4.25
+            },
+            "desktop_pct": {
+              "Chrome": 56.75,
+              "Edge": 18.36,
+              "Firefox": 9.78,
+              "Safari": 8.66
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/netherlands"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity"
+        ],
+        "ai_content_format": "Dutch direct 40 to 60 word answer, EUR cost table, Nederland Wereldwijd source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "quarterly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Pinterest"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "London/Scotland/EU train & weekend EUR budgets, practical direct tips",
+        "social_account_status": "gated_until_wave3_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner NL (watch)",
+          "Tix.nl (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com NL (Tier 2 gated - Amsterdam origin)"
+        ],
+        "affiliate_tours": [
+          "Tiqets (live - Amsterdam origin)",
+          "GetYourGuide NL (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Omio (Tier 2 gated)"
+        ],
+        "affiliate_currency": [
+          "EUR"
+        ],
+        "affiliate_payment_trust": "EUR total price, iDEAL checkout support verified via partner",
+        "affiliate_disclosure_lang": "nl (verify in journal-locales.ts; strip labels still EN)",
+        "affiliate_coverage_proof": "partial_tiqets_active_booking_nl_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Maestro legacy"
+        ],
+        "payment_local": [
+          "iDEAL (dominant)"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "PayPal"
+        ],
+        "payment_bnpl": [
+          "Klarna (watch)"
+        ],
+        "trust_support_language": "Dutch partner checkout preferred",
+        "trust_cancellation_note": "Direct clear cancellation note in Dutch",
+        "trust_price_display": "EUR (€ 1.234,56) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Netherlands (AP) + Telecommunicatiewet (cookie wall ban)",
+        "cookie_consent_mode": "strict_opt_in_no_cookie_wall",
+        "affiliate_disclosure_text_key": "nl.affiliateDisclosure",
+        "data_transfer_risk": "high_eu_ap_enforcement",
+        "regulator": "Autoriteit Persoonsgegevens (AP) / ACM",
+        "consent_banner_lang": "missing_dutch_translation",
+        "legal_review_status": "pending_wave3",
+        "special_disclosure_rule": "Dutch affiliate disclosure before first link + strict cookie wall ban"
+      }
     },
     {
       "code": "ko",
@@ -312,7 +1527,9 @@
       "variant_notes": "Polite tone, KRW, 38-char title cap, local travel search patterns",
       "script": "Hangul",
       "direction": "ltr",
-      "countries_match": ["KR"],
+      "countries_match": [
+        "KR"
+      ],
       "currency": "KRW",
       "number_format": "₩12,345 (KRW in OG)",
       "date_format": "YYYY년 M월 D일",
@@ -328,7 +1545,133 @@
       "advisory_source": "Korea MOFA (0404)",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (14.48% desktop) + Samsung Internet mobile (8.60% all) + Naver Whale (3.87% desktop)",
+        "browser_test_gate": "Samsung Internet + Safari iOS + Edge/Whale desktop + Naver visibility gate required before Wave 3 promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "KR": {
+            "all_devices_pct": {
+              "Chrome": 51.88,
+              "Safari": 22.13,
+              "Samsung Internet": 8.6,
+              "Edge": 7.69
+            },
+            "desktop_pct": {
+              "Chrome": 70.57,
+              "Edge": 14.48,
+              "Safari": 6.73,
+              "Whale Browser": 3.87
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/south-korea"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Naver",
+          "Bing"
+        ],
+        "search_local_engine": "High Naver local dominance (Naver Search Advisor + Blog/Cafe ecosystem)",
+        "search_index_gate": "HARD GATE: Naver Webmaster Search Advisor + Bing sitemap proof + IndexNow before Korean wave scale",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": false
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium_high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Naver Cue / AI"
+        ],
+        "ai_content_format": "Korean polite 40 to 60 word equivalent answer, KRW cost table, MOFA 0404 source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "monthly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "YouTube",
+          "Instagram"
+        ],
+        "social_secondary": [
+          "TikTok",
+          "Naver Blog / Cafe"
+        ],
+        "messaging_share": [
+          "KakaoTalk"
+        ],
+        "social_content_format": "Seoul outbound Japan/Taiwan/SEA KRW trip budgets, seasonal flight timing",
+        "social_account_status": "gated_until_wave3_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner KR (watch)",
+          "Trip.com KR (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels KR (live)",
+          "Agoda KR (Tier 2 gated)",
+          "Booking.com KR (Tier 2 gated)",
+          "Yanolja (watch)"
+        ],
+        "affiliate_tours": [
+          "Klook KR (live)",
+          "KKday (watch)",
+          "GetYourGuide (Tier 2 gated)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Klook transport (live)"
+        ],
+        "affiliate_currency": [
+          "KRW"
+        ],
+        "affiliate_payment_trust": "KRW total price, Korean support clarity, partner named before click",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "partial_klook_active_korean_disclosure_and_naver_audit_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Korean domestic cards"
+        ],
+        "payment_local": [
+          "KakaoPay",
+          "Naver Pay",
+          "Toss"
+        ],
+        "payment_wallet": [
+          "Samsung Pay",
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Local card installments"
+        ],
+        "trust_support_language": "Korean partner checkout strongly preferred",
+        "trust_cancellation_note": "Clear Korean cancellation and KRW FX note",
+        "trust_price_display": "KRW (₩12,345 DOM / KRW in OG) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "PIPA (Personal Information Protection Act Korea - strict)",
+        "cookie_consent_mode": "explicit_consent_korean",
+        "affiliate_disclosure_text_key": "ko.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_pipa_overseas_transfer_penalties",
+        "regulator": "PIPC Korea / KFTC (공정거래위원회)",
+        "consent_banner_lang": "missing_korean_translation",
+        "legal_review_status": "wave3_hard_gate_pipa_and_kftc_ad_disclosure_required",
+        "special_disclosure_rule": "Korean KFTC (공정위) economic interest / affiliate disclosure before first affiliate link + PIPA overseas data transfer notice"
+      }
     },
     {
       "code": "zh",
@@ -343,7 +1686,11 @@
       "variant_notes": "Traditional Chinese strictly (Hong Kong HKD + Taiwan TWD, never Simplified CN); 32-char title cap",
       "script": "CJK",
       "direction": "ltr",
-      "countries_match": ["HK", "TW", "MO"],
+      "countries_match": [
+        "HK",
+        "TW",
+        "MO"
+      ],
       "currency": "HKD / TWD",
       "number_format": "HK$1,234",
       "date_format": "YYYY年M月D日",
@@ -359,7 +1706,145 @@
       "advisory_source": "HK Security Bureau OTA / Taiwan BOCA",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (HK desktop 13.99%, TW desktop 11.13%); Safari TW 27.38% all / HK 19.70% all",
+        "browser_test_gate": "Safari iOS CJK Traditional Chinese layout + Edge desktop pass required before Wave 3 promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "HK": {
+            "all_devices_pct": {
+              "Chrome": 65.59,
+              "Safari": 19.7,
+              "Edge": 6.67,
+              "Samsung Internet": 4.15
+            },
+            "desktop_pct": {
+              "Chrome": 72.22,
+              "Edge": 13.99,
+              "Safari": 6.69,
+              "Firefox": 3.25
+            }
+          },
+          "TW": {
+            "all_devices_pct": {
+              "Chrome": 60.38,
+              "Safari": 27.38,
+              "Edge": 4.78,
+              "Samsung Internet": 3.21
+            },
+            "desktop_pct": {
+              "Chrome": 70.55,
+              "Edge": 11.13,
+              "Safari": 8.63,
+              "Mozilla": 4.03
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/hong-kong",
+          "https://gs.statcounter.com/browser-market-share/all/taiwan"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google (HK / TW)",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Baidu BLOCKED (Mainland Simplified CN excluded; zh targets Traditional Chinese HK/TW only)",
+        "search_index_gate": "Google HK/TW + Bing sitemap proof + IndexNow active (zero Baidu spend)",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity"
+        ],
+        "ai_content_format": "Traditional Chinese concise direct answer, separate HKD/TWD cost table, HK Security Bureau / TW BOCA source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "quarterly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "YouTube",
+          "Facebook"
+        ],
+        "social_secondary": [
+          "Threads (HK/TW)",
+          "Xiaohongshu (watch only)"
+        ],
+        "messaging_share": [
+          "WhatsApp (HK)",
+          "LINE (TW)"
+        ],
+        "social_content_format": "HK/TW outbound Japan, Korea, SEA budgets in HKD/TWD, flight & tax alerts",
+        "social_account_status": "gated_until_wave3_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Trip.com HK/TW (watch)",
+          "Skyscanner HK/TW (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels HK/TW (live)",
+          "Agoda (Tier 2 gated)",
+          "Booking.com (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "Klook HK/TW (live - HK origin)",
+          "KKday Taiwan (watch)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "HKD",
+          "TWD"
+        ],
+        "affiliate_payment_trust": "HKD and TWD clearly separated, Traditional Chinese partner checkout",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "partial_klook_active_zh_hant_disclosure_pending"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "HK FPS",
+          "TW LINE Pay",
+          "JKOPay"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "AlipayHK (watch)"
+        ],
+        "payment_bnpl": [
+          "Atome HK (watch)"
+        ],
+        "trust_support_language": "Traditional Chinese partner checkout preferred",
+        "trust_cancellation_note": "Clear HKD/TWD cancellation terms in Traditional Chinese",
+        "trust_price_display": "HKD (HK$1,234) / TWD separate with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "Hong Kong PDPO + Taiwan PDPA",
+        "cookie_consent_mode": "notice_consent_traditional_chinese",
+        "affiliate_disclosure_text_key": "zh.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "medium_hk_tw_jurisdiction_split",
+        "regulator": "PCPD (Hong Kong) / PDPC Prep Office (Taiwan)",
+        "consent_banner_lang": "missing_zh_hant_translation",
+        "legal_review_status": "pending_wave3",
+        "special_disclosure_rule": "Traditional Chinese affiliate disclosure before first link + HK/TW legal notice clarity"
+      }
     },
     {
       "code": "pt",
@@ -374,7 +1859,10 @@
       "variant_notes": "BLOCK until Brazil (pt-BR, BRL) vs Portugal (pt-PT, EUR) market proof and primary variant choice are locked",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["BR", "PT"],
+      "countries_match": [
+        "BR",
+        "PT"
+      ],
       "currency": "BRL / EUR",
       "number_format": "R$ 1.234,56",
       "date_format": "DD/MM/YYYY",
@@ -390,7 +1878,146 @@
       "advisory_source": "Itamaraty / Portal das Comunidades",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (PT desktop 13.57%, BR desktop 9.21%) + Opera (PT 4.39%, BR 3.53%); Chrome BR 84.41% all",
+        "browser_test_gate": "Samsung Internet / Android mid-range + Safari iOS + pt-BR vs pt-PT variant lock before Wave 4",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "BR": {
+            "all_devices_pct": {
+              "Chrome": 84.41,
+              "Safari": 4.64,
+              "Edge": 4.64,
+              "Opera": 2.01
+            },
+            "desktop_pct": {
+              "Chrome": 81.06,
+              "Edge": 9.21,
+              "Firefox": 3.59,
+              "Opera": 3.53
+            }
+          },
+          "PT": {
+            "all_devices_pct": {
+              "Chrome": 71.45,
+              "Safari": 12.62,
+              "Edge": 7.05,
+              "Firefox": 2.66
+            },
+            "desktop_pct": {
+              "Chrome": 70.47,
+              "Edge": 13.57,
+              "Firefox": 4.48,
+              "Opera": 4.39
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/brazil",
+          "https://gs.statcounter.com/browser-market-share/all/portugal"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity",
+          "Microsoft Copilot"
+        ],
+        "ai_content_format": "Portuguese variant-locked direct answer, BRL or EUR cost table, official advisory source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "quarterly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "social_secondary": [
+          "Pinterest"
+        ],
+        "messaging_share": [
+          "WhatsApp (dominant Brazil & Portugal)"
+        ],
+        "social_content_format": "US/Europe real cost math in BRL/EUR, WhatsApp-shareable OG previews",
+        "social_account_status": "gated_until_wave4_variant_and_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner BR/PT (watch)",
+          "Decolar Brazil (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com BR/PT (Tier 2 gated)",
+          "Decolar (watch)"
+        ],
+        "affiliate_tours": [
+          "Civitatis (watch)",
+          "GetYourGuide (Tier 2 gated)",
+          "Klook (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "BRL",
+          "EUR"
+        ],
+        "affiliate_payment_trust": "BRL Pix trust (Brazil) vs EUR MB Way (Portugal) by locked variant",
+        "affiliate_disclosure_lang": "pt (live in journal-locales.ts; strip labels still EN)",
+        "affiliate_coverage_proof": "pending_wave4_variant_lock_and_br_pt_partner_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "Elo (Brazil)"
+        ],
+        "payment_local": [
+          "Pix (dominant Brazil)",
+          "Boleto (Brazil)",
+          "MB Way (Portugal)"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "PayPal"
+        ],
+        "payment_bnpl": [
+          "Brazil credit card installments (parcelamento)"
+        ],
+        "trust_support_language": "Portuguese variant-aligned partner checkout",
+        "trust_cancellation_note": "Free cancellation and IOF/FX clarity in Portuguese",
+        "trust_price_display": "BRL (R$ 1.234,56) or EUR by locked variant with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "Brazil LGPD + Portugal GDPR",
+        "cookie_consent_mode": "strict_opt_in_br_lgpd_and_pt_gdpr",
+        "affiliate_disclosure_text_key": "pt.affiliateDisclosure",
+        "data_transfer_risk": "high_lgpd_and_eu_gdpr_variant_split",
+        "regulator": "ANPD (Brazil) / CNPD (Portugal)",
+        "consent_banner_lang": "missing_portuguese_translation",
+        "legal_review_status": "pending_wave4",
+        "special_disclosure_rule": "Portuguese affiliate disclosure before first link + strict opt-in consent for both BR and PT"
+      }
     },
     {
       "code": "ar",
@@ -405,7 +2032,17 @@
       "variant_notes": "BLOCK until MSA + country currency (AED/SAR/QAR/EGP) + affiliate coverage proof are locked; 280 Neon UAE (140) + Saudi (140) rows are English source only (0 published Arabic translations)",
       "script": "Arabic",
       "direction": "rtl",
-      "countries_match": ["AE", "SA", "QA", "KW", "BH", "OM", "EG", "MA", "JO"],
+      "countries_match": [
+        "AE",
+        "SA",
+        "QA",
+        "KW",
+        "BH",
+        "OM",
+        "EG",
+        "MA",
+        "JO"
+      ],
       "currency": "AED / SAR / USD ref",
       "number_format": "1,234 AED (bdi ltr)",
       "date_format": "DD/MM/YYYY",
@@ -421,7 +2058,147 @@
       "advisory_source": "UAE MOFA / Saudi MOFA",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (AE 8.36%, SA 8.43% desktop); Safari SA 25.53% all / AE 11.37% all",
+        "browser_test_gate": "Safari iOS RTL Arabic + Cairo static font + AED/SAR bdi + MSA variant lock required before Wave 4",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "AE": {
+            "all_devices_pct": {
+              "Chrome": 77.65,
+              "Safari": 11.37,
+              "Edge": 2.54,
+              "UC Browser": 2.54
+            },
+            "desktop_pct": {
+              "Chrome": 78.59,
+              "Edge": 8.36,
+              "Safari": 5.19,
+              "Firefox": 4.91
+            }
+          },
+          "SA": {
+            "all_devices_pct": {
+              "Chrome": 61.23,
+              "Safari": 25.53,
+              "Edge": 3.04,
+              "Mozilla": 2.75
+            },
+            "desktop_pct": {
+              "Chrome": 70.94,
+              "Edge": 8.43,
+              "Mozilla": 8.01,
+              "Safari": 6.09
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/united-arab-emirates",
+          "https://gs.statcounter.com/browser-market-share/all/saudi-arabia"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share in Gulf",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium_high",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search",
+          "Perplexity"
+        ],
+        "ai_content_format": "Arabic MSA RTL direct answer, AED/SAR cost table, UAE/Saudi MOFA source, halal/family note, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "quarterly"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok",
+          "Snapchat (Gulf strong)"
+        ],
+        "social_secondary": [
+          "YouTube",
+          "X"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "UAE/Saudi outbound family budgets, halal-friendly destinations, Eid/Ramadan timing",
+        "social_account_status": "gated_until_wave4_variant_and_demand_proof"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Wego Gulf (watch)",
+          "Skyscanner AE/SA (watch)",
+          "Trip.com (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com (Tier 2 gated)",
+          "Agoda (Tier 2 gated)",
+          "Almosafer Saudi (watch)"
+        ],
+        "affiliate_tours": [
+          "Klook (live)",
+          "GetYourGuide (Tier 2 gated)",
+          "Platinumlist Gulf (watch)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)",
+          "Halal family travel insurance (watch)"
+        ],
+        "affiliate_currency": [
+          "AED",
+          "SAR"
+        ],
+        "affiliate_payment_trust": "AED/SAR price clarity, Arabic checkout support, Ramadan/Eid seasonality sensitivity",
+        "affiliate_disclosure_lang": "ar (live in journal-locales.ts; strip labels still EN)",
+        "affiliate_coverage_proof": "pending_wave4_gulf_partner_and_currency_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard",
+          "mada (Saudi)"
+        ],
+        "payment_local": [
+          "STC Pay (Saudi)"
+        ],
+        "payment_wallet": [
+          "Apple Pay (very strong UAE/Saudi)"
+        ],
+        "payment_bnpl": [
+          "Tabby",
+          "Tamara"
+        ],
+        "trust_support_language": "Arabic partner support verified before Tier A",
+        "trust_cancellation_note": "Clear Arabic cancellation and family-room pricing notice",
+        "trust_price_display": "AED / SAR (bdi ltr) with USD ref and FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "UAE Federal PDPL + Saudi Arabia PDPL",
+        "cookie_consent_mode": "explicit_consent_arabic_rtl",
+        "affiliate_disclosure_text_key": "ar.affiliateDisclosure",
+        "data_transfer_risk": "high_saudi_uae_cross_border_data_transfer_rules",
+        "regulator": "UAE Data Office / SDAIA (Saudi Arabia)",
+        "consent_banner_lang": "missing_arabic_rtl_translation",
+        "legal_review_status": "pending_wave4_pdpl_data_transfer_check",
+        "special_disclosure_rule": "Arabic RTL affiliate disclosure before first link + PDPL data transfer check + Ramadan marketing sensitivity"
+      }
     },
     {
       "code": "da",
@@ -436,7 +2213,9 @@
       "variant_notes": "Journal only until sustained demand and affiliate ROI proof",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["DK"],
+      "countries_match": [
+        "DK"
+      ],
       "currency": "DKK",
       "number_format": "1.234 kr.",
       "date_format": "DD.MM.YYYY",
@@ -452,7 +2231,124 @@
       "advisory_source": "Denmark UM Rejsevejledninger",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (14.86% desktop) + Safari high (30.13% all, 13.59% desktop)",
+        "browser_test_gate": "Safari iOS + Edge desktop pass required before any Tier C promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "DK": {
+            "all_devices_pct": {
+              "Chrome": 52.34,
+              "Safari": 30.13,
+              "Edge": 8.97,
+              "Firefox": 3.76
+            },
+            "desktop_pct": {
+              "Chrome": 61.59,
+              "Edge": 14.86,
+              "Safari": 13.59,
+              "Firefox": 5.57
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/denmark"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search"
+        ],
+        "ai_content_format": "Danish direct answer, DKK cost table, UM Rejsevejledninger source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "semi_annual"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "Facebook"
+        ],
+        "social_secondary": [
+          "TikTok",
+          "YouTube"
+        ],
+        "messaging_share": [
+          "Messenger",
+          "WhatsApp"
+        ],
+        "social_content_format": "Winter sun and ski trip DKK budgets",
+        "social_account_status": "journal_only_no_social_account"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Momondo DK (watch)",
+          "Skyscanner (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com DK (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide (Tier 2 gated)",
+          "Tiqets (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "DKK"
+        ],
+        "affiliate_payment_trust": "DKK total clarity, MobilePay/Nordic checkout trust",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "tier_c_journal_only_pending_demand_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Dankort",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "MobilePay (strong)"
+        ],
+        "payment_wallet": [
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Klarna (watch)"
+        ],
+        "trust_support_language": "Danish or clear English partner checkout",
+        "trust_cancellation_note": "Clear Danish cancellation notice",
+        "trust_price_display": "DKK (1.234 kr.) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Denmark + Danish Marketing Practices Act",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "da.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_eu_gdpr",
+        "regulator": "Datatilsynet / Forbrugerombudsmanden",
+        "consent_banner_lang": "missing_danish_translation",
+        "legal_review_status": "tier_c_journal_only",
+        "special_disclosure_rule": "Danish affiliate disclosure (Reklame/Affiliatelink) before first link"
+      }
     },
     {
       "code": "fi",
@@ -467,7 +2363,9 @@
       "variant_notes": "Journal only until demand proof; high case-grammar risk in MT + long compound word-break guard",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["FI"],
+      "countries_match": [
+        "FI"
+      ],
       "currency": "EUR",
       "number_format": "1 234,56 €",
       "date_format": "D.M.YYYY",
@@ -483,7 +2381,124 @@
       "advisory_source": "Finland UM Matkustustiedotteet",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (11.71% desktop) + Firefox (10.57% desktop, 6.23% all)",
+        "browser_test_gate": "Safari iOS + Firefox desktop + Finnish compound word-break pass required before any Tier C promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "FI": {
+            "all_devices_pct": {
+              "Chrome": 61.5,
+              "Safari": 16.26,
+              "Firefox": 6.23,
+              "Edge": 5.93
+            },
+            "desktop_pct": {
+              "Chrome": 60.12,
+              "Edge": 11.71,
+              "Firefox": 10.57,
+              "Safari": 6.91
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/finland"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search"
+        ],
+        "ai_content_format": "Finnish direct answer, EUR cost table, UM Matkustustiedotteet source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "semi_annual"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "TikTok"
+        ],
+        "social_secondary": [
+          "YouTube",
+          "Facebook"
+        ],
+        "messaging_share": [
+          "WhatsApp"
+        ],
+        "social_content_format": "Lapland alternatives, Åre/Nordic ski EUR budgets",
+        "social_account_status": "journal_only_no_social_account"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Momondo FI (watch)",
+          "Skyscanner (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com FI (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide (Tier 2 gated)",
+          "Tiqets (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "EUR"
+        ],
+        "affiliate_payment_trust": "EUR clarity, Finnish bank payment trust on partner checkout",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "tier_c_journal_only_pending_demand_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "Finnish bank buttons (Verkkopankki)",
+          "MobilePay"
+        ],
+        "payment_wallet": [
+          "Apple Pay",
+          "Klarna"
+        ],
+        "payment_bnpl": [
+          "Klarna"
+        ],
+        "trust_support_language": "Finnish or clear English checkout notice",
+        "trust_cancellation_note": "Clear Finnish cancellation notice",
+        "trust_price_display": "EUR (1 234,56 €) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Finland + Traficom Cookie Guidance",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "fi.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_eu_gdpr",
+        "regulator": "Office of the Data Protection Ombudsman / Traficom",
+        "consent_banner_lang": "missing_finnish_translation",
+        "legal_review_status": "tier_c_journal_only",
+        "special_disclosure_rule": "Finnish affiliate disclosure (Mainoslinkki) before first link + Traficom equal reject"
+      }
     },
     {
       "code": "no",
@@ -498,7 +2513,9 @@
       "variant_notes": "Bokmål locked; Journal only until demand proof",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["NO"],
+      "countries_match": [
+        "NO"
+      ],
       "currency": "NOK",
       "number_format": "1 234 kr",
       "date_format": "DD.MM.YYYY",
@@ -514,7 +2531,124 @@
       "advisory_source": "Norway Regjeringen Reiseinformasjon",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Safari (32.93% all, edges Chrome 32.55% all; Chrome 40.73% desktop)",
+        "browser_secondary": "Chrome / Opera (21.12% all, 25.11% desktop)",
+        "browser_desktop_risk": "Opera HIGH (25.11% desktop) + Edge (15.10% desktop) + Safari (12.02% desktop)",
+        "browser_test_gate": "Safari iOS + Opera desktop/mobile + Edge desktop pass required before any Tier C promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "NO": {
+            "all_devices_pct": {
+              "Safari": 32.93,
+              "Chrome": 32.55,
+              "Opera": 21.12,
+              "Edge": 7.07
+            },
+            "desktop_pct": {
+              "Chrome": 40.73,
+              "Opera": 25.11,
+              "Edge": 15.1,
+              "Safari": 12.02
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/norway"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search"
+        ],
+        "ai_content_format": "Norwegian Bokmål direct answer, NOK cost table, Regjeringen source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "semi_annual"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "Snapchat"
+        ],
+        "social_secondary": [
+          "TikTok",
+          "YouTube"
+        ],
+        "messaging_share": [
+          "Messenger",
+          "Snapchat",
+          "WhatsApp"
+        ],
+        "social_content_format": "Winter sun and cabin/ski NOK cost comparisons",
+        "social_account_status": "journal_only_no_social_account"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Momondo NO (watch)",
+          "Skyscanner (watch)"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com NO (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide (Tier 2 gated)",
+          "Tiqets (live)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "NOK"
+        ],
+        "affiliate_payment_trust": "NOK price clarity, Vipps trust where partner supports",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "tier_c_journal_only_pending_demand_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "Vipps (dominant)"
+        ],
+        "payment_wallet": [
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "Klarna (watch)"
+        ],
+        "trust_support_language": "Norwegian or clear English checkout notice",
+        "trust_cancellation_note": "Clear Norwegian cancellation notice",
+        "trust_price_display": "NOK (1 234 kr) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Norway (EEA) + Marketing Control Act",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "no.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_eea_gdpr",
+        "regulator": "Datatilsynet / Forbrukertilsynet",
+        "consent_banner_lang": "missing_norwegian_translation",
+        "legal_review_status": "tier_c_journal_only",
+        "special_disclosure_rule": "Norwegian affiliate disclosure (Annonselenke) before first link"
+      }
     },
     {
       "code": "is",
@@ -529,7 +2663,9 @@
       "variant_notes": "Journal only until demand proof; verify þ/ð/æ font glyph proof",
       "script": "Latin",
       "direction": "ltr",
-      "countries_match": ["IS"],
+      "countries_match": [
+        "IS"
+      ],
       "currency": "ISK",
       "number_format": "1.234 kr.",
       "date_format": "D.M.YYYY",
@@ -545,7 +2681,123 @@
       "advisory_source": "Iceland MFA",
       "signal_watch": false,
       "owner": "Localization Lead",
-      "last_promotion_date": null
+      "last_promotion_date": null,
+      "browser_profile": {
+        "browser_primary": "Chrome",
+        "browser_secondary": "Safari",
+        "browser_desktop_risk": "Edge (13.69% desktop) + Safari (24.15% all, 12.84% desktop) + Firefox (7.72% desktop)",
+        "browser_test_gate": "Safari iOS + þ/ð/æ Icelandic glyph rendering pass required before any Tier C promotion",
+        "browser_share_period": "November 2026",
+        "browser_share_verified_date": "2026-12-29",
+        "browser_shares_verified": {
+          "IS": {
+            "all_devices_pct": {
+              "Chrome": 55.52,
+              "Safari": 24.15,
+              "Edge": 8.55,
+              "Firefox": 5.33
+            },
+            "desktop_pct": {
+              "Chrome": 59.63,
+              "Edge": 13.69,
+              "Safari": 12.84,
+              "Firefox": 7.72
+            }
+          }
+        },
+        "browser_share_source": [
+          "https://gs.statcounter.com/browser-market-share/all/iceland"
+        ]
+      },
+      "search_profile": {
+        "search_primary": "Google",
+        "search_secondary": [
+          "Bing"
+        ],
+        "search_local_engine": "Low local engine share",
+        "search_index_gate": "Bing sitemap proof + IndexNow active",
+        "indexnow_required": true,
+        "webmaster_verified_google": true,
+        "webmaster_verified_bing": false,
+        "webmaster_verified_local": null
+      },
+      "ai_search_profile": {
+        "ai_discovery_priority": "low_medium",
+        "ai_surfaces": [
+          "Gemini AI Overview",
+          "ChatGPT Search"
+        ],
+        "ai_content_format": "Icelandic direct answer, ISK cost table, Iceland MFA source, Rule 39 decision layer",
+        "ai_prompt_test_cadence": "semi_annual"
+      },
+      "social_profile": {
+        "social_primary": [
+          "Instagram",
+          "Facebook"
+        ],
+        "social_secondary": [
+          "TikTok"
+        ],
+        "messaging_share": [
+          "Messenger",
+          "WhatsApp"
+        ],
+        "social_content_format": "Outbound winter escapes and ISK real budget shock breakdowns",
+        "social_account_status": "journal_only_no_social_account"
+      },
+      "affiliate_profile": {
+        "affiliate_flight": [
+          "Aviasales (live)",
+          "Skyscanner (watch)",
+          "Icelandair direct angle"
+        ],
+        "affiliate_hotel": [
+          "Klook Hotels (live)",
+          "Booking.com (Tier 2 gated)"
+        ],
+        "affiliate_tours": [
+          "GetYourGuide (Tier 2 gated)",
+          "Guide to Iceland (watch)"
+        ],
+        "affiliate_esim": [
+          "Airalo (live)"
+        ],
+        "affiliate_currency": [
+          "ISK"
+        ],
+        "affiliate_payment_trust": "ISK price clarity, transparent small-market booking trust",
+        "affiliate_disclosure_lang": "MISSING_IN_FRONTEND_INHERITS_ENGLISH",
+        "affiliate_coverage_proof": "tier_c_journal_only_pending_demand_proof"
+      },
+      "payment_trust_profile": {
+        "payment_card": [
+          "Visa",
+          "Mastercard"
+        ],
+        "payment_local": [
+          "Bank transfer (watch)"
+        ],
+        "payment_wallet": [
+          "Apple Pay"
+        ],
+        "payment_bnpl": [
+          "None priority"
+        ],
+        "trust_support_language": "Clear English or Icelandic partner checkout notice",
+        "trust_cancellation_note": "Clear cancellation notice in Icelandic",
+        "trust_price_display": "ISK (1.234 kr.) with FX date"
+      },
+      "legal_privacy_profile": {
+        "privacy_law": "GDPR Iceland (EEA)",
+        "cookie_consent_mode": "strict_opt_in",
+        "affiliate_disclosure_text_key": "is.affiliateDisclosure (MISSING_GAP)",
+        "data_transfer_risk": "high_eea_gdpr",
+        "regulator": "Persónuvernd (Iceland DPA)",
+        "consent_banner_lang": "missing_icelandic_translation",
+        "legal_review_status": "tier_c_journal_only",
+        "special_disclosure_rule": "Icelandic affiliate disclosure before first link"
+      }
     }
-  ]
+  ],
+  "browser_share_verification_note": "Verified live against StatCounter Global Stats country pages (November 2026 snapshot) on 2026-12-29. Zero estimated percentages locked as truth; desktop and all-device splits recorded per market."
 }

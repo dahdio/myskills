@@ -1,29 +1,29 @@
 {
   "skill": "localization-skill",
-  "version": "1.0.0",
-  "total_features": 80,
-  "owns_domain": "language_registry_tiers_hybrid_detection_pipeline_variant_locks_script_caps",
+  "version": "1.2.0",
+  "total_features": 89,
+  "owns_domain": "language_registry_tiers_hybrid_detection_pipeline_variant_locks_script_caps_market_profiles",
   "registry_path": "./languages_registry.json",
   "cross_links_zero_duplicate_thresholds": {
     "goploraa_growth_strategy_skill": {
       "config_path": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json",
-      "referenced_features": ["61", "62"],
-      "delegated_ownership": "market_wave_rollout_order_and_demand_proof"
+      "referenced_features": ["61", "62", "63", "64", "65", "66", "67", "68"],
+      "delegated_ownership": "market_wave_rollout_order_demand_proof_engagement_funnel_and_channel_revenue_consent_kpis"
     },
     "seo_indexing_skill": {
       "config_path": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
-      "referenced_features": ["4", "5", "10", "12", "91-100", "101", "102", "103"],
-      "delegated_ownership": "technical_indexing_freeze_and_live_smoke_proof"
+      "referenced_features": ["4", "5", "10", "12", "91-100", "101", "102", "103", "104", "105", "106", "107"],
+      "delegated_ownership": "technical_indexing_freeze_localized_smoke_bing_local_engines_ai_crawler_and_utm_canonical_gates"
     },
     "ux_ui_skill": {
       "config_path": "../ux-ui-skill/references/audit_rules_and_thresholds.json",
-      "referenced_features": ["114", "115", "116", "117", "118"],
-      "delegated_ownership": "zero_dash_banner_undo_ui_4axis_selector_and_rtl_interface"
+      "referenced_features": ["114", "115", "116", "117", "118", "119", "120", "121", "122", "123", "124"],
+      "delegated_ownership": "zero_dash_locale_rtl_ui_analytics_consent_secondary_browser_affiliate_trust_and_og_share_gates"
     },
     "goploraa_journal_desk": {
       "config_path": "../goploraa-journal-desk/references/daily_quota_rules.json",
-      "referenced_rules": ["Rule 39", "Rule 41"],
-      "delegated_ownership": "journal_editorial_quality_and_rule39_funnel"
+      "referenced_rules": ["Rule 39", "Rule 41", "Rule 42", "Rule 43"],
+      "delegated_ownership": "journal_editorial_quality_rule39_funnel_reading_quality_and_market_profile_briefing_check"
     }
   },
   "hard_fail_flags": {
@@ -36,6 +36,10 @@
     "title_or_meta_exceeds_script_cap": true,
     "indexable_query_param_locale_currency_passport_state": true,
     "pilot_writes_to_production_neon_main": true,
+    "wave_language_missing_market_profile_block": true,
+    "browser_shares_unverified_or_missing_source_date": true,
+    "wave_launch_missing_secondary_browser_or_bing_gate": true,
+    "ko_missing_naver_gate_or_ja_missing_pr_disclosure_or_de_fr_missing_firefox_consent_or_rtl_missing_safari_proof": true,
     "cross_skill_conflict_or_duplicate_threshold": true
   },
   "hybrid_detection_rules": {
@@ -68,9 +72,122 @@
     "Hangul": { "title_max_chars": 38, "meta_max_chars": 95 },
     "CJK": { "title_max_chars": 32, "meta_max_chars": 85 }
   },
-  "validator_mapping_1_to_80": {
+  "language_engagement_comparison_feature_81": {
+    "feature": 81,
+    "funnel_thresholds_owner": "goploraa-growth-strategy-skill",
+    "single_source_analytics_json": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json",
+    "compare_segments": [
+      "it/journal",
+      "ja/journal",
+      "es/journal",
+      "en/journal",
+      "he/itinerary",
+      "it/itinerary"
+    ],
+    "tracked_language_metrics": [
+      "median_engaged_seconds",
+      "scroll_50_plus_rate",
+      "exit_under_10s_rate",
+      "rule39_ctr",
+      "lang_switch_rate"
+    ],
+    "feeds_tier_promotion_demotion_features": [77, 78]
+  },
+  "market_ecosystem_profiles_82_to_89": {
+    "features": [82, 83, 84, 85, 86, 87, 88, 89],
+    "data_owner": "localization-skill",
+    "gate_delegation": {
+      "ux_rendering_consent_affiliate_og_gates": "../ux-ui-skill/references/audit_rules_and_thresholds.json",
+      "seo_bing_local_ai_utm_gates": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
+      "growth_weighted_reach_rpm_consent_bias_kpis": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json",
+      "journal_market_profile_briefing_check": "../goploraa-journal-desk/references/daily_quota_rules.json"
+    },
+    "required_profile_blocks": [
+      "browser_profile",
+      "search_profile",
+      "ai_search_profile",
+      "social_profile",
+      "affiliate_profile",
+      "payment_trust_profile",
+      "legal_privacy_profile"
+    ],
+    "required_fields_per_block": {
+      "browser_profile": [
+        "browser_primary",
+        "browser_secondary",
+        "browser_desktop_risk",
+        "browser_test_gate",
+        "browser_shares_verified",
+        "browser_share_source",
+        "browser_share_period",
+        "browser_share_verified_date"
+      ],
+      "search_profile": [
+        "search_primary",
+        "search_secondary",
+        "search_local_engine",
+        "search_index_gate",
+        "indexnow_required",
+        "webmaster_verified_google",
+        "webmaster_verified_bing",
+        "webmaster_verified_local"
+      ],
+      "ai_search_profile": [
+        "ai_discovery_priority",
+        "ai_surfaces",
+        "ai_content_format",
+        "ai_prompt_test_cadence"
+      ],
+      "social_profile": [
+        "social_primary",
+        "social_secondary",
+        "messaging_share",
+        "social_content_format",
+        "social_account_status"
+      ],
+      "affiliate_profile": [
+        "affiliate_flight",
+        "affiliate_hotel",
+        "affiliate_tours",
+        "affiliate_esim",
+        "affiliate_currency",
+        "affiliate_payment_trust",
+        "affiliate_disclosure_lang",
+        "affiliate_coverage_proof"
+      ],
+      "payment_trust_profile": [
+        "payment_card",
+        "payment_local",
+        "payment_wallet",
+        "payment_bnpl",
+        "trust_support_language",
+        "trust_cancellation_note",
+        "trust_price_display"
+      ],
+      "legal_privacy_profile": [
+        "privacy_law",
+        "cookie_consent_mode",
+        "affiliate_disclosure_text_key",
+        "data_transfer_risk",
+        "regulator",
+        "consent_banner_lang",
+        "legal_review_status",
+        "special_disclosure_rule"
+      ]
+    },
+    "mandatory_market_launch_gates": {
+      "all_waves_require_browser_test_gate": true,
+      "all_waves_require_bing_indexnow_gate": true,
+      "ko_requires_naver_gate": true,
+      "ja_requires_stealth_marketing_pr_disclosure": true,
+      "de_fr_require_firefox_and_strict_cookie_consent": true,
+      "ar_he_require_safari_rtl_proof": true,
+      "zh_hant_blocks_baidu": true
+    }
+  },
+  "validator_mapping_1_to_89": {
     "automated_check": [
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 31, 35, 39, 40, 45, 46, 48, 50, 51, 52, 53, 56, 57, 80
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 31, 35, 39, 40, 45, 46, 48, 50, 51, 52, 53, 56, 57, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89
     ],
     "manual_process_check": [
       12, 13, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34, 36, 37, 38, 41, 42, 43, 44, 47, 49, 54, 55, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79

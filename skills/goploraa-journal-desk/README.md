@@ -1,6 +1,6 @@
-# Goploraa Journal Desk Skill (`v3.5.0` — 41 Rules + Journal Indexing Monitoring)
+# Goploraa Journal Desk Skill (`v3.7.0` — 43 Rules + Journal Indexing Monitoring)
 
-The **Goploraa Journal Desk** is a multilingual editorial system designed to research travel trends, produce articles, validate their quality, enforce **Rule 41 UX/Media & SEO Indexing Gates**, follow **Journal Indexing Monitoring (1 to 10)** cross-linked to `seo-indexing-skill` (Features 91 to 100), prepare promotional content, and manage publication.
+The **Goploraa Journal Desk** is a multilingual editorial system designed to research travel trends, produce articles, validate their quality, enforce **Rule 41 UX/Media & SEO Indexing Gates**, **Rule 42 Reading Quality Gate**, **Rule 43 Market Profile Briefing Check** (backed by `localization-skill` v1.2.0), follow **Journal Indexing Monitoring (1 to 10)** cross-linked to `seo-indexing-skill` (Features 91 to 100), prepare promotional content, and manage publication.
 
 **Main skill:** [`SKILL.md`](./SKILL.md)
 

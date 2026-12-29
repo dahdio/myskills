@@ -1,11 +1,12 @@
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.4.0, 118 Official Features)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.6.0, 124 Official Features)
 
-A complete, opinionated, **118-rule** UX/UI design engineering, media optimization, Google
-Discover + Journal UI integration, SEO indexing status safety, localized RTL/Banner UI, and
-Product Decision Override skill for Antigravity. Lives alongside `localization-skill`,
-`goploraa-growth-strategy-skill`, `seo-indexing-skill`, and `goploraa-journal-desk` in
-`Goplora/.agents/skills/` and is auto-discovered across the workspace via
-`F:\BestPlaces\.agents\skills.json`.
+A complete, opinionated, **124-rule** UX/UI design engineering, media optimization, Google
+Discover + Journal UI integration, SEO indexing status safety, localized RTL/Banner UI,
+analytics/consent tracking, secondary browser rendering, equal-reject consent, affiliate trust,
+messaging OG share, and Product Decision Override skill for Antigravity. Lives alongside
+`localization-skill` (`v1.2.0`), `goploraa-growth-strategy-skill` (`v1.3.0`), `seo-indexing-skill`
+(`v1.2.0`), and `goploraa-journal-desk` (`v3.7.0`) in `Goplora/.agents/skills/` and is
+auto-discovered across the workspace via `F:\BestPlaces\.agents\skills.json`.
 
 All three skills form a **closed loop**:
 - `ux-ui-skill` (`v1.3.0`, Features 99–115) enforces Google Discover eligibility, Hero Match Gate, Rule 39 itinerary boxes, Author E-E-A-T, intentional hidden scrollbars with affordance (#111), light-default optional dark mode (#112), same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), the **Absolute Zero Dash Rule (#114)**, and **UX Indexing Monitoring (#115)** — it will **BLOCK** any design, copy, skeleton, or restyle that violates them.
@@ -42,6 +43,13 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
    - **#116 Zero-CLS Floating Locale Banner & Undo Bar** (`position: fixed`, `>= 48px` tap targets, `0.00` CLS, Dismiss = `sessionStorage` only, Undo = permanent `en`, `400ms`/interaction abort guard).
    - **#117 4-Axis Manual Selector & Currency-Only Choice UI** (independent `Language`, `Country`, `Currency`, `Passport` controls + 1-click `[Keep English · Show Local Currency]` banner choice).
    - **#118 Full RTL & Text-Expansion/CJK Layout Gate** (logical Tailwind spacing, directional icon mirroring, `<bdi dir="ltr">` bidi isolation, RTL leading-edge scroll fade, German/Finnish compound breaks, CJK line-height).
+10. **Analytics Event Placement, Country-Aware Consent & Market Ecosystem UI Gates (#119–#124):**
+   - **#119 Event Placement & CORS-Safe Non-Blocking Transport** (zero cross-origin JSON `sendBeacon`, zero Microsoft Clarity / session recording).
+   - **#120 Country-Aware Consent-Safe Tracking Contract** (strict opt-in EU/EEA/UK/CH/BR, cookieless Neon pre-consent, GPC honored everywhere, consent-gated 7-day return flag).
+   - **#121 Secondary Browser Rendering Gate** (Safari iOS/RTL, Samsung Internet, Edge desktop, Firefox desktop, Opera/Opera Mini — cross-linked to `localization-skill` #82).
+   - **#122 Consent Banner Local Language & Equal Reject Ease Gate** (local language zero English leak, equal-prominence reject, zero pre-ticked optional checkboxes).
+   - **#123 Affiliate Trust & Disclosure Placement Gate** (partner named before click, local disclosure before first link, Japan `[PR]` label, zero affiliate above verdict, zero fake payment badges).
+   - **#124 OG Share Preview Gate** (WhatsApp, LINE, KakaoTalk, Telegram, iMessage localized `1280x720` JPG OG verification).
 
 ## Directory Layout
 
