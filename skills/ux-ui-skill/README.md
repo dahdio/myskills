@@ -1,12 +1,13 @@
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.6.0, 124 Official Features)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.7.0, 125 Official Features)
 
-A complete, opinionated, **124-rule** UX/UI design engineering, media optimization, Google
+A complete, opinionated, **125-rule** UX/UI design engineering, media optimization, Google
 Discover + Journal UI integration, SEO indexing status safety, localized RTL/Banner UI,
 analytics/consent tracking, secondary browser rendering, equal-reject consent, affiliate trust,
-messaging OG share, and Product Decision Override skill for Antigravity. Lives alongside
-`localization-skill` (`v1.2.0`), `goploraa-growth-strategy-skill` (`v1.3.0`), `seo-indexing-skill`
-(`v1.2.0`), and `goploraa-journal-desk` (`v3.7.0`) in `Goplora/.agents/skills/` and is
-auto-discovered across the workspace via `F:\BestPlaces\.agents\skills.json`.
+messaging OG share, footer/nav link equity cap, and Product Decision Override skill for
+Antigravity. Lives alongside `localization-skill` (`v1.3.0`), `goploraa-growth-strategy-skill`
+(`v1.4.0`), `seo-indexing-skill` (`v1.3.0`), and `goploraa-journal-desk` (`v3.8.0`) in
+`Goplora/.agents/skills/` and is auto-discovered across the workspace via
+`F:\BestPlaces\.agents\skills.json`.
 
 All three skills form a **closed loop**:
 - `ux-ui-skill` (`v1.3.0`, Features 99–115) enforces Google Discover eligibility, Hero Match Gate, Rule 39 itinerary boxes, Author E-E-A-T, intentional hidden scrollbars with affordance (#111), light-default optional dark mode (#112), same-PR layout-mirroring skeletons that never mask HTTP 404/503 status (#113), the **Absolute Zero Dash Rule (#114)**, and **UX Indexing Monitoring (#115)** — it will **BLOCK** any design, copy, skeleton, or restyle that violates them.
@@ -50,6 +51,7 @@ Audits respect Goploraa's intentional brand choices and never flag them as `BLOC
    - **#122 Consent Banner Local Language & Equal Reject Ease Gate** (local language zero English leak, equal-prominence reject, zero pre-ticked optional checkboxes).
    - **#123 Affiliate Trust & Disclosure Placement Gate** (partner named before click, local disclosure before first link, Japan `[PR]` label, zero affiliate above verdict, zero fake payment badges).
    - **#124 OG Share Preview Gate** (WhatsApp, LINE, KakaoTalk, Telegram, iMessage localized `1280x720` JPG OG verification).
+   - **#125 Footer & Nav Link Equity Cap** (cross-linked to `seo-indexing-skill` #108 — prevent global footer/nav widgets from starving Page-1 money hubs).
 
 ## Directory Layout
 

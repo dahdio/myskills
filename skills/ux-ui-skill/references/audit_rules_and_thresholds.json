@@ -1,7 +1,7 @@
 {
   "skill": "ux-ui-skill",
-  "version": "1.6.0",
-  "total_features": 124,
+  "version": "1.7.0",
+  "total_features": 125,
   "single_source_of_truth_for": [
     "ux-ui-skill",
     "goploraa-journal-desk",
@@ -405,6 +405,14 @@
       "require_1280x720_jpg_og_and_script_safe_fonts": true,
       "require_zero_dash_and_localized_og_title_description": true
     }
+  },
+  "ux_footer_nav_link_equity_cap_125": {
+    "feature": 125,
+    "threshold_owner": "seo-indexing-skill",
+    "single_source_seo_json": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
+    "referenced_seo_feature": 108,
+    "prevent_global_footer_or_nav_widgets_from_starving_money_hubs": true,
+    "protected_money_hubs": ["/itinerary/*", "/from/*", "/trip-cost-index", "/cost/*"]
   },
   "audit_scores": ["PASS", "FIX", "BLOCK"],
   "priority_order": ["BLOCK", "FIX", "POLISH"]

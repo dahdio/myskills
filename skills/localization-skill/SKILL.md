@@ -1,33 +1,32 @@
 ---
 name: localization-skill
 description: >-
-  89-feature platform localization skill for Goploraa (v1.2.0). Owns the 17-to-200 language
+  90-feature platform localization skill for Goploraa (v1.3.0). Owns the 17-to-200 language
   registry (Tier A/B/C/D readiness separate from market wave order), Hybrid Detection Model
   (browser language + IP country dual-signal with zero forced server redirects, dismiss session-only,
   explicit-choice permanent cookie, 4-axis language/country/currency/passport separation, zero-IP-log
   Edge geo endpoint), translation pipeline & glossary, native quality gate, variant lock rules,
   script-aware SERP length caps, Neon/Go API translation contracts, SEO/UX localization rules,
   per-language market readiness & promotion/demotion gates, per-language median engagement
-  comparison (#81), and 7 verified per-language market ecosystem profiles (browser shares, search
-  engines, AI search, social discovery, affiliate partners, payment trust, legal/privacy) with
-  completeness validation (#82–#89). Cross-links seo-indexing-skill (v1.2.0), ux-ui-skill (v1.6.0),
-  goploraa-growth-strategy-skill (v1.3.0), and goploraa-journal-desk (v3.7.0) with zero duplicate
-  thresholds.
+  comparison (#81), 7 verified per-language market ecosystem profiles with completeness validation
+  (#82–#89), and Cross-Language Query-on-English Priority Queue (#90). Cross-links
+  seo-indexing-skill (v1.3.0), ux-ui-skill (v1.7.0), goploraa-growth-strategy-skill (v1.4.0), and
+  goploraa-journal-desk (v3.8.0) with zero duplicate thresholds.
 ---
 
-# Goploraa Localization Skill (`localization-skill` — v1.2.0, 89 Features)
+# Goploraa Localization Skill (`localization-skill` — v1.3.0, 90 Features)
 
 ## Skill Identity & 5-Skill Ownership Boundary
 
-1. **Name:** `localization-skill` (`v1.2.0`)
-2. **Total Features:** **89** (exact numbered specification 1 to 89 across 9 groups)
-3. **Purpose:** Operate Goploraa's multi-language system as a scalable **platform** (17 live Journal languages scaling selectively toward 200) with strict readiness tiers, zero English leaks, zero forced SEO redirects, zero unreviewed machine-translation dumps, median-first per-language engagement benchmarking, and verified per-language market ecosystem profiles (browser, search, AI, social, affiliate, payment trust, legal/privacy).
+1. **Name:** `localization-skill` (`v1.3.0`)
+2. **Total Features:** **90** (exact numbered specification 1 to 90 across 9 groups)
+3. **Purpose:** Operate Goploraa's multi-language system as a scalable **platform** (17 live Journal languages scaling selectively toward 200) with strict readiness tiers, zero English leaks, zero forced SEO redirects, zero unreviewed machine-translation dumps, median-first per-language engagement benchmarking, verified per-language market ecosystem profiles (browser, search, AI, social, affiliate, payment trust, legal/privacy), and GSC-driven cross-language translation prioritization.
 4. **Non-Overlapping 5-Skill Boundary (Zero Duplicate Thresholds):**
-   - **`localization-skill` (`v1.2.0`, 89 features):** Language registry (`languages_registry.json`), Tier A/B/C/D readiness, Hybrid Detection & 4-axis preference rules, translation pipeline/glossary, quality gate, variant lock, script title/meta caps, DB/API translation contract, localized affiliate parameters, market readiness & promotion/demotion gates, per-language median engagement comparison (#81), and **7 verified market ecosystem profiles + completeness validator (#82–#89)**.
-   - **`goploraa-growth-strategy-skill` (`v1.3.0`, 68 features):** Growth strategy truth, SWOT/TOWS, entity CTR, KPI realism, stop rules, **market wave rollout order (#61)**, **new language demand proof gate (#62)**, **single-source analytics funnel & 30-session sample floor (#63–#64)**, and **browser/search weighted reach, AI/social referral KPIs, affiliate RPM/kill rules, and consent sample-bias KPIs (#65–#68)**.
-   - **`seo-indexing-skill` (`v1.2.0`, 107 features):** Technical indexing truth, strict HTTP 404, 7-day Freeze & Monitoring (91–100), **localized live smoke indexing proof (#101–#103)**, and **Bing/IndexNow, local search engines (Naver/Yandex/Baidu-blocked), AI crawler/citation, and UTM canonical gates (#104–#107)**.
-   - **`ux-ui-skill` (`v1.6.0`, 124 features):** Interface truth, tokens, media, zero-dash #114, UX monitoring #115, **floating locale UI / 4-axis selector / RTL & text-expansion interface specs (#116–#118)**, **event placement & country-aware consent-safe tracking (#119–#120)**, and **secondary browser rendering, local-language equal-reject consent, affiliate trust/no-fake-badge, and messaging OG share gates (#121–#124)**.
-   - **`goploraa-journal-desk` (`v3.7.0`, 43 rules):** Editorial research, Rule 39 itinerary boxes, Rule 41 editorial quality & indexing gate, Rule 42 reading quality gate, and **Rule 43 market profile briefing check**.
+   - **`localization-skill` (`v1.3.0`, 90 features):** Language registry (`languages_registry.json`), Tier A/B/C/D readiness, Hybrid Detection & 4-axis preference rules, translation pipeline/glossary, quality gate, variant lock, script title/meta caps, DB/API translation contract, localized affiliate parameters, market readiness & promotion/demotion gates, per-language median engagement comparison (#81), **7 verified market ecosystem profiles + completeness validator (#82–#89)**, and **Cross-Language Query-on-English Priority Queue (#90)**.
+   - **`goploraa-growth-strategy-skill` (`v1.4.0`, 70 features):** Growth strategy truth, SWOT/TOWS, entity CTR, KPI realism, stop rules, market wave rollout order (#61), new language demand proof gate (#62), single-source analytics funnel & 30-session sample floor (#63–#64), browser/search weighted reach, AI/social referral KPIs, affiliate RPM/kill rules, consent sample-bias KPIs (#65–#68), **single-day traffic cliff triage (#69)**, and **same query-page device parity + non-owner CTR audit (#70)**.
+   - **`seo-indexing-skill` (`v1.3.0`, 109 features):** Technical indexing truth, strict HTTP 404, 7-day Freeze & Monitoring (91–100), localized live smoke indexing proof (#101–#103), Bing/IndexNow, local search engines, AI crawler/citation, UTM canonical gates (#104–#107), **internal link equity & orphan Page-1 guard (#108)**, and **GSC Validation Allowlist / crawl velocity / recrawl-proof gate (#109)**.
+   - **`ux-ui-skill` (`v1.7.0`, 125 features):** Interface truth, tokens, media, zero-dash #114, UX monitoring #115, floating locale UI / 4-axis selector / RTL & text-expansion interface specs (#116–#118), event placement & country-aware consent-safe tracking (#119–#120), secondary browser rendering, local-language equal-reject consent, affiliate trust/no-fake-badge, messaging OG share gates (#121–#124), and **Footer/Nav Link Equity Cap (#125)**.
+   - **`goploraa-journal-desk` (`v3.8.0`, 44 rules):** Editorial research, Rule 39 itinerary boxes, Rule 41 editorial quality & indexing gate, Rule 42 reading quality gate, Rule 43 market profile briefing check, and **Rule 44 AI Overview Single-Fact Zero-Click Filter**.
 5. **Core Separation Principle:**
    - **Registry Tier (`Base / Tier A / Tier B / Tier C / Tier D`) = Readiness & Publishing Surface.**
    - **Wave Order (`Wave 1..5`) = Locked Market Rollout Sequence (owned by `goploraa-growth-strategy-skill`).**
@@ -62,7 +61,7 @@ description: >-
 
 ---
 
-## Complete 89-Feature Specification (Exact Numbering 1 to 89)
+## Complete 90-Feature Specification (Exact Numbering 1 to 90)
 
 ### Group 1. Language Registry (Features 1 to 10)
 1. **Language code and variant registry:** Canonical ISO 639-1 code + explicit regional variant (`it-IT`, `he-IL`, `es-ES` vs. `es-419`, `pt-BR` vs. `pt-PT`, `zh-Hant`, `ar` MSA/Gulf) stored in `references/languages_registry.json`.
@@ -170,6 +169,7 @@ description: >-
 87. **Payment trust profile registry per language:** Store `payment_card`, `payment_local` (Pix, iDEAL, Bizum, Swish, Vipps, MobilePay, KakaoPay, Konbini, mada, Bit, Dankort, Verkkopankki), `payment_wallet`, `payment_bnpl`, `trust_support_language`, `trust_cancellation_note`, and `trust_price_display` per language. Goploraa borrows partner checkout trust — zero fake payment badges (`ux-ui-skill` #123).
 88. **Legal privacy profile registry per language:** Store `privacy_law` (GDPR/Garante/CNIL/TDDDG/AEPD/APPI/PIPA/LGPD/PDPL/Israel Amendment 13/HK PDPO/TW PDPA), `cookie_consent_mode`, `affiliate_disclosure_text_key`, `data_transfer_risk`, `regulator`, `consent_banner_lang`, `legal_review_status`, and `special_disclosure_rule` (including Japan 2023 Stealth Marketing Act `[PR]` label, Germany *Werbung*, Korea KFTC disclosure). Delegate consent banner equal-reject UI to `ux-ui-skill` #122 and consent-rate sample bias KPI to `goploraa-growth-strategy-skill` #68.
 89. **Market readiness profile completeness validator:** `scripts/validate_localization.py` hard-fails if ANY of the 17 languages is missing any of the 7 profile blocks or required fields, lacks verified StatCounter source + date, omits browser or Bing/IndexNow gates, omits Naver gate on `ko`, omits Japan stealth-marketing PR disclosure on `ja`, omits Firefox + strict consent on `de`/`fr`, omits Safari RTL proof on `he`/`ar`, or omits Baidu-blocked policy on `zh`.
+90. **Cross language query on English priority queue:** Mine GSC monthly for non-English queries already ranking `#1–#15` on English URLs (e.g., Italian `tour scozia 3/5 giorni` `#2–#3`, German `neuseeland rundreise` `#4`, Hebrew `#5`, French `prix voyage costa rica` `#8.3`) and push those exact destination and itinerary slugs to the **top of that locale's Tier A/B translation queue** for immediate Top-3 capture at launch.
 
 ---
 

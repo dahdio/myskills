@@ -343,13 +343,28 @@
       "rule": "Rule 43: Market Profile Briefing Check (Browser, Search/IndexNow, AI Answer, Social Hook, Affiliate Partner, Payment Trust, Legal Disclosure)",
       "profile_data_owner": "localization-skill",
       "single_source_registry_json": "../localization-skill/references/languages_registry.json",
-      "referenced_localization_features": [82, 83, 84, 85, 86, 87, 88, 89],
+      "referenced_localization_features": [82, 83, 84, 85, 86, 87, 88, 89, 90],
       "delegated_gates": {
         "ux_browser_consent_affiliate_og": "../ux-ui-skill/references/audit_rules_and_thresholds.json",
         "seo_bing_local_ai_utm": "../seo-indexing-skill/references/audit_rules_and_thresholds.json",
         "growth_channel_rpm_consent_kpis": "../goploraa-growth-strategy-skill/references/audit_rules_and_thresholds.json"
       },
       "fail_on_threshold_conflict": true
+    },
+    "ai_overview_single_fact_zero_click_filter_rule_44": {
+      "version": "3.8.0",
+      "rule": "Rule 44: AI Overview Single-Fact Zero-Click Filter",
+      "owner": "goploraa-journal-desk",
+      "flag_single_sentence_lookup_patterns": [
+        "when was .* filmed",
+        "where was .* filmed",
+        "release date",
+        "opening hours",
+        "vart är .* inspelad"
+      ],
+      "action_if_no_real_trip_decision": "KILL",
+      "require_seo_title_decision_pairing": "route + cost + alternatives (click-requiring decision AI Overviews cannot replace in 2 lines)",
+      "proven_dec29_gsc_contrast": "Single-fact filming lookups yielded 0% to 0.5% CTR despite #1-#8 rankings, while decision-angle posts converted at 2.2% to 20%"
     }
   }
 }

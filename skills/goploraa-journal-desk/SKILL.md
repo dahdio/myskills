@@ -1,7 +1,7 @@
 ---
 name: goploraa-journal-desk
 description: >-
-  End-to-end 43-rule multilingual editorial research, 20-post/day 4-cluster cadence across 152
+  End-to-end 44-rule multilingual editorial research, 20-post/day 4-cluster cadence across 152
   Tier 1/2/3 countries, 17 live Tier-1 language packs with regional hreflang and RTL number
   isolation, Hook+Curiosity+Payoff & Answer-First Discover copywriting, Sensitive/YMYL/Accessibility
   gates, freshness expiry, Rule 39 itinerary inclusion, Rule 41 UX/Media & Indexing Gate backed by
@@ -9,9 +9,9 @@ description: >-
   median engaged time and scroll depth backed by goploraa-growth-strategy-skill (GA4 + custom Neon,
   no Clarity), Rule 43 Market Profile Briefing Check (browser, search/IndexNow, AI answer, social
   hook, affiliate partner, payment trust, legal disclosure) backed by localization-skill registry,
-  Journal Indexing Monitoring (1 to 10) with validation freeze enforcement, engagement/AI-citation
-  learning loop, and unified pre-publish validation + IndexNow sibling distribution for The
-  Goploraa Journal (v3.7.0).
+  Rule 44 AI Overview Single-Fact Zero-Click Filter, Journal Indexing Monitoring (1 to 10) with
+  validation freeze enforcement, engagement/AI-citation learning loop, and unified pre-publish
+  validation + IndexNow sibling distribution for The Goploraa Journal (v3.8.0).
 ---
 
 # Goploraa Journal Desk (25-Rule Newsroom System)
@@ -276,6 +276,11 @@ Single profile data owner: **`../localization-skill/references/languages_registr
 3. **Affiliate & Payment Reality:** Match the briefing's booking angle and cost currency strictly to the language's `affiliate_profile` and `payment_trust_profile` — non-advertorial tone, zero affiliate links above the answer/verdict block, and zero unverified local payment claims.
 4. **Legal Disclosure Gate:** Require local-language affiliate disclosure before the first affiliate link plus market-specific regulator rules (mandatory Japan `[PR]` / `広告` stealth-marketing label on `ja`, German *Werbung* notice on `de`, Korean KFTC disclosure on `ko`).
 5. **IndexNow Freshness Trigger:** Trigger `ping_indexnow.py --with-siblings` on every approved publish or update so Bing, Edge, DuckDuckGo, Ecosia, Qwant, and Yandex receive immediate freshness signals.
+
+### Rule 44 — AI Overview Single-Fact Zero-Click Filter (v3.8.0)
+Single-source rule: **`./references/daily_quota_rules.json#hard_guardrails.ai_overview_single_fact_zero_click_filter_rule_44`**:
+1. **Flag 1-Sentence Lookup Candidates:** Flag any editorial candidate whose primary query is a single-sentence factual lookup (`when/where was X filmed`, `release date`, `opening hours`, `vart är X inspelad`) that Google AI Overviews answer fully in 2 lines (proven Dec 29 GSC: `0%–0.5%` CTR at positions `#1.0–#8.6` vs. `2.2%–20%` CTR on decision-angle posts).
+2. **Kill or Pair With Click-Requiring Trip Decision:** Either **KILL** the candidate if no real travel decision exists, OR require `seoTitle` and the lead answer to pair the factual hook with a click-requiring travel decision (**route + real daily cost + alternatives** + Rule 39 itinerary box) that an AI Overview cannot replace in 2 lines.
 
 ## Stage-by-Stage Procedure
 

@@ -56,14 +56,14 @@ def audit_skills(repo_root: Path) -> tuple[list[str], dict]:
     ux_cfg = load_json(ux_json_path)
     journal_cfg = load_json(journal_json_path)
 
-    # 1. Exact 107 features check (v1.2.0)
-    if seo_cfg.get("version") != "1.2.0":
-        errors.append(f"seo-indexing-skill version expected 1.2.0, got {seo_cfg.get('version')}")
-    if seo_cfg.get("total_features") != 107:
-        errors.append(f"seo-indexing-skill total_features expected 107, got {seo_cfg.get('total_features')}")
+    # 1. Exact 109 features check (v1.3.0)
+    if seo_cfg.get("version") != "1.3.0":
+        errors.append(f"seo-indexing-skill version expected 1.3.0, got {seo_cfg.get('version')}")
+    if seo_cfg.get("total_features") != 109:
+        errors.append(f"seo-indexing-skill total_features expected 109, got {seo_cfg.get('total_features')}")
 
     mapping = seo_cfg.get("feature_validator_mapping", {})
-    expected_keys = {str(i) for i in range(1, 108)}
+    expected_keys = {str(i) for i in range(1, 110)}
     actual_keys = set(mapping.keys())
     if expected_keys != actual_keys:
         missing = sorted(expected_keys - actual_keys, key=int)
@@ -71,27 +71,27 @@ def audit_skills(repo_root: Path) -> tuple[list[str], dict]:
         errors.append(f"feature_validator_mapping key mismatch: missing={missing}, extra={extra}")
 
     # 2. Cross-skill version & monitoring ownership check (0 conflicts across 5 skills)
-    if ux_cfg.get("version") != "1.6.0" or ux_cfg.get("total_features") != 124:
+    if ux_cfg.get("version") != "1.7.0" or ux_cfg.get("total_features") != 125:
         errors.append(
-            f"ux-ui-skill expected v1.6.0 / 124 features, got v{ux_cfg.get('version')} / {ux_cfg.get('total_features')}"
+            f"ux-ui-skill expected v1.7.0 / 125 features, got v{ux_cfg.get('version')} / {ux_cfg.get('total_features')}"
         )
 
     loc_json_path = skills_root / "localization-skill" / "references" / "audit_rules_and_thresholds.json"
     growth_json_path = skills_root / "goploraa-growth-strategy-skill" / "references" / "audit_rules_and_thresholds.json"
     if loc_json_path.exists():
         loc_cfg = load_json(loc_json_path)
-        if loc_cfg.get("version") != "1.2.0" or loc_cfg.get("total_features") != 89:
+        if loc_cfg.get("version") != "1.3.0" or loc_cfg.get("total_features") != 90:
             errors.append(
-                f"localization-skill expected v1.2.0 / 89 features, got v{loc_cfg.get('version')} / {loc_cfg.get('total_features')}"
+                f"localization-skill expected v1.3.0 / 90 features, got v{loc_cfg.get('version')} / {loc_cfg.get('total_features')}"
             )
     if growth_json_path.exists():
         growth_cfg = load_json(growth_json_path)
-        if growth_cfg.get("version") != "1.3.0" or growth_cfg.get("total_features") != 68:
+        if growth_cfg.get("version") != "1.4.0" or growth_cfg.get("total_features") != 70:
             errors.append(
-                f"goploraa-growth-strategy-skill expected v1.3.0 / 68 features, got v{growth_cfg.get('version')} / {growth_cfg.get('total_features')}"
+                f"goploraa-growth-strategy-skill expected v1.4.0 / 70 features, got v{growth_cfg.get('version')} / {growth_cfg.get('total_features')}"
             )
 
-    # Verify Features 104-107 multi-engine/AI/UTM gate config present
+    # Verify Features 104-109 config integrity & UX #125 cross-link ownership
     me_cfg = seo_cfg.get("multi_engine_ai_utm_gates_104_to_107", {})
     if me_cfg.get("registry_owner") != "localization-skill":
         errors.append("multi_engine_ai_utm_gates_104_to_107 registry_owner must be 'localization-skill'")
@@ -99,6 +99,12 @@ def audit_skills(repo_root: Path) -> tuple[list[str], dict]:
         errors.append("Feature #105: baidu_blocked must be true")
     if not me_cfg.get("local_search_engine_gate_105", {}).get("ko_naver_webmaster_and_blog_cafe_audit_required"):
         errors.append("Feature #105: ko_naver_webmaster_and_blog_cafe_audit_required must be true")
+    le_cfg = seo_cfg.get("link_equity_and_gsc_validation_gates_108_to_109", {})
+    if le_cfg.get("owner") != "seo-indexing-skill":
+        errors.append("Features #108-#109 owner must be 'seo-indexing-skill'")
+    ux_cap125 = ux_cfg.get("ux_footer_nav_link_equity_cap_125", {})
+    if ux_cap125.get("threshold_owner") != "seo-indexing-skill" or ux_cap125.get("referenced_seo_feature") != 108:
+        errors.append("UX Feature #125 must delegate threshold ownership to seo-indexing-skill #108")
 
     ux_mon = ux_cfg.get("ux_indexing_monitoring_feature_115", {})
     if ux_mon.get("monitoring_owner") != "seo-indexing-skill":

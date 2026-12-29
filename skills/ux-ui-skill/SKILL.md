@@ -4,7 +4,7 @@ description: >-
   Comprehensive UX/UI engineering, design-system, interaction, responsive architecture, media
   optimization, Google Discover + Journal UI integration, SEO indexing status safety, analytics
   event placement & country-aware consent-safe tracking, and Product Decision Override skill
-  (v1.6.0, 124 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or
+  (v1.7.0, 125 enforced rules). Auto-detects Mobile App, Web App/Dashboard, Responsive Web, or
   Landing Page modes; audits and fixes visual hierarchy, Goploraa & semantic tokens, 8px spacing,
   1.25 type scale, concentric radii, dual tinted shadows, optional toggle-only dark mode (light
   default always), invisible scrollbar with scroll affordance checks (#111), same-PR
@@ -15,8 +15,8 @@ description: >-
   engineering cross-linked to localization-skill (#118), non-blocking CORS-safe analytics event
   placement hooks (#119), country-aware consent-safe tracking without session recording (#120),
   secondary browser rendering gate (#121), local-language equal-reject consent banner gate (#122),
-  affiliate trust & no-fake-payment-badge disclosure gate (#123), and messaging OG share preview
-  gate (#124), OKLCH gradients, WCAG contrast, borderless discipline, inputs/buttons/OTP/sliders/
+  affiliate trust & no-fake-payment-badge disclosure gate (#123), messaging OG share preview
+  gate (#124), and footer/nav link equity cap cross-linked to seo-indexing-skill (#125), OKLCH gradients, WCAG contrast, borderless discipline, inputs/buttons/OTP/sliders/
   dropdowns/toggles/tabs/context menus, tables & density, modals/sheets/drawers, optimistic UI,
   motion timings, billing/quota/permissions, i18n/RTL, typography/icons, WebP/AVIF/WebM/MP4 media
   pipelines with exact cwebp/ffmpeg commands, and Features 99-115 Discover eligibility, Hero Match
@@ -28,16 +28,16 @@ description: >-
   asset.
 ---
 
-# UX/UI Engineering Skill (`ux-ui-skill` — v1.6.0, 124 Rules)
+# UX/UI Engineering Skill (`ux-ui-skill` — v1.7.0, 125 Rules)
 
 Turns any screen, component, design system, journal/itinerary experience, localized RTL/CJK layout,
 analytics/consent surface, affiliate trust strip, or media pipeline into production-grade,
-anti-AI-slop product craft. Enforces **124 concrete UX/UI engineering rules** across **4
+anti-AI-slop product craft. Enforces **125 concrete UX/UI engineering rules** across **4
 auto-detected platform modes**, **9 focused command workflows**, **bidirectional Discover + Journal
 integration (Features 99–110)**, **intentional UX, skeleton status safety, copy governance, UX
-Indexing Monitoring, Locale/RTL Interface, Analytics/Consent Tracking, and Secondary Browser /
-Equal-Reject Consent / Affiliate Trust / Messaging OG Share Gates (Features 111–124)**, **Product
-Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit contract.
+Indexing Monitoring, Locale/RTL Interface, Analytics/Consent Tracking, Secondary Browser /
+Equal-Reject Consent / Affiliate Trust / Messaging OG Share Gates, and Footer/Nav Link Equity Cap
+(Features 111–125)**, **Product Decision Overrides**, and a strict **BLOCK / FIX / POLISH** audit contract.
 
 ## 1. Auto-Detect Mode (Always Run First)
 
@@ -105,6 +105,8 @@ Monitoring Owner**):
    - **#122 Consent Banner Local Language & Equal Reject Ease Gate:** Cookie consent banners MUST render in the active page language (zero English leak on `/it/`, `/he/`, `/de/`, `/fr/`, etc.), give **Reject / Allow Needed Only** equal visual/tap prominence to **Allow All** (CNIL / Garante / TDDDG compliance), comply with Zero Dash (#114), and **NEVER pre-tick** optional `functional`, `analytics`, or `marketing` checkboxes inside the preferences modal.
    - **#123 Affiliate Trust & Disclosure Placement Gate (Zero Fake Payment Badges):** Display the partner name visibly before click (no surprise redirect), render local-language affiliate disclosure BEFORE the first affiliate link (including mandatory Japan `[PR]` / `広告` stealth-marketing label on `ja`), place ZERO affiliate strips above the answer/verdict block, and **HARD BLOCK** fake local payment badges (Pix, iDEAL, Klarna, KakaoPay, Apple Pay, mada logos are allowed ONLY when verified partner checkout support exists in `languages_registry.json`).
    - **#124 OG Share Preview Gate (WhatsApp, LINE, KakaoTalk, Telegram, iMessage):** Verify localized `og:title`, `og:description`, and `1280x720` JPEG OG cards render cleanly across the market's primary `messaging_share` apps with script-safe static fonts, sanitized currency symbols, and zero dashes (#114).
+7. **Footer & Nav Link Equity Cap (#125 — Cross-Link `seo-indexing-skill` #108 Owner):**
+   - **#125 Footer & Nav Link Equity Cap:** Global footer and navbar widgets MUST NOT starve Page-1 money hubs (`/itinerary/*`, `/from/*`, `/trip-cost-index`, `/cost/*`) by funneling disproportionate sitewide internal links into static low-converting footer destination/legal clusters (single-source `> 25%` cap & `<= 2` orphan threshold owned by `seo-indexing-skill` #108 — zero duplicated thresholds).
 
 ## 4. Command Workflows (9 Focused Entry Points)
 

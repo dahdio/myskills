@@ -1,21 +1,22 @@
 ---
 name: seo-indexing-skill
 description: >-
-  Comprehensive 107-feature SEO indexing, canonical ownership, strict HTTP status code truth,
+  Comprehensive 109-feature SEO indexing, canonical ownership, strict HTTP status code truth,
   backend failure classification, sitemap & robots protection, Open Graph survival, cost callback
   safety, schema truth, itinerary uniqueness, deployment smoke verification, 7-day Search Console
   monitoring (Features 91 to 100), localized bot/query/sitemap smoke gates (Features 101 to 103),
-  and Bing/IndexNow, local search engine (Naver/Yandex/Baidu-blocked), AI crawler/citation, and
-  UTM canonical protection gates (Features 104 to 107) skill (v1.2.0). Cross-linked with
-  localization-skill (v1.2.0), goploraa-growth-strategy-skill (v1.3.0), goploraa-journal-desk
-  (v3.7.0), and ux-ui-skill (v1.6.0).
+  Bing/IndexNow, local search engine (Naver/Yandex/Baidu-blocked), AI crawler/citation, and UTM
+  canonical protection gates (Features 104 to 107), plus Internal Link Equity & Orphan Page-1
+  Guard (#108) and GSC Validation Allowlist, Crawl Velocity & Recrawl-Proof Gate (#109) skill
+  (v1.3.0). Cross-linked with localization-skill (v1.3.0), goploraa-growth-strategy-skill
+  (v1.4.0), goploraa-journal-desk (v3.8.0), and ux-ui-skill (v1.7.0).
 ---
 
-# SEO Indexing Skill (`seo-indexing-skill` — v1.2.0, 107 Features)
+# SEO Indexing Skill (`seo-indexing-skill` — v1.3.0, 109 Features)
 
 ## Skill Identity
 
-1. **Name:** `seo-indexing-skill` (v1.2.0)
+1. **Name:** `seo-indexing-skill` (v1.3.0)
 2. **Purpose:** Prevent indexing, canonical, HTTP status, streaming soft 404, false 404, sitemap, schema, Open Graph, cost formatting, duplicate itinerary, and backend failure defects before publish and before deploy.
 3. **Applies to:** Homepage (`/`), `/destinations`, `/destinations/[slug]`, `/itinerary`, `/itinerary/[slug]`, `/cost`, `/cost/[slug]`, `/attractions/[slug]`, `/things-to-do`, `/things-to-do/[dest]`, `/things-to-do/[dest]/[slug]`, `/journal`, `/journal/[slug]`, `/[country]/journal`, `/[country]/journal/[slug]`, `/from`, `/from/[origin]`, `/from/[origin]/[slug]`, `/near`, `/near/me`, `/near/[city]`, `/explore`, `/best-places`, `/best-places/[slug]`, `/compare`, `/compare/[slug]`, `/trip-cost-index`, `/authors/[slug]`, `/terms`, `/methodology`, `/about`, `/contact`, `/disclosure`, `/privacy`, `/sitemap`, `/sitemap.xml`, `/robots.txt`.
 4. **Hard Rule:** **Local build pass is NOT live proof.** Live production status proof is mandatory after every deploy before clicking Search Console **Validate Fix**.
@@ -181,6 +182,13 @@ Any single failure below is an immediate **HARD FAIL / BLOCK** on publish or mer
 105. **Local search engine gate (Naver, Yandex, Baidu blocked rule):** Korean wave (`ko`) HARD FAILS without Naver Webmaster Search Advisor + Naver Blog/Cafe ecosystem audit; Russia / Kazakhstan / Uzbekistan English audience gets a read-only Yandex Webmaster audit later (no Russian language wave yet); **Baidu is explicitly BLOCKED** (zero investment until Simplified Chinese legal/ICP/hosting/content proof exists; `zh` targets Traditional Chinese `zh-Hant` HK/TW only).
 106. **AI crawler & citation gate:** Govern `robots.txt` AI crawler allow/block matrix explicitly (allow AI search crawlers `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Bingbot`, `Googlebot`; evaluate training-only crawlers `GPTBot`, `Google-Extended`, `CCBot`, `Bytespider` separately), treat `/llms.txt` as an optional non-ranking experiment (not ranking proof), and enforce answer-first 40–60 word openings + dated currency cost tables + valid Schema + Rule 39 decision layer so AI Overviews cite Goploraa without zero-click cannibalization.
 107. **UTM & affiliate campaign canonical protection:** Social UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) and affiliate/referral query params MUST always canonicalize to clean parameter-free HTTPS URLs, never enter sitemaps, and outbound affiliate links MUST carry `rel="sponsored noopener noreferrer"`.
+
+### Group 13. Internal Link Equity & GSC Validation Discipline (Features 108 to 109)
+108. **Internal Link Equity & Orphan Page-1 Guard:** Run a monthly Search Console `Links` audit: flag any Page-1 striker (`#1–#15`) receiving `<= 2` internal links (e.g., `belize-3-days`, `jamaica-3-days`, `bolivia-3-days`, `/from/*`, `/trip-cost-index`), OR any non-converting footer/legal cluster absorbing `> 25%` of total internal links while `external_links == 0` (cross-linked to `ux-ui-skill` #125 Footer & Nav Link Equity Cap — zero duplicate thresholds).
+109. **GSC Validation Allowlist, Crawl Velocity & Recrawl-Proof Gate:**
+    - Lock strict GSC **Validate Fix** Allowlist: **CLICK** ONLY on `Server error (5xx)`, `Soft 404`, `Alternate page with proper canonical`, and `Schema / Dataset license`; **NEVER CLICK** on intentional `Excluded by 'noindex' tag`, intentional `Page with redirect`, `Crawled - currently not indexed`, or `Discovered - currently not indexed`.
+    - Track daily crawl velocity alongside Vercel runtime errors per `1,000` requests to evaluate Render cold-start urgency with evidence.
+    - Require verified post-fix title recrawl proof (GSC URL Inspection / live snippet) before triggering `goploraa-growth-strategy-skill` Kill Rule #59 so recrawl lag never causes false kills.
 
 ---
 

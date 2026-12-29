@@ -46,23 +46,23 @@ def main() -> int:
     journal = load_json(JOURNAL_JSON, "journal_quota_json", errors)
 
     if growth:
-        if growth.get("version") != "1.3.0":
-            errors.append(f"Expected growth strategy version 1.3.0, got {growth.get('version')}")
-        if growth.get("total_features") != 68:
-            errors.append(f"Expected total_features 68, got {growth.get('total_features')}")
+        if growth.get("version") != "1.4.0":
+            errors.append(f"Expected growth strategy version 1.4.0, got {growth.get('version')}")
+        if growth.get("total_features") != 70:
+            errors.append(f"Expected total_features 70, got {growth.get('total_features')}")
         if growth.get("brain_artifacts_are_record") is not False:
             errors.append("brain_artifacts_are_record must be false (Research/ is authoritative record)")
 
-        # Check 1..68 exact coverage mapping
-        mapping = growth.get("validator_mapping_1_to_68", {})
+        # Check 1..70 exact coverage mapping
+        mapping = growth.get("validator_mapping_1_to_70", {})
         auto = set(mapping.get("automated_check", []))
         manual = set(mapping.get("manual_process_check", []))
         missing = set(mapping.get("missing_check", []))
         overlap = (auto & manual) | (auto & missing) | (manual & missing)
         if overlap:
-            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_68: {sorted(overlap)}")
+            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_70: {sorted(overlap)}")
         covered = auto | manual | missing
-        expected = set(range(1, 69))
+        expected = set(range(1, 71))
         if covered != expected:
             errors.append(
                 f"Feature mapping mismatch: missing={sorted(expected - covered)}, extra={sorted(covered - expected)}"
@@ -97,26 +97,33 @@ def main() -> int:
         if dup_ux:
             errors.append(f"CONFLICT: duplicated UX threshold keys in growth strategy: {sorted(dup_ux)}")
 
+        # Verify Features #69-#70 cliff triage & device parity rules
+        ct = growth.get("cliff_triage_and_device_parity_69_to_70", {})
+        if ct.get("single_day_traffic_cliff_triage_69", {}).get("trigger_single_day_impression_drop_pct_gte") != 50:
+            errors.append("HARD FAIL (#69): trigger_single_day_impression_drop_pct_gte must be 50")
+        if ct.get("same_query_page_device_parity_and_non_owner_ctr_70", {}).get("compare_same_top_n_query_page_pairs_across_devices") != 20:
+            errors.append("HARD FAIL (#70): compare_same_top_n_query_page_pairs_across_devices must be 20")
+
         # Cross-link version & owner integrity (5-skill architecture)
         loc_json = load_json(SKILLS_ROOT / "localization-skill" / "references" / "audit_rules_and_thresholds.json", "localization_json", errors)
-        if loc_json and (loc_json.get("version") != "1.2.0" or loc_json.get("total_features") != 89):
-            errors.append(f"CONFLICT: expected localization-skill v1.2.0 (89 features), got {loc_json.get('version')}/{loc_json.get('total_features')}")
+        if loc_json and (loc_json.get("version") != "1.3.0" or loc_json.get("total_features") != 90):
+            errors.append(f"CONFLICT: expected localization-skill v1.3.0 (90 features), got {loc_json.get('version')}/{loc_json.get('total_features')}")
         if seo.get("monitoring_91_to_100", {}).get("owner") != "seo-indexing-skill":
             errors.append("CONFLICT: seo-indexing-skill must remain owner of Features 91 to 100")
-        if ux.get("version") != "1.6.0" or ux.get("total_features") != 124:
-            errors.append(f"CONFLICT: expected ux-ui-skill v1.6.0 (124 features), got {ux.get('version')}/{ux.get('total_features')}")
-        if seo.get("version") != "1.2.0" or seo.get("total_features") != 107:
-            errors.append(f"CONFLICT: expected seo-indexing-skill v1.2.0 (107 features), got {seo.get('version')}/{seo.get('total_features')}")
+        if ux.get("version") != "1.7.0" or ux.get("total_features") != 125:
+            errors.append(f"CONFLICT: expected ux-ui-skill v1.7.0 (125 features), got {ux.get('version')}/{ux.get('total_features')}")
+        if seo.get("version") != "1.3.0" or seo.get("total_features") != 109:
+            errors.append(f"CONFLICT: expected seo-indexing-skill v1.3.0 (109 features), got {seo.get('version')}/{seo.get('total_features')}")
         if not journal:
             errors.append("CONFLICT: journal daily_quota_rules.json missing or unreadable")
 
-    # Verify SKILL.md contains exact numbered features 1..68
+    # Verify SKILL.md contains exact numbered features 1..70
     if not SKILL_MD.exists():
         errors.append(f"MISSING SKILL.md: {SKILL_MD}")
     else:
         md_text = SKILL_MD.read_text(encoding="utf-8")
         found_nums = {int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\.\s+\*\*", md_text)}
-        missing_md = sorted(set(range(1, 69)) - found_nums)
+        missing_md = sorted(set(range(1, 71)) - found_nums)
         if missing_md:
             errors.append(f"SKILL.md missing numbered features: {missing_md}")
 
@@ -157,7 +164,7 @@ def main() -> int:
     else:
         warnings.append(f"WO1 ticket not found yet at {wo1_doc}")
 
-    mapping = growth.get("validator_mapping_1_to_68", {}) if growth else {}
+    mapping = growth.get("validator_mapping_1_to_70", {}) if growth else {}
     print(
         f"GROWTH_STRATEGY v{growth.get('version')} features={growth.get('total_features')} "
         f"auto={len(mapping.get('automated_check', []))} "

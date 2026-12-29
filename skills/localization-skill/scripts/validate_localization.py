@@ -71,22 +71,22 @@ def main() -> int:
     ux = load_json(UX_JSON, "ux_ui_json", errors)
     journal = load_json(JOURNAL_JSON, "journal_quota_json", errors)
 
-    # 1. Localization skill version & 89-feature mapping
+    # 1. Localization skill version & 90-feature mapping
     if loc:
-        if loc.get("version") != "1.2.0":
-            errors.append(f"localization-skill version expected 1.2.0, got {loc.get('version')}")
-        if loc.get("total_features") != 89:
-            errors.append(f"localization-skill total_features expected 89, got {loc.get('total_features')}")
+        if loc.get("version") != "1.3.0":
+            errors.append(f"localization-skill version expected 1.3.0, got {loc.get('version')}")
+        if loc.get("total_features") != 90:
+            errors.append(f"localization-skill total_features expected 90, got {loc.get('total_features')}")
 
-        mapping = loc.get("validator_mapping_1_to_89", {})
+        mapping = loc.get("validator_mapping_1_to_90", {})
         auto = set(mapping.get("automated_check", []))
         manual = set(mapping.get("manual_process_check", []))
         missing = set(mapping.get("missing_check", []))
         overlap = (auto & manual) | (auto & missing) | (manual & missing)
         if overlap:
-            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_89: {sorted(overlap)}")
+            errors.append(f"Overlapping feature numbers in validator_mapping_1_to_90: {sorted(overlap)}")
         covered = auto | manual | missing
-        expected = set(range(1, 90))
+        expected = set(range(1, 91))
         if covered != expected:
             errors.append(
                 f"Feature mapping mismatch: missing={sorted(expected - covered)}, extra={sorted(covered - expected)}"
@@ -111,13 +111,18 @@ def main() -> int:
         if mep.get("data_owner") != "localization-skill":
             errors.append("HARD FAIL: market_ecosystem_profiles_82_to_89 data_owner must be localization-skill")
 
-    # 2. Verify SKILL.md has exact numbered features 1..89
+        # Verify Feature #90 Cross-Language Query-on-English Priority Queue
+        q90 = loc.get("cross_language_query_on_english_queue_feature_90", {})
+        if q90.get("owner") != "localization-skill" or q90.get("max_position") != 15:
+            errors.append("HARD FAIL (#90): cross_language_query_on_english_queue_feature_90 missing or misconfigured")
+
+    # 2. Verify SKILL.md has exact numbered features 1..90
     if not SKILL_MD.exists():
         errors.append(f"MISSING SKILL.md: {SKILL_MD}")
     else:
         md_text = SKILL_MD.read_text(encoding="utf-8")
         found_nums = {int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\.\s+\*\*", md_text)}
-        missing_md = sorted(set(range(1, 90)) - found_nums)
+        missing_md = sorted(set(range(1, 91)) - found_nums)
         if missing_md:
             errors.append(f"SKILL.md missing numbered features: {missing_md}")
 
@@ -215,18 +220,21 @@ def main() -> int:
                 errors.append(f"Expected {pending_var} variant_locked=false until market/variant proof locked")
 
     # 4. Five-skill version & zero-conflict verification
-    if growth and (growth.get("version") != "1.3.0" or growth.get("total_features") != 68):
-        errors.append(f"CONFLICT: expected growth v1.3.0/68, got {growth.get('version')}/{growth.get('total_features')}")
-    if seo and (seo.get("version") != "1.2.0" or seo.get("total_features") != 107):
-        errors.append(f"CONFLICT: expected seo v1.2.0/107, got {seo.get('version')}/{seo.get('total_features')}")
-    if ux and (ux.get("version") != "1.6.0" or ux.get("total_features") != 124):
-        errors.append(f"CONFLICT: expected ux v1.6.0/124, got {ux.get('version')}/{ux.get('total_features')}")
+    if growth and (growth.get("version") != "1.4.0" or growth.get("total_features") != 70):
+        errors.append(f"CONFLICT: expected growth v1.4.0/70, got {growth.get('version')}/{growth.get('total_features')}")
+    if seo and (seo.get("version") != "1.3.0" or seo.get("total_features") != 109):
+        errors.append(f"CONFLICT: expected seo v1.3.0/109, got {seo.get('version')}/{seo.get('total_features')}")
+    if ux and (ux.get("version") != "1.7.0" or ux.get("total_features") != 125):
+        errors.append(f"CONFLICT: expected ux v1.7.0/125, got {ux.get('version')}/{ux.get('total_features')}")
     if not journal:
         errors.append("CONFLICT: journal daily_quota_rules.json missing")
     else:
         r43 = journal.get("hard_guardrails", {}).get("market_profile_briefing_check_rule_43", {})
         if r43.get("version") != "3.7.0" or r43.get("profile_data_owner") != "localization-skill":
             errors.append("CONFLICT: journal Rule 43 missing or wrong owner/version (expected v3.7.0 / localization-skill)")
+        r44 = journal.get("hard_guardrails", {}).get("ai_overview_single_fact_zero_click_filter_rule_44", {})
+        if r44.get("version") != "3.8.0" or r44.get("owner") != "goploraa-journal-desk":
+            errors.append("CONFLICT: journal Rule 44 missing or wrong owner/version (expected v3.8.0 / goploraa-journal-desk)")
 
     # Ensure zero duplicated threshold keys between localization & other skills
     loc_keys = set(loc.get("hybrid_detection_rules", {}).keys()) | set(loc.get("script_serp_caps", {}).keys())
@@ -238,7 +246,7 @@ def main() -> int:
         if dup:
             errors.append(f"CONFLICT: duplicated keys between localization and {label}: {sorted(dup)}")
 
-    mapping = loc.get("validator_mapping_1_to_89", {}) if loc else {}
+    mapping = loc.get("validator_mapping_1_to_90", {}) if loc else {}
     print(
         f"LOCALIZATION v{loc.get('version')} features={loc.get('total_features')} "
         f"langs={len(langs)} profiles_complete={profiles_complete}/17 "
