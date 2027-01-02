@@ -19,6 +19,7 @@ Reusable production-readiness engineering skills designed for any codebase:
 | Skill | Scope | Path | Owns |
 | :--- | :--- | :--- | :--- |
 | **`db-design-no-slop`** | PostgreSQL, SQLite, MySQL & MariaDB | [`skills/shipping-skills/db-design-no-slop/`](./skills/shipping-skills/db-design-no-slop/SKILL.md) | Relational schema design (1NF–BCNF, keys, constraints, types, `utf8mb4`/`InnoDB`/`STRICT`), Karwin SQL antipatterns, `EXPLAIN` query/index performance, Kleppmann Ch. 7 transactions/isolation/deadlocks, cross-engine portability, and Ambler & Sadalage Expand–Migrate–Contract online migrations. |
+| **`ship-product-no-slop`** | Stripe, Paddle, Lemon Squeezy, M-Pesa Daraja, Selcom, AzamPay, ClickPesa & TRA VFD | [`skills/shipping-skills/ship-product-no-slop/`](./skills/shipping-skills/ship-product-no-slop/SKILL.md) | End-to-end payment & subscription lifecycle verification, failed-renewal grace/dunning safety (Step 3b), customer experience (receipts, TRA EFD/VFD, portal, refunds, disputes), server-side pricing integrity, and OWASP/Twelve-Factor secrets & authorization security. |
 
 ## Validation (Zero Duplicate Thresholds)
 
