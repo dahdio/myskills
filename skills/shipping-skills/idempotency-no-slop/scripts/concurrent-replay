@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""
+concurrent-replay — Truly parallel HTTP/webhook idempotency proofer (idempotency-no-slop).
+
+Fires N simultaneous requests synced on a threading.Barrier across R rounds (default 50),
+optionally signing each request body (raw HMAC-SHA256 or Stripe-Signature) and verifying
+exact database row counts after each round via PostgreSQL (psql) or SQLite (sqlite3).
+
+Ref: Kleppmann DDIA Ch. 7 (race conditions); Stripe Webhooks & Idempotent Requests docs;
+     IETF Idempotency-Key HTTP Header Field draft.
+Guardrail: Use ONLY against local disposable test servers/databases or provider test mode.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import hmac
+import json
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from collections import Counter
+
+
+def sign_body(mode: str, secret: str, raw_body: bytes, ts: int) -> str:
+    if mode == "hmac-sha256":
+        return hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+    if mode == "hmac-sha256-prefixed":
+        return "sha256=" + hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+    if mode == "stripe":
+        signed_payload = f"{ts}.".encode("utf-8") + raw_body
+        sig = hmac.new(secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
+        return f"t={ts},v1={sig}"
+    raise ValueError(f"Unsupported sign mode: {mode}")
+
+
+def run_count_query(pg_dsn: str | None, sqlite_path: str | None, sql: str) -> int:
+    if pg_dsn:
+        proc = subprocess.run(
+            ["psql", "-w", pg_dsn, "-t", "-A", "-v", "ON_ERROR_STOP=1", "-c", sql],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return int(proc.stdout.strip().splitlines()[-1])
+    if sqlite_path:
+        proc = subprocess.run(
+            ["sqlite3", sqlite_path, sql],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return int(proc.stdout.strip().splitlines()[-1])
+    raise ValueError("Provide either --pg-dsn or --sqlite-path when using --count-sql")
+
+
+def send_one(
+    url: str,
+    method: str,
+    body: bytes,
+    headers: dict[str, str],
+    timeout_s: float,
+    barrier: threading.Barrier,
+    results: list[int],
+    idx: int,
+) -> None:
+    req = urllib.request.Request(url=url, data=body if method != "GET" else None, method=method)
+    for k, v in headers.items():
+        req.add_header(k, v)
+    barrier.wait()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            resp.read()
+            results[idx] = resp.status
+    except urllib.error.HTTPError as exc:
+        exc.read()
+        results[idx] = exc.code
+    except Exception:
+        results[idx] = 0
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(
+        description="Fire N truly parallel HTTP/webhook requests across R rounds and assert exact DB row counts."
+    )
+    p.add_argument("--url", required=True, help="Local/sandbox target URL (NEVER production!)")
+    p.add_argument("--method", default="POST", help="HTTP method (default: POST)")
+    p.add_argument(
+        "--body",
+        default="{}",
+        help="Request JSON/body template; {{ROUND}} is replaced with the 1-based round number.",
+    )
+    p.add_argument(
+        "--header",
+        action="append",
+        default=[],
+        help="Extra header 'Key: Value' (repeatable; supports {{ROUND}} and {{WORKER}}).",
+    )
+    p.add_argument("--concurrency", "-n", type=int, default=5, help="Parallel requests per round (default: 5, min: 2)")
+    p.add_argument("--rounds", "-r", type=int, default=50, help="Number of rounds (default: 50)")
+    p.add_argument("--timeout", type=float, default=10.0, help="Per-request timeout in seconds (default: 10)")
+    p.add_argument(
+        "--sign-mode",
+        choices=["none", "hmac-sha256", "hmac-sha256-prefixed", "stripe"],
+        default="none",
+        help="Optional webhook signing mode.",
+    )
+    p.add_argument("--sign-header", default="Stripe-Signature", help="Signature header name.")
+    p.add_argument("--sign-secret", default="", help="Test/sandbox signing secret.")
+    p.add_argument("--pg-dsn", default="", help="Disposable local PostgreSQL DSN for post-round count check.")
+    p.add_argument("--sqlite-path", default="", help="Disposable local SQLite file path for post-round count check.")
+    p.add_argument(
+        "--count-sql",
+        default="",
+        help="SQL returning a single integer count after each round (supports {{ROUND}}).",
+    )
+    p.add_argument("--expected-count", type=int, default=1, help="Expected row count per round (default: 1).")
+    return p.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.concurrency < 2:
+        print("ERROR: --concurrency must be >= 2 (sequential replay never proves concurrency safety).", file=sys.stderr)
+        return 2
+    if args.rounds < 1:
+        print("ERROR: --rounds must be >= 1.", file=sys.stderr)
+        return 2
+    if args.sign_mode != "none" and not args.sign_secret:
+        print("ERROR: --sign-secret is required when --sign-mode != none.", file=sys.stderr)
+        return 2
+
+    status_totals: Counter[int] = Counter()
+    failures: list[str] = []
+
+    for rnd in range(1, args.rounds + 1):
+        round_str = str(rnd)
+        body_str = args.body.replace("{{ROUND}}", round_str)
+        body_bytes = body_str.encode("utf-8")
+        ts = int(time.time())
+        sig = sign_body(args.sign_mode, args.sign_secret, body_bytes, ts) if args.sign_mode != "none" else ""
+
+        barrier = threading.Barrier(args.concurrency)
+        results = [-1] * args.concurrency
+        threads: list[threading.Thread] = []
+
+        for worker_idx in range(args.concurrency):
+            headers: dict[str, str] = {"Content-Type": "application/json"}
+            for raw_h in args.header:
+                if ":" not in raw_h:
+                    print(f"ERROR: malformed --header {raw_h!r}", file=sys.stderr)
+                    return 2
+                k, v = raw_h.split(":", 1)
+                headers[k.strip()] = (
+                    v.strip()
+                    .replace("{{ROUND}}", round_str)
+                    .replace("{{WORKER}}", str(worker_idx + 1))
+                )
+            if sig:
+                headers[args.sign_header] = sig
+
+            t = threading.Thread(
+                target=send_one,
+                args=(args.url, args.method, body_bytes, headers, args.timeout, barrier, results, worker_idx),
+            )
+            threads.append(t)
+            t.start()
+
+        for t in threads:
+            t.join()
+
+        status_totals.update(results)
+
+        if args.count_sql:
+            sql = args.count_sql.replace("{{ROUND}}", round_str)
+            actual = run_count_query(args.pg_dsn or None, args.sqlite_path or None, sql)
+            if actual != args.expected_count:
+                failures.append(
+                    f"round {rnd}: expected count={args.expected_count}, actual={actual}, statuses={results}"
+                )
+
+    summary = {
+        "url": args.url,
+        "rounds": args.rounds,
+        "concurrency": args.concurrency,
+        "total_requests": args.rounds * args.concurrency,
+        "status_counts": dict(sorted(status_totals.items())),
+        "expected_count": args.expected_count if args.count_sql else None,
+        "failed_rounds": len(failures),
+        "failures_sample": failures[:5],
+    }
+    print(json.dumps(summary, indent=2))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
