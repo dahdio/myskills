@@ -12,6 +12,14 @@ Personal Antigravity / AI Agent skills library.
 | **`ux-ui-skill`** | **`1.7.0`** | **125 features** | [`skills/ux-ui-skill/`](./skills/ux-ui-skill/SKILL.md) | Design system, responsive ergonomics, media pipelines, Discover + Journal UI (99–110), Product Overrides (#111–#114 Zero Dash), UX Monitoring (#115), Zero-CLS Locale Banner/Undo, 4-Axis Selector & RTL/CJK UI (#116–#118), analytics/consent tracking (#119–#120), secondary browser rendering, local-language equal-reject consent, affiliate trust/no-fake-badges, messaging OG share gates (#121–#124), and Footer/Nav Link Equity Cap (#125). |
 | **`goploraa-journal-desk`** | **`3.8.0`** | **44 rules + Mon. 1–10** | [`skills/goploraa-journal-desk/`](./skills/goploraa-journal-desk/SKILL.md) | Multilingual editorial research across 152 countries & 17 language packs, Rule 39 itinerary boxes, Rule 41 UX/Media & Indexing Gate, Rule 42 Reading Quality Gate, Rule 43 Market Profile Briefing Check, Rule 44 AI Overview Single-Fact Zero-Click Filter, Journal Indexing Monitoring (1–10), IndexNow distribution. |
 
+## Shipping Skills (`skills/shipping-skills/`)
+
+Reusable production-readiness engineering skills designed for any codebase:
+
+| Skill | Scope | Path | Owns |
+| :--- | :--- | :--- | :--- |
+| **`db-design-no-slop`** | PostgreSQL, SQLite, MySQL & MariaDB | [`skills/shipping-skills/db-design-no-slop/`](./skills/shipping-skills/db-design-no-slop/SKILL.md) | Relational schema design (1NF–BCNF, keys, constraints, types, `utf8mb4`/`InnoDB`/`STRICT`), Karwin SQL antipatterns, `EXPLAIN` query/index performance, Kleppmann Ch. 7 transactions/isolation/deadlocks, cross-engine portability, and Ambler & Sadalage Expand–Migrate–Contract online migrations. |
+
 ## Validation (Zero Duplicate Thresholds)
 
 Run the validators to verify all 5 JSON configs and confirm `0` cross-skill conflicts:
